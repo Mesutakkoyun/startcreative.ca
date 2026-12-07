@@ -11,6 +11,8 @@
 <meta property="og:description" content="Commercial photography, videography and production in Ottawa, Gatineau, Montréal and Toronto.">
 <meta property="og:url" content="https://startcreative.ca/">
 <meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<meta property="og:image" content="https://startcreative.ca/img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -64,7 +66,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .hero::before{content:"";position:absolute;inset:0;background:
   radial-gradient(60% 50% at 80% 30%,rgba(232,85,58,.22),transparent 70%),
   radial-gradient(40% 40% at 10% 90%,rgba(242,184,75,.12),transparent 70%)}
-.hero .wrap{position:relative}
+.hero .wrap{position:relative;width:100%}
 .eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);font-weight:600;margin-bottom:22px;display:flex;align-items:center;gap:10px}
 .rec{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.2}}
@@ -151,13 +153,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   section{padding:80px 0}
 }
 @media (max-width:520px){.areas,.row{grid-template-columns:1fr}}
+.logo{display:flex;align-items:center;gap:10px}
+.hero{background:linear-gradient(90deg,rgba(13,13,12,.92) 0%,rgba(13,13,12,.6) 55%,rgba(13,13,12,.25) 100%),url(img/hero.jpg) center/cover no-repeat}
+.hero::before{opacity:.6}
+.gallery{columns:3 300px;column-gap:14px}
+.gallery a{display:block;margin-bottom:14px;border-radius:12px;overflow:hidden;break-inside:avoid;position:relative}
+.gallery img{width:100%;display:block;transition:transform .5s}
+.gallery a:hover img{transform:scale(1.04)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:100;cursor:zoom-out}
+.lb.open{display:flex}.lb img{max-width:92vw;max-height:90vh;border-radius:8px}
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.cats span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;color:var(--mute)}
 </style>
 </head>
 <body>
 
 <header>
   <nav class="wrap">
-    <a href="#" class="logo">Start<span>.</span>Creative</a>
+    <a href="#" class="logo"><img src="img/logo-mark.png" alt="" width="34" height="34">Start<span>.</span>Creative</a>
     <div class="links" id="links">
       <a href="#services" data-en="Services" data-fr="Services">Services</a>
       <a href="#work" data-en="Work" data-fr="Projets">Work</a>
@@ -233,14 +246,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><div class="num">02 — <span data-en="Selected work" data-fr="Projets choisis">Selected work</span></div>
-      <h2 data-en="Made for brands that want to be seen." data-fr="Pour les marques qui veulent se démarquer.">Made for brands that want to be seen.</h2></div>
+      <h2 data-en="Weddings, grooms &amp; editorial portraits." data-fr="Mariages, mariés et portraits éditoriaux.">Weddings, grooms &amp; editorial portraits.</h2></div>
+      <p data-en="A selection from a recent groom and menswear shoot — styled, cinematic, golden-hour light." data-fr="Une sélection d'une séance récente de mariés et de mode masculine — stylisée, cinématographique, à l'heure dorée.">A selection from a recent groom and menswear shoot — styled, cinematic, golden-hour light.</p>
     </div>
-    <div class="work reveal">
-      <div class="frame w4 g1"><div class="play">▶</div><span class="tag" data-en="Brand film · Commercial" data-fr="Film de marque · Commercial">Brand film · Commercial</span></div>
-      <div class="frame w2 g3"><span class="tag" data-en="Product photography" data-fr="Photo de produits">Product photography</span></div>
-      <div class="frame w2 g2"><span class="tag" data-en="Corporate headshots" data-fr="Portraits corporatifs">Corporate headshots</span></div>
-      <div class="frame w2 g5"><div class="play">▶</div><span class="tag" data-en="Event recap" data-fr="Résumé d'événement">Event recap</span></div>
-      <div class="frame w2 g4"><span class="tag" data-en="Real estate" data-fr="Immobilier">Real estate</span></div>
+    <div class="gallery reveal">
+      <a href="img/work-01.jpg"><img src="img/work-01.jpg" alt="Start Creative wedding and groom photography 1" loading="lazy"></a>
+      <a href="img/work-02.jpg"><img src="img/work-02.jpg" alt="Start Creative wedding and groom photography 2" loading="lazy"></a>
+      <a href="img/work-03.jpg"><img src="img/work-03.jpg" alt="Start Creative wedding and groom photography 3" loading="lazy"></a>
+      <a href="img/work-04.jpg"><img src="img/work-04.jpg" alt="Start Creative wedding and groom photography 4" loading="lazy"></a>
+      <a href="img/work-05.jpg"><img src="img/work-05.jpg" alt="Start Creative wedding and groom photography 5" loading="lazy"></a>
+      <a href="img/work-06.jpg"><img src="img/work-06.jpg" alt="Start Creative wedding and groom photography 6" loading="lazy"></a>
+      <a href="img/work-07.jpg"><img src="img/work-07.jpg" alt="Start Creative wedding and groom photography 7" loading="lazy"></a>
+      <a href="img/work-08.jpg"><img src="img/work-08.jpg" alt="Start Creative wedding and groom photography 8" loading="lazy"></a>
+      <a href="img/work-09.jpg"><img src="img/work-09.jpg" alt="Start Creative wedding and groom photography 9" loading="lazy"></a>
+      <a href="img/work-10.jpg"><img src="img/work-10.jpg" alt="Start Creative wedding and groom photography 10" loading="lazy"></a>
     </div>
   </div>
 </section>
@@ -310,6 +329,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </section>
 </main>
 
+<div class="lb" id="lb"><img alt=""></div>
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Start Creative — Ottawa · Gatineau · Montréal · Toronto</span>
@@ -340,6 +360,12 @@ document.getElementById('quote').addEventListener('submit',e=>{
   const body=`Name: ${f.get('name')}\nEmail: ${f.get('email')}\nService: ${f.get('service')}\nCity: ${f.get('city')}\n\n${f.get('message')}`;
   location.href=`mailto:info@startcreative.ca?subject=${encodeURIComponent('Quote request — '+f.get('service'))}&body=${encodeURIComponent(body)}`;
 });
+
+// lightbox
+const lb=document.getElementById('lb');
+document.querySelectorAll('.gallery a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lb.querySelector('img').src=a.href;lb.classList.add('open');}));
+lb.onclick=()=>lb.classList.remove('open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
 
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});
