@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start Creative | Photography, Videography & Production | Ottawa · Gatineau · Montréal · Toronto</title>
+<meta name="description" content="Start Creative is a media production studio offering commercial photography, videography and full video production across Ottawa, Gatineau, Montréal and Toronto.">
+<meta name="keywords" content="Ottawa videographer, Ottawa photographer, Gatineau vidéographe, Montreal video production, Toronto commercial photography, corporate video Ottawa, event videography">
+<link rel="canonical" href="https://startcreative.ca/">
+<meta property="og:title" content="Start Creative | Photo · Video · Production">
+<meta property="og:description" content="Commercial photography, videography and production in Ottawa, Gatineau, Montréal and Toronto.">
+<meta property="og:url" content="https://startcreative.ca/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Start Creative",
+  "url": "https://startcreative.ca",
+  "description": "Commercial photography, videography and video production studio.",
+  "email": "info@startcreative.ca",
+  "telephone": "+1-437-231-1277",
+  "address": {"@type": "PostalAddress", "addressLocality": "Ottawa", "addressRegion": "ON", "addressCountry": "CA"},
+  "areaServed": [
+    {"@type": "City", "name": "Ottawa"},
+    {"@type": "City", "name": "Gatineau"},
+    {"@type": "City", "name": "Montréal"},
+    {"@type": "City", "name": "Toronto"}
+  ],
+  "knowsLanguage": ["en", "fr"]
+}
+</script>
+<style>
+:root{
+  --bg:#0d0d0c; --bg2:#151513; --line:#2a2a26; --ink:#f3efe6; --mute:#a39e92;
+  --accent:#e8553a; --accent2:#f2b84b;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(13,13,12,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.01em}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:28px;align-items:center;font-size:15px;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.lang{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--ink);background:none;cursor:pointer;font-family:var(--sans)}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 26px;border-radius:99px;font-weight:600;font-size:15px;transition:transform .15s,background .15s}
+.btn:hover{background:#ff6a4d;transform:translateY(-1px)}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink)}
+.menu-btn{display:none;background:none;border:0;color:var(--ink);font-size:26px;cursor:pointer}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 50% at 80% 30%,rgba(232,85,58,.22),transparent 70%),
+  radial-gradient(40% 40% at 10% 90%,rgba(242,184,75,.12),transparent 70%)}
+.hero .wrap{position:relative}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);font-weight:600;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.rec{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7.5vw,96px);line-height:1.02;letter-spacing:-.025em;max-width:13ch}
+h1 em{font-style:italic;color:var(--accent)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:52ch;margin:28px 0 38px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.cities{margin-top:64px;display:flex;gap:10px;flex-wrap:wrap}
+.cities span{border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-size:14px;color:var(--mute)}
+
+/* sections */
+section{padding:110px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.5vw,56px);line-height:1.08;letter-spacing:-.02em;max-width:16ch}
+.sec-head p{color:var(--mute);max-width:42ch}
+.num{font-size:13px;letter-spacing:.16em;color:var(--accent2);font-weight:600;text-transform:uppercase;margin-bottom:14px}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.svc{background:var(--bg);padding:40px 32px;transition:background .2s}
+.svc:hover{background:var(--bg2)}
+.svc .ico{font-size:28px;margin-bottom:22px}
+.svc h3{font-family:var(--serif);font-weight:600;font-size:24px;margin-bottom:12px}
+.svc p{color:var(--mute);font-size:15.5px;margin-bottom:18px}
+.svc ul{list-style:none;font-size:14.5px}
+.svc li{padding:7px 0;border-top:1px solid var(--line)}
+.svc li::before{content:"→ ";color:var(--accent)}
+
+/* work */
+.work{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.frame{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:flex-end;padding:22px}
+.frame.w3{grid-column:span 3}.frame.w2{grid-column:span 2}.frame.w4{grid-column:span 4}
+.frame.tall{aspect-ratio:auto;min-height:100%}
+.frame .tag{position:relative;z-index:2;font-size:13px;font-weight:600;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:6px 12px;border-radius:99px}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.5))}
+.g1{background:linear-gradient(135deg,#3b1d14,#e8553a 140%)}
+.g2{background:linear-gradient(160deg,#1c2a33,#4f7a8c)}
+.g3{background:linear-gradient(120deg,#2b2416,#f2b84b 160%)}
+.g4{background:linear-gradient(200deg,#1a1a1a,#5a5650)}
+.g5{background:linear-gradient(140deg,#24161f,#a5475f)}
+.frame .play{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);display:grid;place-items:center;font-size:18px}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.step{border-top:2px solid var(--accent);padding-top:22px}
+.step b{font-family:var(--serif);font-size:44px;font-weight:400;color:var(--accent2);display:block;line-height:1;margin-bottom:14px}
+.step h4{font-size:18px;margin-bottom:8px}
+.step p{color:var(--mute);font-size:15px}
+
+/* areas */
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.area{border:1px solid var(--line);border-radius:16px;padding:30px 26px;background:var(--bg2)}
+.area h3{font-family:var(--serif);font-size:28px;font-weight:400;margin-bottom:6px}
+.area small{color:var(--accent2);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.area p{color:var(--mute);font-size:15px;margin-top:14px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact .info a{display:block;font-family:var(--serif);font-size:clamp(22px,2.6vw,32px);margin:6px 0;border-bottom:1px solid var(--line);padding-bottom:10px}
+.contact .info a:hover{color:var(--accent)}
+form{display:grid;gap:14px}
+input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--ink);padding:15px 16px;border-radius:12px;font:inherit;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:130px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form button{border:0;cursor:pointer;justify-self:start}
+
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .services,.steps{grid-template-columns:1fr}
+  .areas{grid-template-columns:1fr 1fr}
+  .work{grid-template-columns:1fr 1fr}
+  .frame.w3,.frame.w2,.frame.w4{grid-column:span 2}
+  .contact{grid-template-columns:1fr}
+  .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px;border-bottom:1px solid var(--line)}
+  .links.open{display:flex}
+  .menu-btn{display:block}
+  section{padding:80px 0}
+}
+@media (max-width:520px){.areas,.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo">Start<span>.</span>Creative</a>
+    <div class="links" id="links">
+      <a href="#services" data-en="Services" data-fr="Services">Services</a>
+      <a href="#work" data-en="Work" data-fr="Projets">Work</a>
+      <a href="#process" data-en="Process" data-fr="Processus">Process</a>
+      <a href="#areas" data-en="Areas" data-fr="Régions">Areas</a>
+      <button class="lang" id="lang">FR</button>
+      <a href="#contact" class="btn" data-en="Get a quote" data-fr="Soumission">Get a quote</a>
+    </div>
+    <button class="menu-btn" id="menu" aria-label="Menu">☰</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div class="eyebrow"><span class="rec"></span><span data-en="Photo · Video · Production" data-fr="Photo · Vidéo · Production">Photo · Video · Production</span></div>
+    <h1 data-en="Stories that make your brand <em>move.</em>" data-fr="Des histoires qui font <em>bouger</em> votre marque.">Stories that make your brand <em>move.</em></h1>
+    <p class="lead" data-en="Start Creative is a media production studio crafting commercial photography, cinematic video and end-to-end production for businesses, brands and events across Ontario and Québec." data-fr="Start Creative est un studio de production média : photographie commerciale, vidéo cinématographique et production complète pour entreprises, marques et événements en Ontario et au Québec.">Start Creative is a media production studio crafting commercial photography, cinematic video and end-to-end production for businesses, brands and events across Ontario and Québec.</p>
+    <div class="cta">
+      <a href="#contact" class="btn" data-en="Start your project" data-fr="Démarrer votre projet">Start your project</a>
+      <a href="#work" class="btn ghost" data-en="See our work" data-fr="Voir nos projets">See our work</a>
+    </div>
+    <div class="cities"><span>Ottawa</span><span>Gatineau</span><span>Montréal</span><span>Toronto</span></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="num">01 — <span data-en="Services" data-fr="Services">Services</span></div>
+      <h2 data-en="Everything from first idea to final cut." data-fr="De la première idée au montage final.">Everything from first idea to final cut.</h2></div>
+      <p data-en="One team for concept, shooting and post-production — so your visuals look consistent across every channel." data-fr="Une seule équipe pour le concept, le tournage et la postproduction — pour des visuels cohérents sur tous vos canaux.">One team for concept, shooting and post-production — so your visuals look consistent across every channel.</p>
+    </div>
+    <div class="services reveal">
+      <div class="svc">
+        <div class="ico">📷</div>
+        <h3 data-en="Photography" data-fr="Photographie">Photography</h3>
+        <p data-en="Sharp, on-brand imagery for web, social, print and advertising." data-fr="Des images soignées pour le web, les réseaux sociaux, l'imprimé et la publicité.">Sharp, on-brand imagery for web, social, print and advertising.</p>
+        <ul>
+          <li data-en="Commercial & product" data-fr="Commerciale et produits">Commercial & product</li>
+          <li data-en="Corporate headshots & team" data-fr="Portraits corporatifs et équipe">Corporate headshots & team</li>
+          <li data-en="Real estate & architecture" data-fr="Immobilier et architecture">Real estate & architecture</li>
+          <li data-en="Events & conferences" data-fr="Événements et conférences">Events & conferences</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <div class="ico">🎬</div>
+        <h3 data-en="Videography" data-fr="Vidéographie">Videography</h3>
+        <p data-en="Cinematic video that holds attention, from 15-second reels to brand films." data-fr="Des vidéos cinématographiques qui captent l'attention, du reel de 15 secondes au film de marque.">Cinematic video that holds attention, from 15-second reels to brand films.</p>
+        <ul>
+          <li data-en="Brand & promo videos" data-fr="Vidéos de marque et promotionnelles">Brand & promo videos</li>
+          <li data-en="Social reels, TikTok & Shorts" data-fr="Reels, TikTok et Shorts">Social reels, TikTok & Shorts</li>
+          <li data-en="Event & wedding coverage" data-fr="Événements et mariages">Event & wedding coverage</li>
+          <li data-en="Drone & aerial footage" data-fr="Prises de vue par drone">Drone & aerial footage</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <div class="ico">🎛️</div>
+        <h3 data-en="Production" data-fr="Production">Production</h3>
+        <p data-en="Full-service production: we plan it, shoot it and deliver it ready to publish." data-fr="Production clé en main : nous planifions, tournons et livrons, prêt à publier.">Full-service production: we plan it, shoot it and deliver it ready to publish.</p>
+        <ul>
+          <li data-en="Commercials & ad campaigns" data-fr="Publicités et campagnes">Commercials & ad campaigns</li>
+          <li data-en="Interviews & testimonials" data-fr="Entrevues et témoignages">Interviews & testimonials</li>
+          <li data-en="Editing, colour & motion graphics" data-fr="Montage, étalonnage et animation">Editing, colour & motion graphics</li>
+          <li data-en="Bilingual EN/FR deliverables" data-fr="Livrables bilingues FR/EN">Bilingual EN/FR deliverables</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="num">02 — <span data-en="Selected work" data-fr="Projets choisis">Selected work</span></div>
+      <h2 data-en="Made for brands that want to be seen." data-fr="Pour les marques qui veulent se démarquer.">Made for brands that want to be seen.</h2></div>
+    </div>
+    <div class="work reveal">
+      <div class="frame w4 g1"><div class="play">▶</div><span class="tag" data-en="Brand film · Commercial" data-fr="Film de marque · Commercial">Brand film · Commercial</span></div>
+      <div class="frame w2 g3"><span class="tag" data-en="Product photography" data-fr="Photo de produits">Product photography</span></div>
+      <div class="frame w2 g2"><span class="tag" data-en="Corporate headshots" data-fr="Portraits corporatifs">Corporate headshots</span></div>
+      <div class="frame w2 g5"><div class="play">▶</div><span class="tag" data-en="Event recap" data-fr="Résumé d'événement">Event recap</span></div>
+      <div class="frame w2 g4"><span class="tag" data-en="Real estate" data-fr="Immobilier">Real estate</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="num">03 — <span data-en="Process" data-fr="Processus">Process</span></div>
+      <h2 data-en="Simple, clear, on schedule." data-fr="Simple, clair, dans les délais.">Simple, clear, on schedule.</h2></div>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><b>01</b><h4 data-en="Discovery" data-fr="Découverte">Discovery</h4><p data-en="A quick call to understand your goals, audience and budget." data-fr="Un appel rapide pour comprendre vos objectifs, votre public et votre budget.">A quick call to understand your goals, audience and budget.</p></div>
+      <div class="step"><b>02</b><h4 data-en="Pre-production" data-fr="Préproduction">Pre-production</h4><p data-en="Concept, shot list, locations and schedule — all locked before we shoot." data-fr="Concept, liste de plans, lieux et horaire — tout est prêt avant le tournage.">Concept, shot list, locations and schedule — all locked before we shoot.</p></div>
+      <div class="step"><b>03</b><h4 data-en="Shoot day" data-fr="Tournage">Shoot day</h4><p data-en="Professional crew and gear, on location or in studio." data-fr="Équipe et équipement professionnels, sur place ou en studio.">Professional crew and gear, on location or in studio.</p></div>
+      <div class="step"><b>04</b><h4 data-en="Delivery" data-fr="Livraison">Delivery</h4><p data-en="Edited, colour-graded files sized for every platform you use." data-fr="Fichiers montés et étalonnés, adaptés à chaque plateforme.">Edited, colour-graded files sized for every platform you use.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="areas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="num">04 — <span data-en="Service areas" data-fr="Régions desservies">Service areas</span></div>
+      <h2 data-en="Ottawa-based. On set across the corridor." data-fr="Basés à Ottawa. Sur le terrain partout dans le corridor.">Ottawa-based. On set across the corridor.</h2></div>
+      <p data-en="We travel for projects throughout Ontario and Québec, and work in English and French." data-fr="Nous nous déplaçons partout en Ontario et au Québec, en français et en anglais.">We travel for projects throughout Ontario and Québec, and work in English and French.</p>
+    </div>
+    <div class="areas reveal">
+      <div class="area"><small>ON</small><h3>Ottawa</h3><p data-en="Corporate, government and small-business shoots across the capital region." data-fr="Tournages corporatifs, gouvernementaux et PME dans la région de la capitale.">Corporate, government and small-business shoots across the capital region.</p></div>
+      <div class="area"><small>QC</small><h3>Gatineau</h3><p data-en="Bilingual photo and video for Outaouais businesses and events." data-fr="Photo et vidéo bilingues pour les entreprises et événements de l'Outaouais.">Bilingual photo and video for Outaouais businesses and events.</p></div>
+      <div class="area"><small>QC</small><h3>Montréal</h3><p data-en="Brand content, commercials and event coverage in the city and beyond." data-fr="Contenu de marque, publicités et couverture d'événements à Montréal et environs.">Brand content, commercials and event coverage in the city and beyond.</p></div>
+      <div class="area"><small>ON</small><h3>Toronto</h3><p data-en="Commercial production for GTA brands, agencies and startups." data-fr="Production commerciale pour les marques, agences et startups du GTA.">Commercial production for GTA brands, agencies and startups.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div class="reveal">
+      <div class="num">05 — Contact</div>
+      <h2 data-en="Let's make something great." data-fr="Créons quelque chose d'exceptionnel.">Let's make something great.</h2>
+      <p style="color:var(--mute);margin:20px 0 34px" data-en="Tell us about your project and we'll reply within one business day with ideas and a quote." data-fr="Parlez-nous de votre projet : nous répondons en un jour ouvrable avec des idées et une soumission.">Tell us about your project and we'll reply within one business day with ideas and a quote.</p>
+      <div class="info">
+        <a href="mailto:info@startcreative.ca">info@startcreative.ca</a>
+        <a href="tel:+14372311277">(437) 231-1277</a>
+      </div>
+    </div>
+    <form class="reveal" id="quote">
+      <div class="row">
+        <input name="name" required placeholder="Name / Nom">
+        <input name="email" type="email" required placeholder="Email / Courriel">
+      </div>
+      <div class="row">
+        <select name="service">
+          <option>Photography / Photographie</option>
+          <option>Videography / Vidéographie</option>
+          <option>Full production / Production complète</option>
+          <option>Other / Autre</option>
+        </select>
+        <select name="city">
+          <option>Ottawa</option><option>Gatineau</option><option>Montréal</option><option>Toronto</option><option>Other / Autre</option>
+        </select>
+      </div>
+      <textarea name="message" placeholder="Project details, dates, budget… / Détails, dates, budget…"></textarea>
+      <button class="btn" type="submit" data-en="Send request" data-fr="Envoyer la demande">Send request</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Start Creative — Ottawa · Gatineau · Montréal · Toronto</span>
+    <span>startcreative.ca</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.getElementById('menu').onclick=()=>document.getElementById('links').classList.toggle('open');
+document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
+
+// language toggle
+let lang='en';
+try{ if((navigator.language||'').startsWith('fr')) lang='fr'; }catch(e){}
+function setLang(l){
+  lang=l; document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[l];});
+  document.getElementById('lang').textContent=l==='en'?'FR':'EN';
+}
+document.getElementById('lang').onclick=()=>setLang(lang==='en'?'fr':'en');
+if(lang==='fr') setLang('fr');
+
+// quote form → opens email with details filled in
+document.getElementById('quote').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const body=`Name: ${f.get('name')}\nEmail: ${f.get('email')}\nService: ${f.get('service')}\nCity: ${f.get('city')}\n\n${f.get('message')}`;
+  location.href=`mailto:info@startcreative.ca?subject=${encodeURIComponent('Quote request — '+f.get('service'))}&body=${encodeURIComponent(body)}`;
+});
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
