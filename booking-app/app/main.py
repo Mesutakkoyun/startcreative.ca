@@ -1,0 +1,565 @@
+"""Start Creative booking app.
+
+Public page: clients pick a service, length, date and start time and send a
+booking request. Requests are saved as "pending" and Arthur is notified.
+Admin panel (Turkish): confirm / decline / cancel requests, block days,
+calendar feed (.ics) for confirmed bookings.
+"""
+import hashlib
+import hmac
+import json
+import logging
+import os
+import smtplib
+import sqlite3
+import threading
+import time
+import urllib.parse
+import urllib.request
+from contextlib import contextmanager
+from datetime import date, datetime, timedelta
+from email.message import EmailMessage
+from zoneinfo import ZoneInfo
+
+from fastapi import FastAPI, Form, Request
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
+from fastapi.templating import Jinja2Templates
+from starlette.middleware.sessions import SessionMiddleware
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+log = logging.getLogger("booking")
+
+
+def env(name, default=""):
+    return os.environ.get(name, default).strip()
+
+
+BASE = env("BASE_PATH", "").rstrip("/")
+if BASE and not BASE.startswith("/"):
+    BASE = "/" + BASE
+PUBLIC_URL = env("PUBLIC_URL", "http://localhost:8000").rstrip("/")
+TZ = ZoneInfo(env("TIMEZONE", "America/Toronto"))
+ADMIN_PASSWORD = env("ADMIN_PASSWORD")
+SESSION_SECRET = env("SESSION_SECRET") or ADMIN_PASSWORD or "change-me"
+DATA_DIR = env("DATA_DIR", "/data")
+DB_PATH = os.path.join(DATA_DIR, "booking.db")
+
+# Working days: 0=Mon ... 6=Sun
+WORK_DAYS = {int(x) for x in env("WORK_DAYS", "0,1,2,3,4,5").split(",") if x.strip() != ""}
+WORK_START = int(env("WORK_START", "9") or 9)    # first start hour
+WORK_END = int(env("WORK_END", "19") or 19)      # booking must end by this hour
+MIN_NOTICE_HOURS = int(env("MIN_NOTICE_HOURS", "24") or 24)
+MAX_DAYS_AHEAD = int(env("MAX_DAYS_AHEAD", "120") or 120)
+
+# Notifications (any that are set are used)
+NTFY_SERVER = env("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
+NTFY_TOPIC = env("NTFY_TOPIC")
+TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN")
+TELEGRAM_CHAT_ID = env("TELEGRAM_CHAT_ID")
+SMTP_HOST = env("SMTP_HOST")
+SMTP_PORT = int(env("SMTP_PORT", "587") or 587)
+SMTP_USER = env("SMTP_USER")
+SMTP_PASS = env("SMTP_PASS")
+SMTP_FROM = env("SMTP_FROM")
+NOTIFY_EMAIL = env("NOTIFY_EMAIL")
+
+SERVICES = [
+    ("photo", "Photography", "Photographie"),
+    ("video", "Videography", "Vidéographie"),
+    ("production", "Full production", "Production complète"),
+    ("other", "Other", "Autre"),
+]
+LENGTHS = [  # (hours, en, fr)
+    (1, "1 hour", "1 heure"),
+    (2, "2 hours", "2 heures"),
+    (4, "Half day (4 h)", "Demi-journée (4 h)"),
+    (8, "Full day (8 h)", "Journée complète (8 h)"),
+]
+CITIES = ["Ottawa", "Gatineau", "Montréal", "Toronto", "Other / Autre"]
+SERVICE_KEYS = {s[0]: s for s in SERVICES}
+LENGTH_KEYS = {l[0]: l for l in LENGTHS}
+ACTIVE = ("pending", "confirmed")
+
+# ---------------- database ----------------
+
+
+@contextmanager
+def connect():
+    c = sqlite3.connect(DB_PATH, timeout=10)
+    c.row_factory = sqlite3.Row
+    try:
+        yield c
+        c.commit()
+    finally:
+        c.close()
+
+
+def init_db():
+    os.makedirs(DATA_DIR, exist_ok=True)
+    with connect() as c:
+        c.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS bookings(
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              created_at TEXT NOT NULL,
+              service TEXT NOT NULL,
+              hours INTEGER NOT NULL,
+              day TEXT NOT NULL,
+              start INTEGER NOT NULL,
+              city TEXT, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT,
+              notes TEXT, lang TEXT,
+              status TEXT NOT NULL DEFAULT 'pending',
+              admin_note TEXT
+            );
+            CREATE INDEX IF NOT EXISTS ix_day ON bookings(day);
+            CREATE TABLE IF NOT EXISTS blocked(day TEXT PRIMARY KEY, note TEXT);
+            CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY, v TEXT);
+            """
+        )
+
+
+# ---------------- availability ----------------
+
+
+def now_local():
+    return datetime.now(TZ)
+
+
+def parse_day(s):
+    try:
+        return date.fromisoformat(s)
+    except Exception:
+        return None
+
+
+def day_bookings(c, d):
+    return c.execute(
+        "SELECT start, hours FROM bookings WHERE day=? AND status IN ('pending','confirmed')",
+        (d.isoformat(),),
+    ).fetchall()
+
+
+def free_starts(c, d, hours):
+    """Start hours on day d where a booking of `hours` fits."""
+    today = now_local().date()
+    if d < today or d > today + timedelta(days=MAX_DAYS_AHEAD):
+        return []
+    if d.weekday() not in WORK_DAYS:
+        return []
+    if c.execute("SELECT 1 FROM blocked WHERE day=?", (d.isoformat(),)).fetchone():
+        return []
+    taken = [(r["start"], r["start"] + r["hours"]) for r in day_bookings(c, d)]
+    earliest = now_local() + timedelta(hours=MIN_NOTICE_HOURS)
+    out = []
+    for h in range(WORK_START, WORK_END - hours + 1):
+        start_dt = datetime(d.year, d.month, d.day, h, tzinfo=TZ)
+        if start_dt < earliest:
+            continue
+        if any(h < e and h + hours > s for s, e in taken):
+            continue
+        out.append(h)
+    return out
+
+
+# ---------------- notifications ----------------
+
+
+def get_setting(k, default=""):
+    try:
+        with connect() as c:
+            r = c.execute("SELECT v FROM settings WHERE k=?", (k,)).fetchone()
+            return r["v"] if r else default
+    except Exception:
+        return default
+
+
+def set_setting(k, v):
+    with connect() as c:
+        c.execute("INSERT OR REPLACE INTO settings(k,v) VALUES(?,?)", (k, v))
+
+
+def tg_chat_id():
+    return TELEGRAM_CHAT_ID or get_setting("telegram_chat_id")
+
+
+def _ntfy(title, text, click):
+    req = urllib.request.Request(
+        f"{NTFY_SERVER}/{urllib.parse.quote(NTFY_TOPIC)}",
+        data=text.encode(),
+        headers={"Title": title.encode("ascii", "ignore").decode() or "Booking", "Click": click, "Tags": "calendar"},
+    )
+    urllib.request.urlopen(req, timeout=10).read()
+
+
+def _telegram(text):
+    data = urllib.parse.urlencode({"chat_id": tg_chat_id(), "text": text}).encode()
+    urllib.request.urlopen(
+        f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage", data=data, timeout=10
+    ).read()
+
+
+def _email(subject, text, reply_to):
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = SMTP_FROM or SMTP_USER
+    msg["To"] = NOTIFY_EMAIL
+    if reply_to:
+        msg["Reply-To"] = reply_to
+    msg.set_content(text)
+    with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=15) as s:
+        s.starttls()
+        if SMTP_USER:
+            s.login(SMTP_USER, SMTP_PASS)
+        s.send_message(msg)
+
+
+def notify(b):
+    svc = SERVICE_KEYS.get(b["service"], ("", b["service"], ""))[1]
+    when = f'{b["day"]} {b["start"]:02d}:00–{b["start"] + b["hours"]:02d}:00'
+    title = f"New booking request: {svc}"
+    text = (
+        f"{svc}, {b['hours']} h\n{when} ({b['city']})\n"
+        f"{b['name']} | {b['email']} | {b['phone'] or '-'}\n"
+        f"{(b['notes'] or '').strip()[:500]}\n\nPanel: {PUBLIC_URL}/admin"
+    )
+    send_all(title, text, b.get("email"))
+
+
+def channels():
+    return [n for n, ok in (("ntfy", NTFY_TOPIC), ("Telegram", TELEGRAM_BOT_TOKEN and tg_chat_id()),
+                            ("e-posta", SMTP_HOST and NOTIFY_EMAIL)) if ok]
+
+
+def send_all(title, text, reply_to=None, wait=False):
+    results = {}
+    jobs = []
+    if NTFY_TOPIC:
+        jobs.append(("ntfy", lambda: _ntfy(title, text, f"{PUBLIC_URL}/admin")))
+    if TELEGRAM_BOT_TOKEN and tg_chat_id():
+        jobs.append(("Telegram", lambda: _telegram(f"{title}\n{text}")))
+    if SMTP_HOST and NOTIFY_EMAIL:
+        jobs.append(("e-posta", lambda: _email(f"[Booking] {title}", text, reply_to)))
+
+    def run():
+        for name, fn in jobs:
+            try:
+                fn()
+                results[name] = "gönderildi"
+                log.info("notified via %s", name)
+            except Exception as e:  # never break the booking because of a notification
+                results[name] = "hata"
+                log.warning("notify %s failed: %s", name, e)
+
+    if wait:
+        run()
+        return results
+    threading.Thread(target=run, daemon=True).start()
+    return results
+
+
+# ---------------- app ----------------
+
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+templates = Jinja2Templates(directory=os.path.join(os.path.dirname(__file__), "templates"))
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=SESSION_SECRET,
+    session_cookie="scbook",
+    max_age=14 * 24 * 3600,
+    https_only=PUBLIC_URL.startswith("https"),
+    same_site="lax",
+)
+
+
+class StripBasePath:
+    """Serve under BASE_PATH whether or not the proxy strips the prefix."""
+
+    def __init__(self, inner):
+        self.inner = inner
+
+    async def __call__(self, scope, receive, send):
+        if BASE and scope["type"] in ("http", "websocket"):
+            p = scope.get("path", "")
+            if p == BASE or p.startswith(BASE + "/"):
+                scope = dict(scope)
+                scope["path"] = p[len(BASE):] or "/"
+                scope["raw_path"] = scope["path"].encode()
+        await self.inner(scope, receive, send)
+
+
+asgi = StripBasePath(app)
+_rate = {}
+_login_fails = {}
+
+
+@app.on_event("startup")
+def _startup():
+    init_db()
+
+
+def u(path):
+    return f"{BASE}{path}"
+
+
+def client_ip(req):
+    return (req.headers.get("x-forwarded-for") or (req.client.host if req.client else "")).split(",")[0].strip()
+
+
+def render(req, name, **ctx):
+    ctx.update(request=req, u=u, base=BASE)
+    return templates.TemplateResponse(req, name, ctx)
+
+
+@app.get("/healthz")
+def healthz():
+    return PlainTextResponse("ok")
+
+
+@app.get("/", response_class=HTMLResponse)
+def book_page(req: Request):
+    return render(
+        req, "book.html",
+        services=SERVICES, lengths=LENGTHS, cities=CITIES,
+        max_days=MAX_DAYS_AHEAD, ts=int(time.time()),
+    )
+
+
+@app.get("/api/month")
+def api_month(month: str, hours: int = 1):
+    """Availability for each day of a month: open / full / closed."""
+    try:
+        y, m = (int(x) for x in month.split("-"))
+        first = date(y, m, 1)
+    except Exception:
+        return JSONResponse({"error": "bad month"}, 400)
+    hours = hours if hours in LENGTH_KEYS else 1
+    out = {}
+    with connect() as c:
+        d = first
+        while d.month == m:
+            today = now_local().date()
+            if d < today or d > today + timedelta(days=MAX_DAYS_AHEAD) or d.weekday() not in WORK_DAYS \
+                    or c.execute("SELECT 1 FROM blocked WHERE day=?", (d.isoformat(),)).fetchone():
+                out[d.isoformat()] = "closed"
+            else:
+                out[d.isoformat()] = "open" if free_starts(c, d, hours) else "full"
+            d += timedelta(days=1)
+    return {"days": out}
+
+
+@app.get("/api/slots")
+def api_slots(day: str, hours: int = 1):
+    d = parse_day(day)
+    if not d or hours not in LENGTH_KEYS:
+        return JSONResponse({"error": "bad request"}, 400)
+    with connect() as c:
+        return {"slots": free_starts(c, d, hours)}
+
+
+@app.post("/api/book")
+async def api_book(req: Request):
+    try:
+        f = await req.json()
+    except Exception:
+        return JSONResponse({"error": "bad"}, 400)
+    # spam guards: honeypot field, too-fast submit, per-IP rate limit
+    if (f.get("website") or "").strip():
+        return {"ok": True}
+    try:
+        if time.time() - int(f.get("ts", 0)) < 4:
+            return JSONResponse({"error": "slow"}, 400)
+    except Exception:
+        pass
+    ip = client_ip(req)
+    hits = [t for t in _rate.get(ip, []) if time.time() - t < 3600]
+    if len(hits) >= 5:
+        return JSONResponse({"error": "rate"}, 429)
+    _rate[ip] = hits + [time.time()]
+
+    def s(k, n=200):
+        return str(f.get(k) or "").strip()[:n]
+
+    service, name, email, phone, notes = s("service", 20), s("name", 120), s("email", 200), s("phone", 40), s("notes", 2000)
+    city, lang = s("city", 60), ("fr" if s("lang", 2) == "fr" else "en")
+    try:
+        hours, start = int(f.get("hours")), int(f.get("start"))
+    except Exception:
+        return JSONResponse({"error": "missing"}, 400)
+    d = parse_day(s("day", 10))
+    if service not in SERVICE_KEYS or hours not in LENGTH_KEYS or not d or not name or "@" not in email or "." not in email:
+        return JSONResponse({"error": "missing"}, 400)
+    if city not in CITIES:
+        city = CITIES[0]
+    with connect() as c:
+        c.execute("BEGIN IMMEDIATE")
+        if start not in free_starts(c, d, hours):
+            return JSONResponse({"error": "taken"}, 409)
+        cur = c.execute(
+            "INSERT INTO bookings(created_at,service,hours,day,start,city,name,email,phone,notes,lang) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+            (now_local().isoformat(timespec="seconds"), service, hours, d.isoformat(), start,
+             city, name, email, phone, notes, lang),
+        )
+        b = dict(c.execute("SELECT * FROM bookings WHERE id=?", (cur.lastrowid,)).fetchone())
+    notify(b)
+    return {"ok": True}
+
+
+# ---------------- admin ----------------
+
+
+def is_admin(req):
+    return bool(req.session.get("admin"))
+
+
+@app.get("/admin/login", response_class=HTMLResponse)
+def login_page(req: Request, err: str = ""):
+    return render(req, "login.html", err=err, no_password=not ADMIN_PASSWORD)
+
+
+@app.post("/admin/login")
+def login(req: Request, password: str = Form("")):
+    ip = client_ip(req)
+    fails = [t for t in _login_fails.get(ip, []) if time.time() - t < 900]
+    if len(fails) >= 8:
+        return RedirectResponse(u("/admin/login?err=Çok fazla deneme, 15 dakika bekle."), 303)
+    if ADMIN_PASSWORD and hmac.compare_digest(password, ADMIN_PASSWORD):
+        req.session["admin"] = True
+        return RedirectResponse(u("/admin"), 303)
+    _login_fails[ip] = fails + [time.time()]
+    return RedirectResponse(u("/admin/login?err=Şifre yanlış."), 303)
+
+
+@app.get("/admin/logout")
+def logout(req: Request):
+    req.session.clear()
+    return RedirectResponse(u("/admin/login"), 303)
+
+
+def ics_key():
+    return hmac.new(SESSION_SECRET.encode(), b"ics", hashlib.sha256).hexdigest()[:24]
+
+
+@app.get("/admin", response_class=HTMLResponse)
+def admin(req: Request, show: str = "upcoming", msg: str = ""):
+    if not is_admin(req):
+        return RedirectResponse(u("/admin/login"), 303)
+    today = now_local().date().isoformat()
+    with connect() as c:
+        pending = c.execute(
+            "SELECT * FROM bookings WHERE status='pending' ORDER BY day, start").fetchall()
+        if show == "all":
+            rest = c.execute(
+                "SELECT * FROM bookings WHERE status!='pending' ORDER BY day DESC, start DESC LIMIT 300").fetchall()
+        else:
+            rest = c.execute(
+                "SELECT * FROM bookings WHERE status='confirmed' AND day>=? ORDER BY day, start", (today,)).fetchall()
+        blocked = c.execute("SELECT * FROM blocked WHERE day>=? ORDER BY day", (today,)).fetchall()
+    return render(
+        req, "admin.html", pending=pending, rest=rest, blocked=blocked, show=show,
+        services=SERVICE_KEYS, ics_url=f"{PUBLIC_URL}/calendar.ics?key={ics_key()}",
+        notify_set=channels(), msg=msg, tg_token=bool(TELEGRAM_BOT_TOKEN), tg_linked=bool(tg_chat_id()),
+    )
+
+
+@app.post("/admin/test-notify")
+def test_notify(req: Request):
+    if not is_admin(req):
+        return RedirectResponse(u("/admin/login"), 303)
+    if not channels():
+        return RedirectResponse(u("/admin?msg=" + urllib.parse.quote("Bildirim kanalı ayarlı değil.")), 303)
+    r = send_all("Start Creative test", f"Test bildirimi. Yeni talepler böyle gelecek.\nPanel: {PUBLIC_URL}/admin", wait=True)
+    m = ", ".join(f"{k}: {v}" for k, v in r.items())
+    return RedirectResponse(u("/admin?msg=" + urllib.parse.quote("Test: " + m)), 303)
+
+
+@app.post("/admin/telegram-link")
+def telegram_link(req: Request):
+    """Find the chat of the person who last wrote /start to the bot and save it."""
+    if not is_admin(req):
+        return RedirectResponse(u("/admin/login"), 303)
+    if not TELEGRAM_BOT_TOKEN:
+        return RedirectResponse(u("/admin?msg=" + urllib.parse.quote("TELEGRAM_BOT_TOKEN tanımlı değil.")), 303)
+    try:
+        raw = urllib.request.urlopen(
+            f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/getUpdates?limit=50", timeout=10).read()
+        ups = json.loads(raw).get("result", [])
+    except Exception:
+        return RedirectResponse(u("/admin?msg=" + urllib.parse.quote("Telegram'a ulaşılamadı. Bot anahtarını kontrol et.")), 303)
+    chat = None
+    for up in reversed(ups):
+        m = up.get("message") or {}
+        ch = m.get("chat") or {}
+        if ch.get("type") == "private":
+            chat = ch
+            break
+    if not chat:
+        return RedirectResponse(u("/admin?msg=" + urllib.parse.quote("Önce Telegram'da botuna /start yaz, sonra tekrar dene.")), 303)
+    set_setting("telegram_chat_id", str(chat["id"]))
+    who = chat.get("username") or chat.get("first_name") or ""
+    try:
+        _telegram("Start Creative rezervasyon bildirimleri buraya gelecek.")
+    except Exception:
+        pass
+    return RedirectResponse(u("/admin?msg=" + urllib.parse.quote(f"Telegram bağlandı ({who}).")), 303)
+
+
+@app.post("/admin/status/{bid}")
+def set_status(req: Request, bid: int, status: str = Form(...), admin_note: str = Form("")):
+    if not is_admin(req):
+        return RedirectResponse(u("/admin/login"), 303)
+    if status not in ("pending", "confirmed", "declined", "cancelled"):
+        return RedirectResponse(u("/admin"), 303)
+    with connect() as c:
+        c.execute("UPDATE bookings SET status=?, admin_note=? WHERE id=?", (status, admin_note[:500], bid))
+    return RedirectResponse(u("/admin"), 303)
+
+
+@app.post("/admin/block")
+def block(req: Request, day: str = Form(...), note: str = Form("")):
+    if not is_admin(req):
+        return RedirectResponse(u("/admin/login"), 303)
+    if parse_day(day):
+        with connect() as c:
+            c.execute("INSERT OR REPLACE INTO blocked(day,note) VALUES(?,?)", (day, note[:200]))
+    return RedirectResponse(u("/admin"), 303)
+
+
+@app.post("/admin/unblock")
+def unblock(req: Request, day: str = Form(...)):
+    if not is_admin(req):
+        return RedirectResponse(u("/admin/login"), 303)
+    with connect() as c:
+        c.execute("DELETE FROM blocked WHERE day=?", (day,))
+    return RedirectResponse(u("/admin"), 303)
+
+
+def _ics_text(s):
+    return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+@app.get("/calendar.ics")
+def calendar_ics(key: str = ""):
+    if not hmac.compare_digest(key, ics_key()):
+        return PlainTextResponse("not found", 404)
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Start Creative//Booking//EN",
+             "X-WR-CALNAME:Start Creative bookings", "CALSCALE:GREGORIAN"]
+    with connect() as c:
+        rows = c.execute("SELECT * FROM bookings WHERE status IN ('confirmed','pending')").fetchall()
+    stamp = datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
+    for b in rows:
+        d = date.fromisoformat(b["day"])
+        st = datetime(d.year, d.month, d.day, b["start"], tzinfo=TZ).astimezone(ZoneInfo("UTC"))
+        en = st + timedelta(hours=b["hours"])
+        svc = SERVICE_KEYS.get(b["service"], ("", b["service"]))[1]
+        prefix = "" if b["status"] == "confirmed" else "[Bekliyor] "
+        lines += [
+            "BEGIN:VEVENT", f"UID:booking-{b['id']}@startcreative.ca", f"DTSTAMP:{stamp}",
+            f"DTSTART:{st.strftime('%Y%m%dT%H%M%SZ')}", f"DTEND:{en.strftime('%Y%m%dT%H%M%SZ')}",
+            f"SUMMARY:{_ics_text(prefix + svc + ' – ' + b['name'])}",
+            f"LOCATION:{_ics_text(b['city'] or '')}",
+            f"DESCRIPTION:{_ics_text(b['email'] + ' ' + (b['phone'] or '') + chr(10) + (b['notes'] or ''))}",
+            "END:VEVENT",
+        ]
+    lines.append("END:VCALENDAR")
+    return Response("\r\n".join(lines) + "\r\n", media_type="text/calendar; charset=utf-8")

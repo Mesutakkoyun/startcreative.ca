@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a shoot | Start Creative</title>
+<meta name="description" content="Book a photography, videography or production session with Start Creative in Ottawa, Gatineau, Montréal and Toronto.">
+<link rel="canonical" href="https://startcreative.ca/booking/">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0c;--bg2:#151513;--line:#2a2a26;--ink:#f3efe6;--mute:#a39e92;--accent:#e8553a;--accent2:#f2b84b;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:rgba(13,13,12,.9)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--serif);font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px}
+.logo span{color:var(--accent)}
+.navr{display:flex;gap:18px;align-items:center;font-size:15px;color:var(--mute)}
+.navr a:hover{color:var(--ink)}
+.lang{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--ink);background:none;cursor:pointer;font-family:var(--sans)}
+.head{padding:64px 0 30px}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);font-weight:600;margin-bottom:16px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-.02em}
+.lead{color:var(--mute);max-width:620px;margin-top:16px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;padding-bottom:80px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card h2{font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:16px;display:flex;gap:12px;align-items:baseline}
+.card h2 b{font-family:var(--sans);font-size:13px;color:var(--accent2);letter-spacing:.14em}
+.step{margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:10px 16px;font:500 14px var(--sans);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--mute)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.cal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-top b{font-family:var(--serif);font-weight:400;font-size:20px}
+.arrow{background:none;border:1px solid var(--line);color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px}
+.arrow:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal .dow{font-size:12px;color:var(--mute);padding:4px 0}
+.cal button{aspect-ratio:1;border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;font:500 14px var(--sans);cursor:pointer}
+.cal button:hover:not(:disabled){border-color:var(--accent2)}
+.cal button:disabled{color:#55524a;border-color:transparent;cursor:default}
+.cal button.full{text-decoration:line-through}
+.cal button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.hint{color:var(--mute);font-size:14px}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:13px 14px;font:15px var(--sans)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent2)}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp{position:absolute;left:-9999px}
+.summary{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:15px}
+.summary div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.summary span{color:var(--mute)}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 26px;border-radius:99px;font:600 15px var(--sans);border:0;cursor:pointer;margin-top:18px;width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.err{color:#ff8b74;font-size:14px;margin-top:10px;min-height:20px}
+.done{text-align:center;padding:40px 10px}
+.done h2{justify-content:center;font-size:30px}
+.done p{color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+  <a href="/" class="logo"><img src="/img/logo-mark.png" alt="" width="34" height="34">Start<span>.</span>Creative</a>
+  <div class="navr">
+    <a href="/" data-en="← Back to site" data-fr="← Retour au site">← Back to site</a>
+    <button class="lang" id="lang">FR</button>
+  </div>
+</nav></header>
+
+<main class="wrap">
+  <div class="head">
+    <div class="eyebrow" data-en="Booking" data-fr="Réservation">Booking</div>
+    <h1 data-en="Book your shoot." data-fr="Réservez votre séance.">Book your shoot.</h1>
+    <p class="lead" data-en="Pick a service, a day and a start time. We'll confirm by email within one business day. Nothing is charged online." data-fr="Choisissez un service, une date et une heure. Nous confirmons par courriel en un jour ouvrable. Aucun paiement en ligne.">Pick a service, a day and a start time. We'll confirm by email within one business day. Nothing is charged online.</p>
+  </div>
+
+  <div class="grid" id="grid">
+    <div class="card">
+      <div class="step">
+        <h2><b>01</b><span data-en="Service" data-fr="Service">Service</span></h2>
+        <div class="chips" id="services">
+          {% for key, en, fr in services %}<button type="button" class="chip" data-v="{{ key }}" data-en="{{ en }}" data-fr="{{ fr }}">{{ en }}</button>{% endfor %}
+        </div>
+      </div>
+      <div class="step">
+        <h2><b>02</b><span data-en="Length" data-fr="Durée">Length</span></h2>
+        <div class="chips" id="lengths">
+          {% for h, en, fr in lengths %}<button type="button" class="chip{% if h == 1 %} on{% endif %}" data-v="{{ h }}" data-en="{{ en }}" data-fr="{{ fr }}">{{ en }}</button>{% endfor %}
+        </div>
+      </div>
+      <div class="step">
+        <h2><b>03</b><span data-en="Day &amp; time" data-fr="Date et heure">Day &amp; time</span></h2>
+        <div class="cal-top">
+          <button type="button" class="arrow" id="prev" aria-label="Previous month">‹</button>
+          <b id="mlabel"></b>
+          <button type="button" class="arrow" id="next" aria-label="Next month">›</button>
+        </div>
+        <div class="cal" id="cal"></div>
+        <label id="slotlabel" data-en="Start time" data-fr="Heure de début">Start time</label>
+        <div class="slots" id="slots"><span class="hint" data-en="Choose a day first." data-fr="Choisissez d'abord une date.">Choose a day first.</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><b>04</b><span data-en="Your details" data-fr="Vos coordonnées">Your details</span></h2>
+      <form id="f" novalidate>
+        <label for="name" data-en="Name" data-fr="Nom">Name</label>
+        <input id="name" name="name" required autocomplete="name">
+        <div class="row">
+          <div><label for="email" data-en="Email" data-fr="Courriel">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email"></div>
+          <div><label for="phone" data-en="Phone (optional)" data-fr="Téléphone (facultatif)">Phone (optional)</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <label for="city" data-en="Shoot location" data-fr="Lieu du tournage">Shoot location</label>
+        <select id="city" name="city">{% for c in cities %}<option>{{ c }}</option>{% endfor %}</select>
+        <label for="notes" data-en="About the project" data-fr="Le projet">About the project</label>
+        <textarea id="notes" name="notes" data-ph-en="What are we shooting? Address, number of people, deliverables…" data-ph-fr="Que tournons-nous? Adresse, nombre de personnes, livrables…" placeholder="What are we shooting? Address, number of people, deliverables…"></textarea>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="summary" id="sum"></div>
+        <button class="btn" id="send" type="submit" disabled data-en="Send booking request" data-fr="Envoyer la demande">Send booking request</button>
+        <div class="err" id="err" role="alert"></div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">© Start Creative · <a href="mailto:info@startcreative.ca">info@startcreative.ca</a> · (437) 231-1277</div></footer>
+
+<script>
+const API = "{{ base }}";
+const TS = {{ ts }};
+const T = {
+  en:{months:["January","February","March","April","May","June","July","August","September","October","November","December"],dow:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+      none:"No free times on this day. Try another day or a shorter length.",choose:"Choose a day first.",service:"Service",when:"When",length:"Length",pick:"Pick a service, day and time above.",
+      missing:"Please add your name and a valid email.",taken:"Sorry, that time was just taken. Please pick another.",rate:"Too many requests. Please try again later or email us.",fail:"Something went wrong. Please try again or email info@startcreative.ca.",
+      doneT:"Request sent. Thank you!",doneP:"We'll confirm your booking by email within one business day."},
+  fr:{months:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],dow:["lun","mar","mer","jeu","ven","sam","dim"],
+      none:"Aucune disponibilité ce jour-là. Essayez une autre date ou une durée plus courte.",choose:"Choisissez d'abord une date.",service:"Service",when:"Quand",length:"Durée",pick:"Choisissez un service, une date et une heure ci-dessus.",
+      missing:"Veuillez indiquer votre nom et un courriel valide.",taken:"Désolé, cette heure vient d'être prise. Choisissez-en une autre.",rate:"Trop de demandes. Réessayez plus tard ou écrivez-nous.",fail:"Une erreur s'est produite. Réessayez ou écrivez à info@startcreative.ca.",
+      doneT:"Demande envoyée. Merci!",doneP:"Nous confirmerons votre réservation par courriel en un jour ouvrable."}
+};
+let lang='en'; try{ if((navigator.language||'').startsWith('fr')) lang='fr'; }catch(e){}
+const st={service:null,hours:1,day:null,start:null};
+const today=new Date(); let view=new Date(today.getFullYear(),today.getMonth(),1);
+const maxDate=new Date(today.getTime()+{{ max_days }}*864e5);
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fmtH=h=>lang==='fr'?`${h} h`:(h===12?'12 PM':h>12?`${h-12} PM`:`${h} AM`);
+
+function setLang(l){lang=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[l];});
+  document.querySelectorAll('[data-ph-en]').forEach(el=>{el.placeholder=el.dataset['ph'+(l==='en'?'En':'Fr')];});
+  $('lang').textContent=l==='en'?'FR':'EN'; drawCal(); drawSlots(); summary();}
+$('lang').onclick=()=>setLang(lang==='en'?'fr':'en');
+
+function chips(id,key,cb){document.querySelectorAll(`#${id} .chip`).forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(`#${id} .chip`).forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  st[key]=key==='hours'?+b.dataset.v:b.dataset.v; cb&&cb(); summary();});}
+chips('services','service'); chips('lengths','hours',()=>{st.start=null;loadMonth();if(st.day)loadSlots();});
+
+let monthData={}, slotData=null;
+async function loadMonth(){const m=`${view.getFullYear()}-${pad(view.getMonth()+1)}`;
+  try{const r=await fetch(`${API}/api/month?month=${m}&hours=${st.hours}`);monthData=(await r.json()).days||{};}catch(e){monthData={};}
+  drawCal();}
+function drawCal(){const t=T[lang];$('mlabel').textContent=`${t.months[view.getMonth()]} ${view.getFullYear()}`;
+  const c=$('cal');c.innerHTML=t.dow.map(d=>`<div class="dow">${d}</div>`).join('');
+  const off=(view.getDay()+6)%7; for(let i=0;i<off;i++)c.insertAdjacentHTML('beforeend','<div></div>');
+  const days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  for(let d=1;d<=days;d++){const k=iso(new Date(view.getFullYear(),view.getMonth(),d));const s=monthData[k]||'closed';
+    const b=document.createElement('button');b.type='button';b.textContent=d;b.disabled=s!=='open';if(s==='full')b.classList.add('full');
+    if(st.day===k)b.classList.add('on');b.onclick=()=>{st.day=k;st.start=null;drawCal();loadSlots();summary();};c.appendChild(b);}
+  $('prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+  $('next').disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>maxDate;}
+$('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);loadMonth();};
+$('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);loadMonth();};
+
+async function loadSlots(){slotData=null;drawSlots();
+  try{const r=await fetch(`${API}/api/slots?day=${st.day}&hours=${st.hours}`);slotData=(await r.json()).slots||[];}catch(e){slotData=[];}
+  drawSlots();}
+function drawSlots(){const el=$('slots'),t=T[lang];
+  if(!st.day){el.innerHTML=`<span class="hint">${t.choose}</span>`;return;}
+  if(slotData===null){el.innerHTML='<span class="hint">…</span>';return;}
+  if(!slotData.length){el.innerHTML=`<span class="hint">${t.none}</span>`;return;}
+  el.innerHTML='';slotData.forEach(h=>{const b=document.createElement('button');b.type='button';b.className='chip'+(st.start===h?' on':'');
+    b.textContent=fmtH(h);b.onclick=()=>{st.start=h;drawSlots();summary();};el.appendChild(b);});}
+
+function summary(){const t=T[lang],ready=st.service&&st.day&&st.start!==null;$('send').disabled=!ready;
+  if(!ready){$('sum').innerHTML=`<span class="hint">${t.pick}</span>`;return;}
+  const svc=document.querySelector(`#services .chip[data-v="${st.service}"]`).dataset[lang];
+  const len=document.querySelector(`#lengths .chip[data-v="${st.hours}"]`).dataset[lang];
+  const [y,m,d]=st.day.split('-').map(Number);const date=new Date(y,m-1,d).toLocaleDateString(lang==='fr'?'fr-CA':'en-CA',{weekday:'long',month:'long',day:'numeric'});
+  $('sum').innerHTML=`<div><span>${t.service}</span><b>${svc}</b></div><div><span>${t.length}</span><b>${len}</b></div><div><span>${t.when}</span><b>${date}, ${fmtH(st.start)}–${fmtH(st.start+st.hours)}</b></div>`;}
+
+$('f').onsubmit=async e=>{e.preventDefault();const t=T[lang],f=new FormData(e.target);$('err').textContent='';
+  const email=(f.get('email')||'').trim();
+  if(!(f.get('name')||'').trim()||!/^\S+@\S+\.\S+$/.test(email)){$('err').textContent=t.missing;return;}
+  $('send').disabled=true;
+  try{const r=await fetch(`${API}/api/book`,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({...st,name:f.get('name'),email,phone:f.get('phone'),city:f.get('city'),notes:f.get('notes'),website:f.get('website'),lang,ts:TS})});
+    if(r.ok){$('grid').innerHTML=`<div class="card done" style="grid-column:1/-1"><h2>${t.doneT}</h2><p>${t.doneP}</p></div>`;return;}
+    const j=await r.json().catch(()=>({}));
+    if(j.error==='taken'){$('err').textContent=t.taken;st.start=null;loadSlots();loadMonth();}
+    else if(j.error==='rate'){$('err').textContent=t.rate;}
+    else if(j.error==='missing'){$('err').textContent=t.missing;}
+    else $('err').textContent=t.fail;
+  }catch(err){$('err').textContent=t.fail;}
+  summary();};
+
+if(lang==='fr') setLang('fr'); else {summary();}
+loadMonth();
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rezervasyon paneli</title><meta name="robots" content="noindex">{% include "_style.html" %}</head>
+<body><div class="wrap">
+<div class="top"><div><h1>Rezervasyonlar</h1>
+<div class="mute">Bildirim: {% if notify_set %}{{ notify_set|join(', ') }}{% else %}kapalı (yeni talepleri burada görürsün){% endif %} · Sayfa: <a href="{{ u('/') }}" target="_blank">{{ u('/') }}</a></div></div>
+<a class="b" href="{{ u('/admin/logout') }}">Çıkış</a></div>
+{% if msg %}<div class="card" style="border-color:#f2b84b;margin-top:14px">{{ msg }}</div>{% endif %}
+
+{% macro row(b, actions) %}
+<div class="card">
+ <div class="top"><b>{{ b.day }} · {{ '%02d'|format(b.start) }}:00–{{ '%02d'|format(b.start + b.hours) }}:00 · {{ services[b.service][1] if b.service in services else b.service }} ({{ b.hours }} sa)</b>
+ <span class="tag {{ b.status }}">{{ {'pending':'Bekliyor','confirmed':'Onaylı','declined':'Reddedildi','cancelled':'İptal'}[b.status] }}</span></div>
+ <div>{{ b.name }} · <a href="mailto:{{ b.email }}">{{ b.email }}</a>{% if b.phone %} · <a href="tel:{{ b.phone }}">{{ b.phone }}</a>{% endif %} · {{ b.city }} · {{ 'FR' if b.lang=='fr' else 'EN' }}</div>
+ {% if b.notes %}<div class="mute" style="white-space:pre-wrap;margin-top:6px">{{ b.notes }}</div>{% endif %}
+ {% if b.admin_note %}<div class="mute">Not: {{ b.admin_note }}</div>{% endif %}
+ <div class="mute">Talep: {{ b.created_at[:16].replace('T',' ') }}</div>
+ {% for st, label, cls in actions %}
+ <form class="inline" method="post" action="{{ u('/admin/status/' ~ b.id) }}"><input type="hidden" name="status" value="{{ st }}"><input type="hidden" name="admin_note" value="{{ b.admin_note or '' }}"><button class="b {{ cls }}">{{ label }}</button></form>
+ {% endfor %}
+</div>
+{% endmacro %}
+
+<h2>Bekleyen talepler ({{ pending|length }})</h2>
+{% for b in pending %}{{ row(b, [('confirmed','Onayla','ok'),('declined','Reddet','no')]) }}{% else %}<p class="mute">Bekleyen talep yok.</p>{% endfor %}
+<p class="mute">Onay veya red müşteriye kendiliğinden e-posta göndermez; ona sen yazarsın.</p>
+
+<h2>{% if show=='all' %}Geçmiş ve diğerleri{% else %}Yaklaşan onaylı çekimler{% endif %} · <a href="{{ u('/admin?show=' ~ ('upcoming' if show=='all' else 'all')) }}">{% if show=='all' %}yaklaşanlar{% else %}tümünü gör{% endif %}</a></h2>
+{% for b in rest %}{{ row(b, [('cancelled','İptal et','no')] if b.status=='confirmed' else [('pending','Beklemeye al','')]) }}{% else %}<p class="mute">Kayıt yok.</p>{% endfor %}
+
+<h2>Kapalı günler</h2>
+<form class="inline card" method="post" action="{{ u('/admin/block') }}" style="display:flex"><input type="date" name="day" required><input name="note" placeholder="Not (isteğe bağlı)"><button class="b">Günü kapat</button></form>
+{% for d in blocked %}<form class="inline" method="post" action="{{ u('/admin/unblock') }}"><span class="tag">{{ d.day }}{% if d.note %} · {{ d.note }}{% endif %}</span><input type="hidden" name="day" value="{{ d.day }}"><button class="b">Aç</button></form> {% endfor %}
+
+<h2>Bildirimler</h2>
+<div class="card">
+ <div class="mute">Açık kanallar: {% if notify_set %}{{ notify_set|join(', ') }}{% else %}yok{% endif %}</div>
+ {% if tg_token and not tg_linked %}<div style="margin-top:8px">Telegram: botuna Telegram'da /start yaz, sonra bu düğmeye bas.</div>{% endif %}
+ {% if tg_token %}<form class="inline" method="post" action="{{ u('/admin/telegram-link') }}"><button class="b">{% if tg_linked %}Telegram'ı yeniden bağla{% else %}Telegram'ı bağla{% endif %}</button></form>{% endif %}
+ <form class="inline" method="post" action="{{ u('/admin/test-notify') }}"><button class="b ok">Test bildirimi gönder</button></form>
+</div>
+
+<h2>Takvim</h2>
+<div class="card"><div class="mute">Bu adresi Google veya Apple Takvim'e "URL ile abone ol" olarak eklersen çekimler takviminde görünür. Adresi kimseyle paylaşma.</div><code>{{ ics_url }}</code></div>
+</div></body></html>
