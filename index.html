@@ -5,7 +5,7 @@
 <title>Start Creative: Photo, film and production in Ottawa, Gatineau, Montréal and Toronto</title>
 <meta name="description" content="Start Creative: commercial photography, cinematic video and full production in Ottawa, Gatineau, Montréal and Toronto.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/three@0.170.0/ 'sha256-KaCQ16LwBe52fn5WK6NPUo6A+7xz3Ys9Aot3mqsPXd4=' 'sha256-nGWaryqpjjqfFMh0kiOrscLOYmZRHu/3KcMW2ap7wow=' 'sha256-5HsgrHq9Ob2SHTW7dyz0OdOwrDO491OX/kpl8BgQnuQ='; style-src https://fonts.googleapis.com/css2 'sha256-I09Kab+WQRCySwHzymTFZQ5mb7h2AQI1Xw11YBWpSZo='; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/three@0.170.0/ 'sha256-KaCQ16LwBe52fn5WK6NPUo6A+7xz3Ys9Aot3mqsPXd4=' 'sha256-bRLBU4vhOF/83yiW7gGWU+lby2m5vHj4h1vTQ6vvz1E=' 'sha256-jvPYuBjZrn6dLRbY2tbWg/8mwn7reh4sq31IsIuizZU='; style-src https://fonts.googleapis.com/css2 'sha256-QI5kbxnq3oyb8CRdv8bBNexBPu+z/c9iyGm16B0e4Ms='; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://startcreative.ca/">
@@ -66,11 +66,11 @@ nav .btn{min-height:46px;padding:0 20px;font-size:17px}
 .foot p{max-width:52ch}
 
 .tell{padding-block:clamp(90px,13vw,220px)}
-.tell p{max-width:none;font:400 clamp(30px,5.05vw,96px)/1.14 "Special Gothic Expanded One","Arial Black",sans-serif;letter-spacing:-.035em;text-wrap:pretty}
-.tell a{color:var(--blue);text-decoration-thickness:.06em;text-underline-offset:.12em;text-decoration-skip-ink:auto}
-.tell a:hover{color:inherit}
-.tell .in{display:inline-block;width:1.72em;height:.8em;vertical-align:-.1em;margin:0 .06em;overflow:hidden}
-.tell .in>*{width:100%;height:100%;object-fit:cover}
+.tell p{max-width:none;font:400 clamp(29px,5.05vw,100px)/1.34 "Special Gothic Expanded One","Arial Black",sans-serif;letter-spacing:-.035em;text-wrap:balance}
+.tell a{color:var(--blue);white-space:nowrap;text-decoration-thickness:.06em;text-underline-offset:.12em}
+.tell a:hover{text-decoration-thickness:.11em}
+.tell .in{display:inline-block;width:2.1em;height:1.02em;vertical-align:-.17em;margin-right:.16em;overflow:hidden}
+.tell .in>*{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.tell a:is(:hover,:focus-visible) .in>*{transform:scale(1.12)}
 
 .strip{padding:0}
 .strip .hold{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
@@ -159,16 +159,21 @@ nav .btn{min-height:46px;padding:0 20px;font-size:17px}
 .cover h2{font-size:clamp(44px,10vw,200px)}.cover p{max-width:36ch}
 .case .rows{padding:6px}
 
-.formy{min-height:100svh;padding-top:110px;display:grid;align-content:end;gap:clamp(24px,4vh,56px)}
-form{font:400 clamp(24px,3.15vw,58px)/1.42 "Special Gothic Expanded One","Arial Black",sans-serif;letter-spacing:-.035em;max-width:1500px}
-form input,form select,form textarea{font:inherit;letter-spacing:inherit;color:var(--amber);background:none;border:0;border-bottom:.07em solid currentColor;border-radius:0;padding:0 .08em;margin:0 .06em;max-width:100%;height:1.24em;line-height:1.2;field-sizing:content;min-width:4.2em;vertical-align:baseline;appearance:none}
-form select{cursor:pointer;min-width:0;padding-right:.75em;background:linear-gradient(45deg,#0000 50%,currentColor 50%) calc(100% - .28em) 55%/.24em .2em no-repeat,linear-gradient(-45deg,#0000 50%,currentColor 50%) calc(100% - .06em) 55%/.24em .2em no-repeat}
-.k{white-space:nowrap}.k textarea{white-space:pre-wrap}
-form option{color:#060b34;font:400 18px "Special Gothic",sans-serif}
-form ::placeholder{color:#ffd694;opacity:1}form input{color-scheme:dark}
-form textarea{resize:none;overflow:hidden;height:auto;vertical-align:-.3em;min-height:1.24em}
-form :focus-visible{outline:none;background-color:#060b3488}
-form .row{margin-top:1.1rem;font:400 18px/1.5 "Special Gothic",sans-serif;letter-spacing:0}
+.formy{min-height:100svh;padding-top:104px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,80px);align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:clamp(20px,2.6vw,44px);font-size:17px}
+form fieldset{border:0;margin:0;padding:0;min-width:0;grid-column:1/-1}form .w{grid-column:1/-1}
+form legend,form .f{font-weight:600;padding:0}form .f{display:grid;gap:8px;align-content:start}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.opts label{position:relative;cursor:pointer}.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opts span{display:grid;place-items:center;min-height:56px;padding:6px 12px;text-align:center;background:#fff;font-weight:600;box-shadow:inset 0 0 0 1px #060b3480}
+.opts input:hover+span{box-shadow:inset 0 0 0 2px var(--blue)}.opts input:checked+span{background:var(--blue);color:#fff;box-shadow:none}
+.opts input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+form .f>*{font:400 18px/1.4 "Special Gothic",system-ui,sans-serif;color:#060b34;background:#fff;border:0;border-radius:0;box-shadow:inset 0 0 0 1px #060b3480;width:100%;min-width:0;height:54px;padding:0 14px;margin:0;appearance:none;color-scheme:light}
+form .f>textarea{height:auto;min-height:104px;padding:13px 14px;resize:vertical;display:block}
+form .f>select{cursor:pointer;padding-right:40px;background:linear-gradient(45deg,#0000 50%,#060b34 50%) calc(100% - 22px) 50%/7px 7px no-repeat,linear-gradient(-45deg,#0000 50%,#060b34 50%) calc(100% - 15px) 50%/7px 7px no-repeat,#fff}
+form .f>:hover{box-shadow:inset 0 0 0 2px var(--blue)}form .f>:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--blue)}
+form ::placeholder{color:#4a5280;opacity:1}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}form #said{margin:0;font-size:16px;max-width:60ch}
 
 footer{position:relative;z-index:2;background:var(--bg);transition:background-color .5s;padding:clamp(56px,7vw,120px) var(--pad) 36px;display:grid;gap:clamp(30px,5vw,90px)}
 footer .cols{display:grid;grid-template-columns:2fr 1.3fr 1fr;gap:30px}
@@ -211,8 +216,8 @@ dialog .c{top:10px;right:10px}#box .v{left:6px;bottom:8px}#box .w{right:6px;bott
  .cover{height:78svh}
  .studio>.over{grid-template-columns:1fr;gap:14px}
  .seg{gap:0 24px}
- form{line-height:1.5}
- .last{min-height:88svh}.formy{padding-top:40svh}
+ .formy{grid-template-columns:1fr;gap:26px}form{grid-template-columns:1fr;gap:18px;margin-inline:calc(4px - var(--pad))}
+ .last{min-height:88svh}.formy{padding-top:clamp(210px,34svh,460px)}
  footer .cols{grid-template-columns:1fr;gap:14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -305,17 +310,16 @@ const STRIP=[['c-afffair',70,1.6,1,'Afffair',['Runway film','Film de défilé']]
 const FILMS=[['c-delta',['Commercials','Publicités'],'Delta Dental',1],['c-kolay',['Music videos','Vidéoclips'],'Dile Kolay'],['c-ataker',['Fashion films','Films de mode'],'John Paul Ataker'],['c-gentile',['Lookbook films','Films de lookbook'],'Giovane Gentile',1],['c-dental',['Motion graphics','Animation graphique'],'Dental Monitoring'],['c-milk',['Product films','Films de produit'],'Wegan']];
 const form={name:'',email:'',service:0,city:0,date:'',about:''};
 const SERV=[['Photography','Photographie'],['Videography','Vidéographie'],['Full production','Production complète'],['Other','Autre']], CITY=['Ottawa','Gatineau','Montréal','Toronto',['Other','Autre']];
-const SERVS=[['a photo shoot','une séance photo'],['a video shoot','un tournage vidéo'],['photo and film together','photo et film ensemble'],['something else','autre chose']], CITYS=['Ottawa','Gatineau','Montréal','Toronto',['another city','une autre ville']];
 const opts=(a,v)=>a.map((x,i)=>`<option value="${i}"${i==v?' selected':''}>${t(x)}</option>`).join('');
-const field=(n,ph,l,x='')=>`<input name="${n}" placeholder="${t(ph)}" aria-label="${t(l)}" value="${esc(form[n])}" ${x}>`;
+const field=(n,x='')=>`<input name="${n}" value="${esc(form[n])}" ${x}>`;
 
 const PAGES={
 home:()=>`
 <section class="open1" data-g="b"><div class="pic"><video id="hero" src="/img/v4/hero.mp4" poster="/img/v4/hero.jpg" muted loop playsinline preload="auto"${calm?'':' data-auto'} aria-label="${t(['Moments from our films','Extraits de nos films'])}"></video></div>
 <div class="over">${lines(['Make them|look twice','Attirez tous|les regards'])}<div class="foot"><p class="lead">${t(['Start Creative films and photographs companies, hotels, artists and events in Ottawa, Gatineau, Montréal and Toronto.','Start Creative filme et photographie entreprises, hôtels, artistes et événements à Ottawa, Gatineau, Montréal et Toronto.'])}</p><div class="row">${cta()}<button class="line" data-cine>${t(['Watch the showreel','Voir la bande démo'])}</button></div></div></div></section>
 <section class="wall p tell"><p>${t([
- 'We <a href="#photography">photograph</a> <span class="in">@st3</span> products, people and places, <a href="#film">film</a> <span class="in">@c-kolay</span> the stories behind them and <a href="#production">produce</a> <span class="in">@c-set</span> the whole shoot, so you only make one call.',
- 'Nous <a href="#photography">photographions</a> <span class="in">@st3</span> produits, visages et lieux, <a href="#film">filmons</a> <span class="in">@c-kolay</span> leur histoire et <a href="#production">produisons</a> <span class="in">@c-set</span> tout le tournage. Vous ne faites qu’un appel.']).replace(/@([\w-]+)/g,(m,k)=>media(k,'20vw'))}</p></section>
+ 'We <a href="#photography"><span class="in" aria-hidden="true">@ho7</span>photograph</a> products, people and places, <a href="#film"><span class="in" aria-hidden="true">@c-oud</span>film</a> the stories behind them and <a href="#production"><span class="in" aria-hidden="true">@c-set</span>produce</a> the whole shoot, so you only make one call.',
+ 'Nous <a href="#photography"><span class="in" aria-hidden="true">@ho7</span>photographions</a> produits, visages et lieux, <a href="#film"><span class="in" aria-hidden="true">@c-oud</span>filmons</a> leur histoire et <a href="#production"><span class="in" aria-hidden="true">@c-set</span>produisons</a> tout le tournage. Vous ne faites qu’un appel.']).replace(/@([\w-]+)/g,(m,k)=>media(k,'(max-width:860px) 30vw, 20vw'))}</p></section>
 <section class="wall n strip" id="strip"><div class="hold"><div class="track"><h2>${t(['Work that holds the room','Des images qui captent la salle'])}</h2>
 ${STRIP.map(x=>`<a href="#work${x[3]?'/'+x[3]:''}"><div class="pic" data-h="${x[1]}vh" data-a="${x[2]}">${media(x[0],'60vw')}</div><span class="cap"><b>${t(x[4])}</b><i>${t(x[5])}</i></span></a>`).join('')}
 <a class="end" href="#work">${t(['See all six projects','Voir les six projets'])}</a></div></div></section>
@@ -354,8 +358,15 @@ ${last('no7',['Yours could be the seventh','Le vôtre serait le septième'],'pho
 
 book:()=>`
 <section class="formy" data-g="b"><div class="over">${lines(['Tell us about|your shoot','Parlez-nous de|votre tournage'])}</div>
-<form id="form" class="over">${t(['I’m','Je m’appelle'])} ${field('name',['your name','votre nom'],['Your name','Votre nom'],'required maxlength="80" autocomplete="name"')} ${t(['and I need','et il me faut'])} <select name="service" aria-label="Service">${opts(SERVS,form.service)}</select> ${t(['in','à'])} <span class="k"><select name="city" aria-label="${t(['City','Ville'])}">${opts(CITYS,form.city)}</select>,</span> ${t(['ideally on','idéalement le'])} <span class="k">${field('date',['',''],['Preferred day','Jour souhaité'],'type="date"')}.</span> ${t(['It’s about','Le projet :'])} <span class="k"><textarea name="about" rows="1" maxlength="1200" placeholder="${t(['your project','votre projet'])}" aria-label="${t(['Your project','Votre projet'])}">${esc(form.about)}</textarea>.</span> ${t(['Write back to','Répondez-moi à'])} <span class="k">${field('email',['your email','votre courriel'],['Your email','Votre courriel'],'type="email" required maxlength="120" autocomplete="email"')}.</span>
-<div class="row"><button class="btn">${t(['Write the email','Préparer le courriel'])}</button><a class="line" href="https://startcreative.ca/booking/">${t(['Pick a time online','Choisir une heure en ligne'])}</a><p id="said" aria-live="polite">${t(['We reply within one business day. Nothing is charged online.','Réponse en un jour ouvrable. Aucun paiement en ligne.'])}</p></div></form></section>`};
+<form id="form" class="over p">
+<fieldset><legend>${t(['What do you need?','De quoi avez-vous besoin ?'])}</legend><div class="opts">${SERV.map((x,i)=>`<label><input type="radio" name="service" value="${i}"${i==form.service?' checked':''}><span>${t(x)}</span></label>`).join('')}</div></fieldset>
+<label class="f">${t(['Your name','Votre nom'])}${field('name','required maxlength="80" autocomplete="name"')}</label>
+<label class="f">${t(['Your email','Votre courriel'])}${field('email','type="email" required maxlength="120" autocomplete="email"')}</label>
+<label class="f">${t(['City','Ville'])}<select name="city">${opts(CITY,form.city)}</select></label>
+<label class="f">${t(['Preferred day (optional)','Jour souhaité (facultatif)'])}${field('date','type="date"')}</label>
+<label class="f w">${t(['About the project','À propos du projet'])}<textarea name="about" rows="3" maxlength="1200" placeholder="${t(['What are we filming or photographing, and where will it be used?','Que devons-nous filmer ou photographier, et pour quel usage ?'])}">${esc(form.about)}</textarea></label>
+<div class="w send"><button class="btn">${t(['Write the email','Préparer le courriel'])}</button><a class="line" href="https://startcreative.ca/booking/">${t(['Pick a time online','Choisir une heure en ligne'])}</a></div>
+<p class="w" id="said" aria-live="polite">${t(['The button opens your email app with everything filled in. We reply within one business day.','Le bouton ouvre votre application de courriel, tout est déjà rempli. Réponse en un jour ouvrable.'])}</p></form></section>`};
 /* ---------- Router and page controls ---------- */
 const UI={page:'home',part:-1,need:0,subj:0,fmt:0,key:.3,mx:0,my:0,moved:0,form,stage:null};
 const OLD={contact:'book'}; // links from the older pages: /#contact
@@ -376,7 +387,7 @@ function draw(){
 }
 /* a headline fills the width it is given, in either language */
 function fit(){
-  const h=$('#main h1'); if(!h)return; const W=$('#foot').clientWidth-2*parseFloat(getComputedStyle($('#foot')).paddingLeft),small=innerWidth<=860,k=UI.page=='book'&&!small?.62:1;
+  const h=$('#main h1'); if(!h)return; const W=$('#foot').clientWidth-2*parseFloat(getComputedStyle($('#foot')).paddingLeft),small=innerWidth<=860,k=UI.page=='book'&&!small?.46:1;
   const x=$('#foot .x');x.style.fontSize='100px';x.style.fontSize=W/x.getBoundingClientRect().width*99.5+'px';
   h.style.fontSize='100px';h.style.whiteSpace='nowrap'; let w=0;
   const wide=()=>h.querySelectorAll('span').forEach(s=>{s.style.display='inline-block';w=Math.max(w,s.getBoundingClientRect().width);s.style.display=''});
@@ -390,7 +401,7 @@ function lay(){const s=$('#strip');if(!s)return;const m=strip();s.style.height=m
 document.addEventListener('focusin',e=>{const s=strip();if(!s||!s.contains(e.target)||!e.target.matches(':focus-visible'))return;s.querySelector('.hold').scrollLeft=0;scrollTo(0,s.offsetTop+Math.max(0,Math.min(s.offsetHeight-innerHeight,e.target.offsetLeft-innerWidth*.2)))});
 const eye=new IntersectionObserver(a=>a.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{rootMargin:'10% 10%'}); // films only run while they are on screen
 function watch(){eye.disconnect();for(const k of['a','i','h'])$$('main [data-'+k+']').forEach(x=>x.style.setProperty('--'+k,x.dataset[k]));$$('video[data-auto]').forEach(v=>eye.observe(v));lay();tone()}
-function grow(){const x=$('#f textarea')||$('#form textarea');if(x&&!CSS.supports('field-sizing','content')){x.style.height='auto';x.style.height=x.scrollHeight+'px'}}
+function grow(){const x=$('#form textarea');if(x&&!CSS.supports('field-sizing','content')){x.style.height='auto';x.style.height=x.scrollHeight+'px'}}
 let was=0,away=false;
 function tone(){ // header and page take the ground of the section they are over
   const y=scrollY,s=secs(),H=$('header'),at=v=>s.find(x=>x.offsetTop+x.offsetHeight>v)||s[s.length-1];if(!s.length)return;
@@ -501,7 +512,7 @@ const tube=(a,b,h,m,y=0,c=.03)=>{const o=lathe([[a,-h/2],[b-c,-h/2],[b,-h/2+c],[
 const G=(...c)=>{const g=new THREE.Group();c.length&&g.add(...c);return g};
 const rod=(a,b,r,m)=>{const d=b.clone().sub(a),o=cyl(r,r,d.length(),m,0,0,0,14);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return o};
 const at=(o,x,y,z,ry=0,s=1)=>{o.position.set(x,y,z);o.rotation.y=ry;o.scale.setScalar(s);return o};
-const canvasTex=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');fn(x,w,h);const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;tx.redraw=()=>{x.clearRect(0,0,w,h);fn(x,w,h);tx.needsUpdate=true};return tx};
+const canvasTex=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});fn(x,w,h);const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;tx.redraw=()=>{x.clearRect(0,0,w,h);fn(x,w,h);tx.needsUpdate=true};return tx};
 
 // coated optical glass: clear in the middle, coloured reflections at the edge
 const HL={value:1};
@@ -655,11 +666,11 @@ book(){
   x.font='400 58px "Special Gothic Expanded One",Arial';x.fillText('Start Creative',36,84);
   c(36,120,1128,200,t(['Name','Nom']),form.name||t(['Your name here','Votre nom ici']),110);c(36,320,564,170,'Service',t(SERV[form.service]));c(600,320,564,170,t(['City','Ville']),t(CITY[form.city]));c(36,490,564,170,'Date',form.date||t(['Pick a day','À choisir']));c(600,490,564,170,t(['Roll, scene, take','Bobine, scène, prise']),'1, 1, 1');c(36,660,1128,164,t(['Project','Projet']),(form.about||t(['What are we making?','Quel est le projet ?'])).replace(/\s+/g,' ').slice(0,90),62)});
  const st=canvasTex(1200,130,(x,w,h)=>{x.fillStyle='#ffb02e';x.fillRect(0,0,w,h);x.fillStyle='#060b34';for(let i=-1;i<9;i++){x.beginPath();x.moveTo(i*160,h);x.lineTo(i*160+80,h);x.lineTo(i*160+150,0);x.lineTo(i*160+70,0);x.fill()}});
- const face=(w,h,m)=>mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:m,roughness:.55}),0,0,.081);
+ const face=(w,h,m)=>mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:m,roughness:.55}),0,0,.1);
  const bar=()=>G(box(4.2,.44,.16,K.black,0,0,0,.02),face(4.16,.41,st));
  const b=G(box(4.2,3.04,.16,K.black,0,0,0,.04),face(4.12,2.95,tx)),low=bar();low.position.y=1.74;const hinge=G(),top=bar();top.position.set(2.1,.22,0);hinge.position.set(-2.1,1.97,0);hinge.add(top);const h1=cyl(.13,.13,.22,K.brass,-1.95,1.96,0);h1.rotation.x=PI/2;
  const s=G(b,low,hinge,h1);s.position.y=2.25;const g=G(s);let a=.42,v=0,hit=0;
- return {g,tx,cams:[[0,2.9,20.5,0,2.75,0,-.32,.105]],clap(){hit=1},up(tm){const to=hit>0?0:.42;hit=max(0,hit-.03);v+=(to-a)*(hit>0?.35:.05);v*=hit>0?.8:.78;a+=v;if(a<0){a=0;v=0}hinge.rotation.z=a;s.rotation.set(UI.my*.06-.04,-.3+UI.mx*.16+sin(tm*.6)*.04,-.05)}};
+ return {g,tx,cams:[[0,2.9,20.5,0,2.75,0,.25,-.185]],clap(){hit=1},up(tm){const to=hit>0?0:.42;hit=max(0,hit-.03);v+=(to-a)*(hit>0?.35:.05);v*=hit>0?.8:.78;a+=v;if(a<0){a=0;v=0}hinge.rotation.z=a;s.rotation.set(UI.my*.06-.04,-.3+UI.mx*.16+sin(tm*.6)*.04,-.05)}};
 }};
 
 /* ---------- Stage loop ---------- */
