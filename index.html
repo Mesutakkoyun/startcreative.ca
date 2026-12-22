@@ -5,7 +5,7 @@
 <title>Start Creative: Photo, film and production in Ottawa, Gatineau, Montréal and Toronto</title>
 <meta name="description" content="Start Creative: commercial photography, cinematic video and full production in Ottawa, Gatineau, Montréal and Toronto.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/three@0.170.0/ 'sha256-KaCQ16LwBe52fn5WK6NPUo6A+7xz3Ys9Aot3mqsPXd4=' 'sha256-11YG/jU5etXJblZVmhosmM/L9Kuwu5B+KGHB4Rf74cg=' 'sha256-EIrlEOUnkOLmYSs0MWbAdZwL0Xv9PBLRK7GdaTBbCCM='; style-src https://fonts.googleapis.com/css2 'sha256-VSF3sGK89cfcfDgKQnm4eipMvJB8g1ifMDnd+KM3hw0='; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/three@0.170.0/ 'sha256-KaCQ16LwBe52fn5WK6NPUo6A+7xz3Ys9Aot3mqsPXd4=' 'sha256-kbIdTs1ppuxEFWqoEEyXNLY+cCSmpAkPWCVMtJSpuFA=' 'sha256-EIrlEOUnkOLmYSs0MWbAdZwL0Xv9PBLRK7GdaTBbCCM='; style-src https://fonts.googleapis.com/css2 'sha256-4rigGr7b59Dcv19U7Vw4EvmAPrsxB+f9OQjucILwZAc='; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://startcreative.ca/">
@@ -65,12 +65,22 @@ nav .btn{min-height:46px;padding:0 20px;font-size:17px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:20px 48px;flex-wrap:wrap}
 .foot p{max-width:52ch}
 
-.tell{padding-block:clamp(90px,13vw,220px)}
-.tell p{max-width:none;font:400 clamp(29px,5.05vw,100px)/1.34 "Special Gothic Expanded One","Arial Black",sans-serif;letter-spacing:-.035em;text-wrap:balance}
-.tell a{color:var(--blue);white-space:nowrap;text-decoration-thickness:.06em;text-underline-offset:.12em}
-.tell a:hover{text-decoration-thickness:.11em}
-.tell .in{display:inline-block;width:2.1em;height:1.02em;vertical-align:-.17em;margin-right:.16em;overflow:hidden}
-.tell .in>*{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.tell a:is(:hover,:focus-visible) .in>*{transform:scale(1.12)}
+.tell{padding-block:clamp(72px,9vw,150px)}
+.tell>p{max-width:22ch;font:400 clamp(26px,4.1vw,74px)/1.16 "Special Gothic Expanded One","Arial Black",sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.tell>p a{color:var(--blue);text-decoration-thickness:.07em;text-underline-offset:.12em}
+.tell>p a:hover{text-decoration-thickness:.12em}
+.tell-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,26px);margin-top:clamp(34px,4.8vw,68px)}
+.tell-card{display:flex;flex-direction:column;text-decoration:none;background:#fff;color:var(--night);overflow:hidden;box-shadow:0 10px 28px #060b341c;transition:transform .25s,box-shadow .25s}
+.tell-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px #060b342e}
+.tell-card .pic{aspect-ratio:16/10;overflow:hidden;background:var(--night)}
+.tell-card .pic>*{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tell-card:hover .pic>*{transform:scale(1.05)}
+.tell-meta{padding:clamp(16px,1.6vw,24px);display:grid;gap:6px}
+.tell-meta small{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.tell-meta b{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:400 clamp(20px,1.8vw,30px)/1.05 "Special Gothic Expanded One","Arial Black",sans-serif;letter-spacing:-.03em}
+.tell-meta span{font-size:15.5px;line-height:1.4;color:#4a5280}
+@media(max-width:1024px){.tell-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tell-card:last-child{grid-column:1/-1}.tell-card:last-child .pic{aspect-ratio:21/9}}
+@media(max-width:640px){.tell-grid{grid-template-columns:1fr;gap:16px}.tell-card:last-child{grid-column:auto}.tell-card:last-child .pic{aspect-ratio:16/10}}
 
 .strip{padding:0}
 .strip .hold{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
@@ -319,8 +329,13 @@ home:()=>`
 <section class="open1" data-g="b"><div class="pic"><video id="hero" src="/img/v4/hero.mp4" poster="/img/v4/hero.jpg" muted loop playsinline preload="auto"${calm?'':' data-auto'} aria-label="${t(['Moments from our films','Extraits de nos films'])}"></video></div>
 <div class="over">${lines(['Make them|look twice','Attirez tous|les regards'])}<div class="foot"><p class="lead">${t(['Start Creative films and photographs companies, hotels, artists and events in Ottawa, Gatineau, Montréal and Toronto.','Start Creative filme et photographie entreprises, hôtels, artistes et événements à Ottawa, Gatineau, Montréal et Toronto.'])}</p><div class="row">${cta()}<button class="line" data-cine>${t(['Watch the showreel','Voir la bande démo'])}</button></div></div></div></section>
 <section class="wall p tell"><p>${t([
- 'We <a href="#photography"><span class="in" aria-hidden="true">@ho7</span>photograph</a> products, people and places, <a href="#film"><span class="in" aria-hidden="true">@c-oud</span>film</a> the stories behind them and <a href="#production"><span class="in" aria-hidden="true">@c-set</span>produce</a> the whole shoot, so you only make one call.',
- 'Nous <a href="#photography"><span class="in" aria-hidden="true">@ho7</span>photographions</a> produits, visages et lieux, <a href="#film"><span class="in" aria-hidden="true">@c-oud</span>filmons</a> leur histoire et <a href="#production"><span class="in" aria-hidden="true">@c-set</span>produisons</a> tout le tournage. Vous ne faites qu’un appel.']).replace(/@([\w-]+)/g,(m,k)=>media(k,'(max-width:860px) 30vw, 20vw'))}</p></section>
+ 'We <a href="#photography">photograph</a> products, people and places, <a href="#film">film</a> the stories behind them and <a href="#production">produce</a> the whole shoot, so you only make one call.',
+ 'Nous <a href="#photography">photographions</a> produits, visages et lieux, <a href="#film">filmons</a> leur histoire et <a href="#production">produisons</a> tout le tournage. Vous ne faites qu’un appel.'])}</p>
+<div class="tell-grid">${[
+ ['01','#photography','ho7',['Photography','Photographie'],['Products, portraits, hotels and fashion lookbooks.','Produits, portraits, hôtels et lookbooks mode.']],
+ ['02','#film','c-oud',['Film','Film'],['Brand films, commercials, music videos and reels.','Films de marque, publicités, vidéoclips et reels.']],
+ ['03','#production','c-set',['Production','Production'],['Concept, crew, locations and delivery in one call.','Concept, équipe, lieux et livraison en un seul appel.']]
+].map(c=>`<a class="tell-card" href="${c[1]}"><div class="pic">${media(c[2],'(max-width:640px) 96vw, (max-width:1024px) 48vw, 31vw')}</div><div class="tell-meta"><small>${c[0]}</small><b>${t(c[3])}<i>→</i></b><span>${t(c[4])}</span></div></a>`).join('')}</div></section>
 <section class="wall n strip" id="strip"><div class="hold"><div class="track"><h2>${t(['Work that holds the room','Des images qui captent la salle'])}</h2>
 ${STRIP.map(x=>`<a href="#work${x[3]?'/'+x[3]:''}"><div class="pic" data-h="${x[1]}vh" data-a="${x[2]}">${media(x[0],'60vw')}</div><span class="cap"><b>${t(x[4])}</b><i>${t(x[5])}</i></span></a>`).join('')}
 <a class="end" href="#work">${t(['See all six projects','Voir les six projets'])}</a></div></div></section>
