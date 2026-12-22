@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start Creative | Photography, Videography & Production | Ottawa · Gatineau · Montréal · Toronto</title>
-<meta name="description" content="Start Creative is a media production studio offering commercial photography, videography and full video production across Ottawa, Gatineau, Montréal and Toronto.">
-<meta name="keywords" content="Ottawa videographer, Ottawa photographer, Gatineau vidéographe, Montreal video production, Toronto commercial photography, corporate video Ottawa, event videography">
+<title>Start Creative | Photography, Videography &amp; Production | Ottawa · Gatineau · Montréal · Toronto</title>
+<meta name="description" content="Start Creative is a media production studio offering commercial photography, cinematic videography and full video production across Ottawa, Gatineau, Montréal and Toronto.">
+<meta name="keywords" content="Ottawa videographer, Ottawa photographer, Gatineau vidéographe, Montreal video production, Toronto commercial photography, corporate video Ottawa, luxury hospitality photography, fashion campaign production">
 <link rel="canonical" href="https://startcreative.ca/">
 <meta property="og:title" content="Start Creative | Photo · Video · Production">
-<meta property="og:description" content="Commercial photography, videography and production in Ottawa, Gatineau, Montréal and Toronto.">
+<meta property="og:description" content="Commercial photography, cinematic videography and full production in Ottawa, Gatineau, Montréal and Toronto.">
 <meta property="og:url" content="https://startcreative.ca/">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="/img/favicon.png">
@@ -16,15 +16,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "Start Creative",
   "url": "https://startcreative.ca",
-  "description": "Commercial photography, videography and video production studio.",
+  "description": "Commercial photography, videography and full-service video production studio serving Ottawa, Gatineau, Montréal and Toronto.",
   "email": "info@startcreative.ca",
   "telephone": "+1-437-231-1277",
+  "priceRange": "$$$",
   "address": {"@type": "PostalAddress", "addressLocality": "Ottawa", "addressRegion": "ON", "addressCountry": "CA"},
   "areaServed": [
     {"@type": "City", "name": "Ottawa"},
@@ -39,53 +41,16 @@
 }
 </script>
 <style>
-:root{
-  --bg:#0d0d0c; --bg2:#151513; --line:#2a2a26; --ink:#f3efe6; --mute:#a39e92;
-  --accent:#e8553a; --accent2:#f2b84b;
-  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-
-/* nav */
-header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(13,13,12,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.01em}
-.logo span{color:var(--accent)}
-.links{display:flex;gap:28px;align-items:center;font-size:15px;color:var(--mute)}
-.links a:hover{color:var(--ink)}
-.lang{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--ink);background:none;cursor:pointer;font-family:var(--sans)}
-.btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 26px;border-radius:99px;font-weight:600;font-size:15px;transition:transform .15s,background .15s}
-.btn:hover{background:#ff6a4d;transform:translateY(-1px)}
-.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
-.btn.ghost:hover{border-color:var(--ink)}
-.menu-btn{display:none;background:none;border:0;color:var(--ink);font-size:26px;cursor:pointer}
-
-/* hero */
-.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(13,13,12,.92) 0%,rgba(13,13,12,.6) 55%,rgba(13,13,12,.25) 100%),url(/img/hero.jpg) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;opacity:.6;background:
   radial-gradient(60% 50% at 80% 30%,rgba(232,85,58,.22),transparent 70%),
   radial-gradient(40% 40% at 10% 90%,rgba(242,184,75,.12),transparent 70%)}
 .hero .wrap{position:relative;width:100%}
-.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);font-weight:600;margin-bottom:22px;display:flex;align-items:center;gap:10px}
-.rec{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:blink 1.4s infinite}
-@keyframes blink{50%{opacity:.2}}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7.5vw,96px);line-height:1.02;letter-spacing:-.025em;max-width:13ch}
-h1 em{font-style:italic;color:var(--accent)}
-.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:52ch;margin:28px 0 38px}
+.hero h1{font-size:clamp(44px,7.5vw,96px);max-width:13ch}
+.hero p.lead{margin:28px 0 38px;max-width:52ch}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
-.cities{margin-top:64px;display:flex;gap:10px;flex-wrap:wrap}
+.cities{margin-top:58px;display:flex;gap:10px;flex-wrap:wrap}
 .cities span{border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-size:14px;color:var(--mute)}
-
-/* sections */
-section{padding:110px 0;border-top:1px solid var(--line)}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.5vw,56px);line-height:1.08;letter-spacing:-.02em;max-width:16ch}
-.sec-head p{color:var(--mute);max-width:42ch}
-.num{font-size:13px;letter-spacing:.16em;color:var(--accent2);font-weight:600;text-transform:uppercase;margin-bottom:14px}
 
 /* services */
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -97,21 +62,6 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.5vw,56px);lin
 .svc ul{list-style:none;font-size:14.5px}
 .svc li{padding:7px 0;border-top:1px solid var(--line)}
 .svc li::before{content:"→ ";color:var(--accent)}
-
-/* work */
-.work{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.frame{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:flex-end;padding:22px}
-.frame.w3{grid-column:span 3}.frame.w2{grid-column:span 2}.frame.w4{grid-column:span 4}
-.frame.tall{aspect-ratio:auto;min-height:100%}
-.frame .tag{position:relative;z-index:2;font-size:13px;font-weight:600;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:6px 12px;border-radius:99px}
-.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.5))}
-.g1{background:linear-gradient(135deg,#3b1d14,#e8553a 140%)}
-.g2{background:linear-gradient(160deg,#1c2a33,#4f7a8c)}
-.g3{background:linear-gradient(120deg,#2b2416,#f2b84b 160%)}
-.g4{background:linear-gradient(200deg,#1a1a1a,#5a5650)}
-.g5{background:linear-gradient(140deg,#24161f,#a5475f)}
-.frame .play{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);display:grid;place-items:center;font-size:18px}
-.note{color:var(--mute);font-size:14px;margin-top:18px}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
@@ -136,57 +86,33 @@ input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--li
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
 textarea{min-height:130px;resize:vertical}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-form button{border:0;cursor:pointer;justify-self:start}
-
-footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
-.reveal.in{opacity:1;transform:none}
-
-@media (max-width:900px){
-  .services,.steps{grid-template-columns:1fr}
-  .areas{grid-template-columns:1fr 1fr}
-  .work{grid-template-columns:1fr 1fr}
-  .frame.w3,.frame.w2,.frame.w4{grid-column:span 2}
-  .contact{grid-template-columns:1fr}
-  .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px;border-bottom:1px solid var(--line)}
-  .links.open{display:flex}
-  .menu-btn{display:block}
-  section{padding:80px 0}
-}
-@media (max-width:520px){.areas,.row{grid-template-columns:1fr}}
-.logo{display:flex;align-items:center;gap:10px}
-.hero{background:linear-gradient(90deg,rgba(13,13,12,.92) 0%,rgba(13,13,12,.6) 55%,rgba(13,13,12,.25) 100%),url(img/hero.jpg) center/cover no-repeat}
-.hero::before{opacity:.6}
-.gallery{columns:3 300px;column-gap:14px}
-.gallery a{display:block;margin-bottom:14px;border-radius:12px;overflow:hidden;break-inside:avoid;position:relative}
-.gallery img{width:100%;display:block;transition:transform .5s}
-.gallery a:hover img{transform:scale(1.04)}
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:100;cursor:zoom-out}
-.lb.open{display:flex}.lb img{max-width:92vw;max-height:90vh;border-radius:8px}
-.cats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.cats span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;color:var(--mute)}
-.reel{margin-top:40px;position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
-.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.social{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+form button{justify-self:start}
+.social{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
 .social a{border:1px solid var(--line);border-radius:99px;padding:9px 18px;font-size:14px;font-weight:600}
 .social a:hover{border-color:var(--accent);color:var(--accent)}
+.reel{margin-top:36px;position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+@media (max-width:960px){
+  .services,.steps,.contact{grid-template-columns:1fr}
+  .areas{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.areas,.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
   <nav class="wrap">
-    <a href="#" class="logo"><img src="img/logo-mark.png" alt="" width="34" height="34">Start<span>.</span>Creative</a>
+    <a href="/" class="logo"><img src="/img/logo-mark.png" alt="Start Creative" width="34" height="34">Start<span>.</span>Creative</a>
     <div class="links" id="links">
       <a href="#services" data-en="Services" data-fr="Services">Services</a>
-      <a href="#work" data-en="Work" data-fr="Projets">Work</a>
-      <a href="#process" data-en="Process" data-fr="Processus">Process</a>
+      <a href="/projects/" data-en="Projects" data-fr="Projets">Projects</a>
+      <a href="/blog/" data-en="Blog" data-fr="Blogue">Blog</a>
       <a href="#areas" data-en="Areas" data-fr="Régions">Areas</a>
       <button class="lang" id="lang">FR</button>
       <a href="/booking/" data-en="Book a shoot" data-fr="Réserver">Book a shoot</a>
-      <a href="#contact" class="btn" data-en="Get a quote" data-fr="Soumission">Get a quote</a>
+      <a href="#contact" class="btn sm" data-en="Get a quote" data-fr="Soumission">Get a quote</a>
     </div>
     <button class="menu-btn" id="menu" aria-label="Menu">☰</button>
   </nav>
@@ -201,7 +127,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="cta">
       <a href="#contact" class="btn" data-en="Start your project" data-fr="Démarrer votre projet">Start your project</a>
       <a href="/booking/" class="btn ghost" data-en="Book a shoot" data-fr="Réserver une séance">Book a shoot</a>
-      <a href="#work" class="btn ghost" data-en="See our work" data-fr="Voir nos projets">See our work</a>
+      <a href="/projects/" class="btn ghost" data-en="Explore 284+ Works" data-fr="Voir nos 284+ Projets">Explore 284+ Works</a>
     </div>
     <div class="cities"><span>Ottawa</span><span>Gatineau</span><span>Montréal</span><span>Toronto</span></div>
   </div>
@@ -220,10 +146,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <h3 data-en="Photography" data-fr="Photographie">Photography</h3>
         <p data-en="Sharp, on-brand imagery for web, social, print and advertising." data-fr="Des images soignées pour le web, les réseaux sociaux, l'imprimé et la publicité.">Sharp, on-brand imagery for web, social, print and advertising.</p>
         <ul>
-          <li data-en="Commercial & product" data-fr="Commerciale et produits">Commercial & product</li>
-          <li data-en="Corporate headshots & team" data-fr="Portraits corporatifs et équipe">Corporate headshots & team</li>
-          <li data-en="Real estate & architecture" data-fr="Immobilier et architecture">Real estate & architecture</li>
-          <li data-en="Events & conferences" data-fr="Événements et conférences">Events & conferences</li>
+          <li data-en="Fashion, editorial &amp; lookbooks" data-fr="Mode, éditorial et lookbooks">Fashion, editorial &amp; lookbooks</li>
+          <li data-en="Hospitality, resorts &amp; architecture" data-fr="Hôtellerie, complexes et architecture">Hospitality, resorts &amp; architecture</li>
+          <li data-en="Commercial product &amp; culinary" data-fr="Produits commerciaux et gastronomie">Commercial product &amp; culinary</li>
+          <li data-en="Executive portraits &amp; live stage" data-fr="Portraits corporatifs et scène">Executive portraits &amp; live stage</li>
         </ul>
       </div>
       <div class="svc">
@@ -231,10 +157,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <h3 data-en="Videography" data-fr="Vidéographie">Videography</h3>
         <p data-en="Cinematic video that holds attention, from 15-second reels to brand films." data-fr="Des vidéos cinématographiques qui captent l'attention, du reel de 15 secondes au film de marque.">Cinematic video that holds attention, from 15-second reels to brand films.</p>
         <ul>
-          <li data-en="Brand & promo videos" data-fr="Vidéos de marque et promotionnelles">Brand & promo videos</li>
-          <li data-en="Social reels, TikTok & Shorts" data-fr="Reels, TikTok et Shorts">Social reels, TikTok & Shorts</li>
-          <li data-en="Event & wedding coverage" data-fr="Événements et mariages">Event & wedding coverage</li>
-          <li data-en="Drone & aerial footage" data-fr="Prises de vue par drone">Drone & aerial footage</li>
+          <li data-en="Brand &amp; commercial films" data-fr="Films de marque et publicités">Brand &amp; commercial films</li>
+          <li data-en="Social reels, TikTok &amp; Shorts" data-fr="Reels, TikTok et Shorts">Social reels, TikTok &amp; Shorts</li>
+          <li data-en="Event, runway &amp; wedding coverage" data-fr="Événements, défilés et mariages">Event, runway &amp; wedding coverage</li>
+          <li data-en="Documentary &amp; aerial storytelling" data-fr="Documentaire et prises par drone">Documentary &amp; aerial storytelling</li>
         </ul>
       </div>
       <div class="svc">
@@ -242,9 +168,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <h3 data-en="Production" data-fr="Production">Production</h3>
         <p data-en="Full-service production: we plan it, shoot it and deliver it ready to publish." data-fr="Production clé en main : nous planifions, tournons et livrons, prêt à publier.">Full-service production: we plan it, shoot it and deliver it ready to publish.</p>
         <ul>
-          <li data-en="Commercials & ad campaigns" data-fr="Publicités et campagnes">Commercials & ad campaigns</li>
-          <li data-en="Interviews & testimonials" data-fr="Entrevues et témoignages">Interviews & testimonials</li>
-          <li data-en="Editing, colour & motion graphics" data-fr="Montage, étalonnage et animation">Editing, colour & motion graphics</li>
+          <li data-en="Commercials &amp; ad campaigns" data-fr="Publicités et campagnes">Commercials &amp; ad campaigns</li>
+          <li data-en="Interviews &amp; testimonials" data-fr="Entrevues et témoignages">Interviews &amp; testimonials</li>
+          <li data-en="Editing, colour &amp; motion graphics" data-fr="Montage, étalonnage et animation">Editing, colour &amp; motion graphics</li>
           <li data-en="Bilingual EN/FR deliverables" data-fr="Livrables bilingues FR/EN">Bilingual EN/FR deliverables</li>
         </ul>
       </div>
@@ -255,28 +181,131 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section id="work">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><div class="num">02 — <span data-en="Selected work" data-fr="Projets choisis">Selected work</span></div>
-      <h2 data-en="Weddings, grooms &amp; editorial portraits." data-fr="Mariages, mariés et portraits éditoriaux.">Weddings, grooms &amp; editorial portraits.</h2></div>
-      <p data-en="A selection from a recent groom and menswear shoot — styled, cinematic, golden-hour light." data-fr="Une sélection d'une séance récente de mariés et de mode masculine — stylisée, cinématographique, à l'heure dorée.">A selection from a recent groom and menswear shoot — styled, cinematic, golden-hour light.</p>
+      <div><div class="num">02 — <span data-en="Selected Projects" data-fr="Projets Choisis">Selected Projects</span></div>
+      <h2 data-en="Fashion, hospitality, stage &amp; commercial films." data-fr="Mode, hôtellerie, scène et films commerciaux.">Fashion, hospitality, stage &amp; commercial films.</h2></div>
+      <p data-en="Highlights from our curated archive of 284 photographs and 7 commercial and documentary films." data-fr="Extraits de notre archive sélectionnée de 284 photographies et 7 films commerciaux et documentaires.">Highlights from our curated archive of 284 photographs and 7 commercial and documentary films.</p>
     </div>
-    <div class="gallery reveal">
-      <a href="img/work-01.jpg"><img src="img/work-01.jpg" alt="Start Creative wedding and groom photography 1" loading="lazy"></a>
-      <a href="img/work-02.jpg"><img src="img/work-02.jpg" alt="Start Creative wedding and groom photography 2" loading="lazy"></a>
-      <a href="img/work-03.jpg"><img src="img/work-03.jpg" alt="Start Creative wedding and groom photography 3" loading="lazy"></a>
-      <a href="img/work-04.jpg"><img src="img/work-04.jpg" alt="Start Creative wedding and groom photography 4" loading="lazy"></a>
-      <a href="img/work-05.jpg"><img src="img/work-05.jpg" alt="Start Creative wedding and groom photography 5" loading="lazy"></a>
-      <a href="img/work-06.jpg"><img src="img/work-06.jpg" alt="Start Creative wedding and groom photography 6" loading="lazy"></a>
-      <a href="img/work-07.jpg"><img src="img/work-07.jpg" alt="Start Creative wedding and groom photography 7" loading="lazy"></a>
-      <a href="img/work-08.jpg"><img src="img/work-08.jpg" alt="Start Creative wedding and groom photography 8" loading="lazy"></a>
-      <a href="img/work-09.jpg"><img src="img/work-09.jpg" alt="Start Creative wedding and groom photography 9" loading="lazy"></a>
-      <a href="img/work-10.jpg"><img src="img/work-10.jpg" alt="Start Creative wedding and groom photography 10" loading="lazy"></a>
+
+    <div class="projects-grid reveal" id="homeProjects">
+      <a class="proj-card" href="/projects/?col=afffair-menswear">
+        <div class="proj-media">
+          <img src="/media/portfolio/thumb/006-fashion-10-hero-006-fin-afffair-final-mg-1920.webp" alt="AFFFAIR luxury menswear studio campaign" loading="lazy">
+          <div class="proj-badges"><span class="pill">30 Photos</span><span class="pill film">▶ 1 Film</span></div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-scope">Fashion &amp; Editorial</div>
+          <h3>AFFFAIR — Luxury Menswear &amp; MBFW</h3>
+          <p>Dark-studio tailoring lookbook and Mercedes-Benz Fashion Week film.</p>
+          <div class="proj-foot"><span data-en="View campaign" data-fr="Voir la campagne">View campaign</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+      <a class="proj-card" href="/projects/?col=temper-denim">
+        <div class="proj-media">
+          <img src="/media/portfolio/thumb/040-fashion-10-hero-040-fin-portfolio-temper-1.webp" alt="TEMPER industrial loft denim fashion campaign" loading="lazy">
+          <div class="proj-badges"><span class="pill">11 Photos</span><span class="pill film">▶ 1 Film</span></div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-scope">Commercial &amp; Fashion</div>
+          <h3>TEMPER — Denim Film &amp; Loft Editorial</h3>
+          <p>Atmospheric backlit commercial film paired with industrial loft editorial stills.</p>
+          <div class="proj-foot"><span data-en="View campaign" data-fr="Voir la campagne">View campaign</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+      <a class="proj-card" href="/projects/?cat=architecture">
+        <div class="proj-media">
+          <img src="/media/portfolio/thumb/068-architecture-10-hero-010-fin-high-resulotion-jpeg-8s7a4704.webp" alt="Luxury Mediterranean infinity pools at blue hour" loading="lazy">
+          <div class="proj-badges"><span class="pill">49 Photos</span></div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-scope">Hospitality &amp; Architecture</div>
+          <h3>Litore, Telatiye &amp; Bliss Life Resorts</h3>
+          <p>Blue-hour infinity pools, luxury spas, suites and architectural storytelling.</p>
+          <div class="proj-foot"><span data-en="View collection" data-fr="Voir la collection">View collection</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+      <a class="proj-card" href="/projects/?cat=portraits">
+        <div class="proj-media">
+          <img src="/media/portfolio/thumb/095-portraits-10-hero-025-fin-sezen-aksu-konser-eq0c6951.webp" alt="Sezen Aksu amphitheater concert silhouette in electric blue stage beams" loading="lazy">
+          <div class="proj-badges"><span class="pill">35 Photos</span></div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-scope">Portraits &amp; Live Stage</div>
+          <h3>Sezen Aksu &amp; Live Concert Stage</h3>
+          <p>Chiaroscuro amphitheater concert coverage and expressive studio portraits.</p>
+          <div class="proj-foot"><span data-en="View collection" data-fr="Voir la collection">View collection</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+      <a class="proj-card" href="/projects/?cat=product">
+        <div class="proj-media">
+          <img src="/media/portfolio/thumb/103-product-10-hero-001-fin-jpegler-fresh-effect-aile-2-1.webp" alt="Commercial white-studio packaging photography" loading="lazy">
+          <div class="proj-badges"><span class="pill">20 Photos</span></div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-scope">Commercial &amp; Product</div>
+          <h3>Product Packshots &amp; Culinary Still Life</h3>
+          <p>Studio packaging campaigns and painterly food &amp; beverage still life.</p>
+          <div class="proj-foot"><span data-en="View collection" data-fr="Voir la collection">View collection</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+      <a class="proj-card" href="/projects/?cat=documentary">
+        <div class="proj-media">
+          <img src="/media/portfolio/thumb/117-documentary-10-hero-010-fin-portfolio-8s7a4195-1.webp" alt="Anatolian highland documentary hearth portrait" loading="lazy">
+          <div class="proj-badges"><span class="pill">73 Photos</span><span class="pill film">▶ 2 Films</span></div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-scope">Documentary &amp; Fine Art</div>
+          <h3>Nomad (Koçer) &amp; Visual Essays</h3>
+          <p>Documentary cinema and fine-art storytelling across Anatolia and the Bosphorus.</p>
+          <div class="proj-foot"><span data-en="View collection" data-fr="Voir la collection">View collection</span><span class="arrow">→</span></div>
+        </div>
+      </a>
     </div>
-    <div class="reel reveal">
-      <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUkuh6kuPDOaIqj1Mj-1ugLw" title="Start Creative videos" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px">
+      <a href="/projects/" class="btn" data-en="Open Full Projects &amp; Films Portfolio →" data-fr="Ouvrir tout le Portfolio Photo &amp; Films →">Open Full Projects &amp; Films Portfolio →</a>
+      <div class="social" style="margin-top:0">
+        <a href="https://www.youtube.com/@MesutAkkoyun1" target="_blank" rel="noopener">▶ YouTube</a>
+        <a href="https://vimeo.com/mesutakkoyun" target="_blank" rel="noopener">Vimeo</a>
+      </div>
     </div>
-    <div class="social">
-      <a href="https://www.youtube.com/@MesutAkkoyun1" target="_blank" rel="noopener">▶ YouTube</a>
-      <a href="https://vimeo.com/mesutakkoyun" target="_blank" rel="noopener">Vimeo</a>
+  </div>
+</section>
+
+<section id="journal">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="num">03 — <span data-en="Production Journal" data-fr="Journal de Production">Production Journal</span></div>
+      <h2 data-en="Guides for brands planning a shoot." data-fr="Guides pour préparer votre production.">Guides for brands planning a shoot.</h2></div>
+      <a href="/blog/" class="btn ghost sm" data-en="Read all articles →" data-fr="Tous les articles →">Read all articles →</a>
+    </div>
+    <div class="blog-grid reveal">
+      <a class="blog-card" href="/blog/commercial-video-production-cost-ottawa-2026/">
+        <div class="blog-thumb"><img src="/media/portfolio/thumb/040-fashion-10-hero-040-fin-portfolio-temper-1.webp" alt="Commercial video production pricing guide Ottawa" loading="lazy"></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span>Pricing &amp; Strategy</span><span>·</span><span>Ottawa · Montréal</span></div>
+          <h3>Commercial Video Production Cost in Ottawa, Gatineau &amp; Montréal (2026 Guide)</h3>
+          <p>Transparent breakdown of half-day shoots, flagship brand films and monthly content retainers.</p>
+          <span class="blog-read">Read guide →</span>
+        </div>
+      </a>
+      <a class="blog-card" href="/blog/luxury-hotel-hospitality-photography-guide/">
+        <div class="blog-thumb"><img src="/media/portfolio/thumb/068-architecture-10-hero-010-fin-high-resulotion-jpeg-8s7a4704.webp" alt="Luxury hotel architectural blue-hour photography" loading="lazy"></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span>Hospitality</span><span>·</span><span>Case Study</span></div>
+          <h3>How Luxury Hospitality &amp; Architectural Photography Increases Direct Bookings</h3>
+          <p>Blue-hour timing, spatial symmetry and visual pacing lessons from five-star resort shoots.</p>
+          <span class="blog-read">Read guide →</span>
+        </div>
+      </a>
+      <a class="blog-card" href="/blog/fashion-lookbook-campaign-production-montreal-toronto/">
+        <div class="blog-thumb"><img src="/media/portfolio/thumb/006-fashion-10-hero-006-fin-afffair-final-mg-1920.webp" alt="Fashion lookbook and campaign production" loading="lazy"></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span>Fashion &amp; Film</span><span>·</span><span>Montréal · Toronto</span></div>
+          <h3>Inside a Fashion Lookbook &amp; Campaign Film: Concept to Runway Delivery</h3>
+          <p>How aligning stills and motion on one set doubles your campaign ROI across web and social.</p>
+          <span class="blog-read">Read guide →</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -284,7 +313,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section id="process">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><div class="num">03 — <span data-en="Process" data-fr="Processus">Process</span></div>
+      <div><div class="num">04 — <span data-en="Process" data-fr="Processus">Process</span></div>
       <h2 data-en="Simple, clear, on schedule." data-fr="Simple, clair, dans les délais.">Simple, clear, on schedule.</h2></div>
     </div>
     <div class="steps reveal">
@@ -299,15 +328,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section id="areas">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><div class="num">04 — <span data-en="Service areas" data-fr="Régions desservies">Service areas</span></div>
+      <div><div class="num">05 — <span data-en="Service areas" data-fr="Régions desservies">Service areas</span></div>
       <h2 data-en="Ottawa-based. On set across the corridor." data-fr="Basés à Ottawa. Sur le terrain partout dans le corridor.">Ottawa-based. On set across the corridor.</h2></div>
       <p data-en="We travel for projects throughout Ontario and Québec, and work in English and French." data-fr="Nous nous déplaçons partout en Ontario et au Québec, en français et en anglais.">We travel for projects throughout Ontario and Québec, and work in English and French.</p>
     </div>
     <div class="areas reveal">
       <div class="area"><small>ON</small><h3>Ottawa</h3><p data-en="Corporate, government and small-business shoots across the capital region." data-fr="Tournages corporatifs, gouvernementaux et PME dans la région de la capitale.">Corporate, government and small-business shoots across the capital region.</p></div>
       <div class="area"><small>QC</small><h3>Gatineau</h3><p data-en="Bilingual photo and video for Outaouais businesses and events." data-fr="Photo et vidéo bilingues pour les entreprises et événements de l'Outaouais.">Bilingual photo and video for Outaouais businesses and events.</p></div>
-      <div class="area"><small>QC</small><h3>Montréal</h3><p data-en="Brand content, commercials and event coverage in the city and beyond." data-fr="Contenu de marque, publicités et couverture d'événements à Montréal et environs.">Brand content, commercials and event coverage in the city and beyond.</p></div>
-      <div class="area"><small>ON</small><h3>Toronto</h3><p data-en="Commercial production for GTA brands, agencies and startups." data-fr="Production commerciale pour les marques, agences et startups du GTA.">Commercial production for GTA brands, agencies and startups.</p></div>
+      <div class="area"><small>QC</small><h3>Montréal</h3><p data-en="Brand content, fashion commercials and event coverage in the city and beyond." data-fr="Contenu de marque, campagnes de mode et événements à Montréal et environs.">Brand content, fashion commercials and event coverage in the city and beyond.</p></div>
+      <div class="area"><small>ON</small><h3>Toronto</h3><p data-en="Commercial production for GTA brands, agencies and hospitality groups." data-fr="Production commerciale pour les marques, agences et hôtels du GTA.">Commercial production for GTA brands, agencies and hospitality groups.</p></div>
     </div>
   </div>
 </section>
@@ -315,7 +344,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section id="contact">
   <div class="wrap contact">
     <div class="reveal">
-      <div class="num">05 — Contact</div>
+      <div class="num">06 — Contact</div>
       <h2 data-en="Let's make something great." data-fr="Créons quelque chose d'exceptionnel.">Let's make something great.</h2>
       <p style="color:var(--mute);margin:20px 0 34px" data-en="Tell us about your project and we'll reply within one business day with ideas and a quote." data-fr="Parlez-nous de votre projet : nous répondons en un jour ouvrable avec des idées et une soumission.">Tell us about your project and we'll reply within one business day with ideas and a quote.</p>
       <div class="info">
@@ -338,6 +367,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
           <option>Photography / Photographie</option>
           <option>Videography / Vidéographie</option>
           <option>Full production / Production complète</option>
+          <option>Hospitality &amp; Architecture</option>
+          <option>Fashion Campaign / Lookbook</option>
           <option>Other / Autre</option>
         </select>
         <select name="city">
@@ -351,47 +382,26 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </section>
 </main>
 
-<div class="lb" id="lb"><img alt=""></div>
 <footer>
-  <div class="wrap">
+  <div class="wrap foot-grid">
     <span>© <span id="yr"></span> Start Creative — Ottawa · Gatineau · Montréal · Toronto</span>
-    <span>startcreative.ca</span>
+    <div class="foot-links">
+      <a href="/projects/">Projects</a>
+      <a href="/blog/">Blog</a>
+      <a href="/booking/">Booking</a>
+      <a href="mailto:info@startcreative.ca">info@startcreative.ca</a>
+    </div>
   </div>
 </footer>
 
+<script src="/assets/site.js"></script>
 <script>
-document.getElementById('yr').textContent=new Date().getFullYear();
-document.getElementById('menu').onclick=()=>document.getElementById('links').classList.toggle('open');
-document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
-
-// language toggle
-let lang='en';
-try{ if((navigator.language||'').startsWith('fr')) lang='fr'; }catch(e){}
-function setLang(l){
-  lang=l; document.documentElement.lang=l;
-  document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[l];});
-  document.getElementById('lang').textContent=l==='en'?'FR':'EN';
-}
-document.getElementById('lang').onclick=()=>setLang(lang==='en'?'fr':'en');
-if(lang==='fr') setLang('fr');
-
-// quote form → opens email with details filled in
-document.getElementById('quote').addEventListener('submit',e=>{
+document.getElementById('quote').addEventListener('submit', e => {
   e.preventDefault();
-  const f=new FormData(e.target);
-  const body=`Name: ${f.get('name')}\nEmail: ${f.get('email')}\nService: ${f.get('service')}\nCity: ${f.get('city')}\n\n${f.get('message')}`;
-  location.href=`mailto:info@startcreative.ca?subject=${encodeURIComponent('Quote request — '+f.get('service'))}&body=${encodeURIComponent(body)}`;
+  const f = new FormData(e.target);
+  const body = `Name: ${f.get('name')}\nEmail: ${f.get('email')}\nService: ${f.get('service')}\nCity: ${f.get('city')}\n\n${f.get('message')}`;
+  location.href = `mailto:info@startcreative.ca?subject=${encodeURIComponent('Quote request — ' + f.get('service'))}&body=${encodeURIComponent(body)}`;
 });
-
-// lightbox
-const lb=document.getElementById('lb');
-document.querySelectorAll('.gallery a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lb.querySelector('img').src=a.href;lb.classList.add('open');}));
-lb.onclick=()=>lb.classList.remove('open');
-document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
-
-// reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>

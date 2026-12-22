@@ -1,0 +1,5 @@
+.DS_Store
+.media_stage/
+__pycache__/
+*.pyc
+.env
