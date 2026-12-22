@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /booking/admin
 Disallow: /ig/
+Disallow: /media/inbox/
 
 Sitemap: https://startcreative.ca/sitemap.xml
