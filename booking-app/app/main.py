@@ -388,7 +388,9 @@ def _allowed_origin(req: Request) -> bool:
     try:
         pub = urllib.parse.urlparse(PUBLIC_URL)
         got = urllib.parse.urlparse(origin)
-        return got.scheme == pub.scheme and got.netloc == pub.netloc
+        # the site also answers on www., so a visitor may book from either address
+        bare = lambda host: host.lower().removeprefix("www.")
+        return got.scheme == pub.scheme and bare(got.netloc) == bare(pub.netloc)
     except Exception:
         return False
 

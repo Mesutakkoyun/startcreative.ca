@@ -89,20 +89,11 @@
   view.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 45) show(at + (dx < 0 ? 1 : -1)); }, { passive: true });
   $('photos').addEventListener('click', e => { const a = e.target.closest('a'); if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); open(list, +a.dataset.i); } });
 
-  /* film player: plays native self-hosted MP4 when available, otherwise YouTube nocookie + direct fallback link */
-  const LOCAL_MP4 = {
-    'temper-2018': ['/img/v4/c-temper.mp4', '/img/v4/c-temper.jpg'],
-    'afffair-mbfw': ['/img/v4/c-afffair.mp4', '/img/v4/c-afffair.jpg'],
-    'giovane-gentile-2017': ['/img/v4/c-gentile.mp4', '/img/v4/c-gentile.jpg'],
-    'giovane-gentile-fw': ['/img/v4/c-gentile.mp4', '/img/v4/c-gentile.jpg'],
-  };
+  /* film player: the full film, from YouTube, contacted only after a click. The /img/v4/c-*.mp4 files are 5 second silent loops, not the films. */
   function play(id) {
     const f = D.films.find(f => f.id === id); if (!f) return;
     const [a, b] = split(of(f, 'title')); words();
-    const loc = LOCAL_MP4[f.id];
-    film.querySelector('.frame').innerHTML = loc
-      ? `<video src="${esc(loc[0])}" poster="${esc(loc[1])}" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;background:#000"></video>`
-      : `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.youtube_id)}?autoplay=1&rel=0" title="${esc(a)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    film.querySelector('.frame').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.youtube_id)}?autoplay=1&rel=0" title="${esc(a)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     film.querySelector('h2').textContent = a;
     const desc = tidy(of(f, 'desc')) || b;
     const ytUrl = f.youtube_id ? `https://www.youtube.com/watch?v=${encodeURIComponent(f.youtube_id)}` : '';
