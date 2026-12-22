@@ -5,3 +5,4 @@ Disallow: /ig/
 Disallow: /media/inbox/
 
 Sitemap: https://startcreative.ca/sitemap.xml
+Sitemap: https://startcreative.ca/media/blog/sitemap.xml
