@@ -10,13 +10,15 @@ import hmac
 import json
 import logging
 import os
+import re
+import secrets
 import smtplib
 import sqlite3
 import threading
 import time
 import urllib.parse
 import urllib.request
-from contextlib import contextmanager
+from contextlib import asynccontextmanager, contextmanager
 from datetime import date, datetime, timedelta
 from email.message import EmailMessage
 from zoneinfo import ZoneInfo
@@ -40,7 +42,9 @@ if BASE and not BASE.startswith("/"):
 PUBLIC_URL = env("PUBLIC_URL", "http://localhost:8000").rstrip("/")
 TZ = ZoneInfo(env("TIMEZONE", "America/Toronto"))
 ADMIN_PASSWORD = env("ADMIN_PASSWORD")
-SESSION_SECRET = env("SESSION_SECRET") or ADMIN_PASSWORD or "change-me"
+# no guessable fallback: without a configured secret, sessions simply end at restart
+SESSION_SECRET = env("SESSION_SECRET") or secrets.token_hex(32)
+MAX_BODY = 32 * 1024  # bytes; the largest real form is a booking with 2000 characters of notes
 DATA_DIR = env("DATA_DIR", "/data")
 DB_PATH = os.path.join(DATA_DIR, "booking.db")
 
@@ -79,6 +83,7 @@ CITIES = ["Ottawa", "Gatineau", "Montréal", "Toronto", "Other / Autre"]
 SERVICE_KEYS = {s[0]: s for s in SERVICES}
 LENGTH_KEYS = {l[0]: l for l in LENGTHS}
 ACTIVE = ("pending", "confirmed")
+EMAIL_RE = re.compile(r"[^\s@<>,;\"]+@[^\s@<>,;\"]+\.[^\s@<>,;\"]+")
 
 # ---------------- database ----------------
 
@@ -259,7 +264,13 @@ def send_all(title, text, reply_to=None, wait=False):
 
 # ---------------- app ----------------
 
-app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+@asynccontextmanager
+async def lifespan(_):
+    init_db()
+    yield
+
+
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 templates = Jinja2Templates(directory=os.path.join(os.path.dirname(__file__), "templates"))
 app.add_middleware(
     SessionMiddleware,
@@ -287,18 +298,77 @@ class StripBasePath:
         await self.inner(scope, receive, send)
 
 
-asgi = StripBasePath(app)
+SECURITY = [(k.encode(), v.encode()) for k, v in {
+    "content-security-policy": (
+        "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; "
+        "font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; "
+        "base-uri 'none'; frame-ancestors 'none'"),
+    "x-frame-options": "DENY",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+}.items()]
+
+
+class Guard:
+    """Refuse oversized bodies before anything parses them, and add security headers to every answer."""
+
+    def __init__(self, inner):
+        self.inner = inner
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.inner(scope, receive, send)
+        private = scope.get("path", "").removeprefix(BASE).startswith(("/admin", "/calendar.ics"))
+
+        async def out(m):
+            if m["type"] == "http.response.start":
+                m = {**m, "headers": [*m.get("headers", []), *SECURITY, *([(b"cache-control", b"no-store")] if private else [])]}
+            await send(m)
+
+        body = b""
+        if scope["method"] not in ("GET", "HEAD", "OPTIONS"):
+            length = dict(scope["headers"]).get(b"content-length", b"0")
+            too_big = not length.isdigit() or int(length) > MAX_BODY
+            while not too_big:
+                m = await receive()
+                if m["type"] == "http.disconnect":
+                    return
+                body += m.get("body", b"")
+                too_big = len(body) > MAX_BODY
+                if not m.get("more_body"):
+                    break
+            if too_big:
+                return await JSONResponse({"error": "too large"}, 413)(scope, receive, out)
+        sent = False
+
+        async def replay():
+            nonlocal sent
+            if sent:
+                return await receive()
+            sent = True
+            return {"type": "http.request", "body": body, "more_body": False}
+
+        await self.inner(scope, replay, out)
+
+
+asgi = Guard(StripBasePath(app))
 _rate = {}
 _login_fails = {}
 
 
-@app.on_event("startup")
-def _startup():
-    init_db()
-
-
 def u(path):
     return f"{BASE}{path}"
+
+
+def recent(store, ip, seconds):
+    """Times this address was seen lately. Forgets everyone else's old entries, so the list cannot grow for ever."""
+    now = time.time()
+    if len(store) > 1000:
+        for k in [k for k, v in store.items() if not v or now - v[-1] > seconds]:
+            store.pop(k, None)
+    return [t for t in store.get(ip, []) if now - t < seconds]
 
 
 def client_ip(req):
@@ -330,6 +400,8 @@ def api_month(month: str, hours: int = 1):
     try:
         y, m = (int(x) for x in month.split("-"))
         first = date(y, m, 1)
+        if not 2000 <= y <= 2100:
+            raise ValueError
     except Exception:
         return JSONResponse({"error": "bad month"}, 400)
     hours = hours if hours in LENGTH_KEYS else 1
@@ -362,22 +434,27 @@ async def api_book(req: Request):
         f = await req.json()
     except Exception:
         return JSONResponse({"error": "bad"}, 400)
+    if not isinstance(f, dict):
+        return JSONResponse({"error": "bad"}, 400)
     # spam guards: honeypot field, too-fast submit, per-IP rate limit
-    if (f.get("website") or "").strip():
+    if str(f.get("website") or "").strip():
         return {"ok": True}
     try:
         if time.time() - int(f.get("ts", 0)) < 4:
             return JSONResponse({"error": "slow"}, 400)
     except Exception:
-        pass
+        return JSONResponse({"error": "slow"}, 400)
     ip = client_ip(req)
-    hits = [t for t in _rate.get(ip, []) if time.time() - t < 3600]
+    hits = recent(_rate, ip, 3600)
     if len(hits) >= 5:
         return JSONResponse({"error": "rate"}, 429)
     _rate[ip] = hits + [time.time()]
 
     def s(k, n=200):
-        return str(f.get(k) or "").strip()[:n]
+        v = str(f.get(k) or "")
+        # one-line fields must stay on one line: a line break in the email address used to stop the notification
+        v = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", "", v) if k == "notes" else re.sub(r"[\x00-\x1f\x7f\u2028\u2029]+", " ", v)
+        return v.strip()[:n]
 
     service, name, email, phone, notes = s("service", 20), s("name", 120), s("email", 200), s("phone", 40), s("notes", 2000)
     city, lang = s("city", 60), ("fr" if s("lang", 2) == "fr" else "en")
@@ -386,7 +463,7 @@ async def api_book(req: Request):
     except Exception:
         return JSONResponse({"error": "missing"}, 400)
     d = parse_day(s("day", 10))
-    if service not in SERVICE_KEYS or hours not in LENGTH_KEYS or not d or not name or "@" not in email or "." not in email:
+    if service not in SERVICE_KEYS or hours not in LENGTH_KEYS or not d or not name or not EMAIL_RE.fullmatch(email):
         return JSONResponse({"error": "missing"}, 400)
     if city not in CITIES:
         city = CITIES[0]
@@ -420,10 +497,10 @@ def login_page(req: Request, err: str = ""):
 @app.post("/admin/login")
 def login(req: Request, password: str = Form("")):
     ip = client_ip(req)
-    fails = [t for t in _login_fails.get(ip, []) if time.time() - t < 900]
+    fails = recent(_login_fails, ip, 900)
     if len(fails) >= 8:
         return RedirectResponse(u("/admin/login?err=Çok fazla deneme, 15 dakika bekle."), 303)
-    if ADMIN_PASSWORD and hmac.compare_digest(password, ADMIN_PASSWORD):
+    if ADMIN_PASSWORD and hmac.compare_digest(password.encode(), ADMIN_PASSWORD.encode()):
         req.session["admin"] = True
         return RedirectResponse(u("/admin"), 303)
     _login_fails[ip] = fails + [time.time()]
@@ -535,12 +612,12 @@ def unblock(req: Request, day: str = Form(...)):
 
 
 def _ics_text(s):
-    return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+    return s.replace("\r", "").replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
 
 
 @app.get("/calendar.ics")
 def calendar_ics(key: str = ""):
-    if not hmac.compare_digest(key, ics_key()):
+    if not hmac.compare_digest(key.encode(), ics_key().encode()):
         return PlainTextResponse("not found", 404)
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Start Creative//Booking//EN",
              "X-WR-CALNAME:Start Creative bookings", "CALSCALE:GREGORIAN"]
