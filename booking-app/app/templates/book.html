@@ -10,11 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#1533d6">
+<meta name="theme-color" content="#0c0d10">
 <style>
-:root{--night:#060b34;--blue:#1533d6;--amber:#ffb02e;--paper:#e6edfc;--soft:#4a5280;--edge:#060b3480;--pad:clamp(16px,3.2vw,56px);--wide:"Special Gothic Expanded One","Arial Black",sans-serif;color-scheme:light}
+:root{--night:#0c0d10;--blue:#15171d;--amber:#c8a96e;--paper:#f5f2eb;--soft:#615d55;--edge:rgba(20,21,24,.28);--pad:clamp(16px,3.2vw,56px);--wide:"Special Gothic Expanded One","Arial Black",sans-serif;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--blue);color:#fff;font:400 18px/1.5 "Special Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--blue);color:#f4f1ea;font:400 18px/1.5 "Special Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 h1,h2{font-family:var(--wide);font-weight:400;margin:0;letter-spacing:-.035em;text-wrap:balance}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}.card :focus-visible{outline-color:var(--night)}
@@ -60,13 +60,13 @@ label>select{cursor:pointer;padding-right:40px;background:linear-gradient(45deg,
 label>:is(input,select,textarea):hover{box-shadow:inset 0 0 0 2px var(--blue)}label>:is(input,select,textarea):focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--blue)}
 ::placeholder{color:var(--soft);opacity:1}
 .hp{position:absolute;left:-9999px}
-.summary{background:var(--amber);padding:18px 20px;display:grid;gap:6px}
+.summary{background:#eae4d8;border-left:3px solid var(--amber);padding:18px 20px;display:grid;gap:6px}
 .summary div{display:grid;grid-template-columns:84px 1fr;gap:12px}.summary .hint{color:var(--night)}
-.btn{min-height:58px;padding:0 28px;background:var(--blue);color:#fff;border:0;font-weight:600;font-size:18px}
-.btn:hover:not(:disabled){box-shadow:inset 0 0 0 3px var(--night)}.btn:disabled{background:#c3cbe6;color:#3c4470;cursor:default}
+.btn{min-height:58px;padding:0 28px;background:var(--night);color:#f5f2eb;border:0;font-weight:600;font-size:18px}
+.btn:hover:not(:disabled){box-shadow:inset 0 0 0 3px var(--amber)}.btn:disabled{background:#d4cfc4;color:#6a665f;cursor:default}
 .err{color:#a3121f;font-weight:600;font-size:17px}.err:empty{display:none}
 .done{grid-column:1/-1;padding-block:clamp(48px,8vw,130px)}.done h2{font-size:clamp(34px,5vw,84px);line-height:.98}.done p{font-size:21px}
-footer{background:var(--night);padding:34px var(--pad);display:flex;flex-wrap:wrap;gap:8px 32px}footer a{padding:8px 0;font-weight:500}footer span{padding:8px 0}
+footer{background:var(--night);color:#d6d2c8;border-top:1px solid rgba(244,241,234,.12);padding:26px var(--pad);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}footer a{padding:6px 0;font-weight:500;text-decoration:none}footer a:hover{color:var(--amber);text-decoration:underline;text-underline-offset:5px}footer span{padding:6px 0;color:#85827a;margin-left:auto}
 @media(max-width:1000px){.head,.grid{grid-template-columns:1fr}.head{gap:16px}}
 @media(max-width:860px){nav{display:none}.back{display:inline-flex;align-items:center}header{gap:22px;padding-block:8px}.grid{margin-inline:calc(4px - var(--pad))}main{padding-bottom:24px}.card{padding:22px 14px}.cal{gap:4px}}
 @container(max-width:600px){.chips{grid-template-columns:1fr 1fr}}

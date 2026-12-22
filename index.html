@@ -5,7 +5,7 @@
 <title>Start Creative: Photo, film and production in Ottawa, Gatineau, Montréal and Toronto</title>
 <meta name="description" content="Start Creative: commercial photography, cinematic video and full production in Ottawa, Gatineau, Montréal and Toronto.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/three@0.170.0/ 'sha256-KaCQ16LwBe52fn5WK6NPUo6A+7xz3Ys9Aot3mqsPXd4=' 'sha256-kbIdTs1ppuxEFWqoEEyXNLY+cCSmpAkPWCVMtJSpuFA=' 'sha256-EIrlEOUnkOLmYSs0MWbAdZwL0Xv9PBLRK7GdaTBbCCM='; style-src https://fonts.googleapis.com/css2 'sha256-4rigGr7b59Dcv19U7Vw4EvmAPrsxB+f9OQjucILwZAc='; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/three@0.170.0/ 'sha256-KaCQ16LwBe52fn5WK6NPUo6A+7xz3Ys9Aot3mqsPXd4=' 'sha256-BqHw00v5fhdVbjDT6WqscPbbRWD4HMPM/mJwp/XbVv4=' 'sha256-KFsLyUlOtu+nCaNYza3cdEP+uXTyFSQZVwjK2X7KZjI='; style-src https://fonts.googleapis.com/css2 'sha256-53FOhNIhhtHAPgzgzPZsouZW0ke0+B6UuqXK0Xx46rI='; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://startcreative.ca/">
@@ -18,12 +18,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap">
 <style>
-/* Two kinds of light: daylight blue and tungsten amber. Photographs keep their own colours. */
-:root{--night:#060b34;--blue:#1533d6;--amber:#ffb02e;--paper:#e6edfc;--bg:#1533d6;--ink:#fff;--btn:#ffb02e;--bt:#060b34;--rule:color-mix(in srgb,var(--ink) 32%,#0000);--pad:clamp(16px,3.2vw,56px)}
-.n,.b,.a,.p{background:var(--bg);color:var(--ink);--rule:color-mix(in srgb,var(--ink) 32%,#0000)}
-.n{--bg:#060b34;--ink:#fff;--btn:#ffb02e;--bt:#060b34}.b{--bg:#1533d6;--ink:#fff;--btn:#ffb02e;--bt:#060b34}
-.a{--bg:#ffb02e;--ink:#060b34;--btn:#060b34;--bt:#fff}.p{--bg:#e6edfc;--ink:#060b34;--btn:#1533d6;--bt:#fff}
-body[data-g=n]{--bg:#060b34;--ink:#fff}body[data-g=b]{--bg:#1533d6;--ink:#fff}body[data-g=a]{--bg:#ffb02e;--ink:#060b34;--btn:#060b34;--bt:#fff}body[data-g=p]{--bg:#e6edfc;--ink:#060b34;--btn:#1533d6;--bt:#fff}
+/* Refined editorial studio palette: deep obsidian, warm alabaster, sand linen and champagne gold. Photography keeps its true colours. */
+:root{--night:#0c0d10;--blue:#8d7040;--amber:#c8a96e;--paper:#f5f2eb;--sand:#eae4d8;--bg:#14161b;--ink:#f4f1ea;--btn:#c8a96e;--bt:#0c0d10;--rule:color-mix(in srgb,var(--ink) 18%,#0000);--pad:clamp(16px,3.2vw,56px)}
+.n,.b,.a,.p{background:var(--bg);color:var(--ink);--rule:color-mix(in srgb,var(--ink) 18%,#0000)}
+.n{--bg:#0c0d10;--ink:#f4f1ea;--btn:#c8a96e;--bt:#0c0d10}.b{--bg:#15171d;--ink:#f4f1ea;--btn:#c8a96e;--bt:#0c0d10}
+.a{--bg:#eae4d8;--ink:#141518;--btn:#141518;--bt:#f5f2eb}.p{--bg:#f5f2eb;--ink:#141518;--btn:#141518;--bt:#f5f2eb}
+body[data-g=n]{--bg:#0c0d10;--ink:#f4f1ea}body[data-g=b]{--bg:#15171d;--ink:#f4f1ea}body[data-g=a]{--bg:#eae4d8;--ink:#141518;--btn:#141518;--bt:#f5f2eb}body[data-g=p]{--bg:#f5f2eb;--ink:#141518;--btn:#141518;--bt:#f5f2eb}
 *{box-sizing:border-box;min-width:0}
 html{color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 "Special Gothic",system-ui,sans-serif;overflow-x:clip;transition:background-color .5s,color .3s;-webkit-font-smoothing:antialiased}
@@ -56,11 +56,11 @@ nav .btn{min-height:46px;padding:0 20px;font-size:17px}
 .lang{background:none;border:0;min-width:44px;min-height:44px;font-weight:600;font-size:16px}
 #menu{display:none}
 
-/* the whole screen is one film in blue light. Only the lens shows its real colours */
-.open1{height:100svh;min-height:600px;padding:0;background:#1533d6;color:#fff;isolation:auto}
-.open1>.pic{position:absolute;inset:0;background:#1533d6;overflow:hidden;isolation:isolate}
-.open1>.pic video{width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.92}
-.open1>.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#060b3466,#060b3400 22% 48%,#060b34b8)}
+/* True-colour cinema hero with refined dark vignette */
+.open1{height:100svh;min-height:600px;padding:0;background:#0c0d10;color:#f4f1ea;isolation:auto}
+.open1>.pic{position:absolute;inset:0;background:#0c0d10;overflow:hidden;isolation:isolate}
+.open1>.pic video{width:100%;height:100%;object-fit:cover;opacity:.86}
+.open1>.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,13,16,.58),rgba(12,13,16,.14) 26% 52%,rgba(12,13,16,.84))}
 .open1>.over{position:absolute;inset:auto var(--pad) var(--pad);display:grid;gap:clamp(16px,2.4vh,30px)}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:20px 48px;flex-wrap:wrap}
 .foot p{max-width:52ch}
@@ -70,15 +70,15 @@ nav .btn{min-height:46px;padding:0 20px;font-size:17px}
 .tell>p a{color:var(--blue);text-decoration-thickness:.07em;text-underline-offset:.12em}
 .tell>p a:hover{text-decoration-thickness:.12em}
 .tell-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,26px);margin-top:clamp(34px,4.8vw,68px)}
-.tell-card{display:flex;flex-direction:column;text-decoration:none;background:#fff;color:var(--night);overflow:hidden;box-shadow:0 10px 28px #060b341c;transition:transform .25s,box-shadow .25s}
-.tell-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px #060b342e}
+.tell-card{display:flex;flex-direction:column;text-decoration:none;background:#fff;color:#141518;overflow:hidden;box-shadow:0 8px 24px rgba(12,13,16,.08);transition:transform .25s,box-shadow .25s}
+.tell-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(12,13,16,.14)}
 .tell-card .pic{aspect-ratio:16/10;overflow:hidden;background:var(--night)}
 .tell-card .pic>*{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .tell-card:hover .pic>*{transform:scale(1.05)}
 .tell-meta{padding:clamp(16px,1.6vw,24px);display:grid;gap:6px}
 .tell-meta small{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
 .tell-meta b{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:400 clamp(20px,1.8vw,30px)/1.05 "Special Gothic Expanded One","Arial Black",sans-serif;letter-spacing:-.03em}
-.tell-meta span{font-size:15.5px;line-height:1.4;color:#4a5280}
+.tell-meta span{font-size:15.5px;line-height:1.4;color:#615d55}
 @media(max-width:1024px){.tell-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tell-card:last-child{grid-column:1/-1}.tell-card:last-child .pic{aspect-ratio:21/9}}
 @media(max-width:640px){.tell-grid{grid-template-columns:1fr;gap:16px}.tell-card:last-child{grid-column:auto}.tell-card:last-child .pic{aspect-ratio:16/10}}
 
@@ -96,10 +96,10 @@ nav .btn{min-height:46px;padding:0 20px;font-size:17px}
 .six{padding:0;display:flex;flex-direction:column;height:100svh;min-height:640px}
 .six>h2{padding:clamp(76px,9vh,110px) var(--pad) 28px}
 .fan{flex:1;display:flex;gap:4px;min-height:0}
-.fan>div{position:relative;flex:1 1 0;overflow:hidden;background:#1533d6;isolation:isolate;cursor:pointer;transition:flex-grow .7s cubic-bezier(.3,.9,.25,1)}
+.fan>div{position:relative;flex:1 1 0;overflow:hidden;background:#0c0d10;isolation:isolate;cursor:pointer;transition:flex-grow .7s cubic-bezier(.3,.9,.25,1)}
 .fan>.on{flex-grow:6.4;cursor:auto}
-.fan .pic{position:absolute;inset:0}.fan .pic>*{mix-blend-mode:luminosity;opacity:.8}.fan .on .pic>*{mix-blend-mode:normal;opacity:1}
-.fan>div::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(#060b3400,#060b34e0);pointer-events:none}
+.fan .pic{position:absolute;inset:0}.fan .pic>*{filter:saturate(.65) brightness(.65);transition:filter .5s}.fan .on .pic>*{filter:none}
+.fan>div::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(rgba(12,13,16,0),rgba(12,13,16,.86));pointer-events:none}
 .fan button{position:absolute;z-index:2;inset:0;background:none;border:0;color:#fff;text-align:left;padding:0}
 .fan button:focus-visible{outline-color:#fff;outline-offset:-6px}
 .fan button span{position:absolute;left:50%;bottom:24px;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-weight:600;font-size:clamp(18px,1.7vw,26px);white-space:nowrap}
@@ -133,11 +133,11 @@ nav .btn{min-height:46px;padding:0 20px;font-size:17px}
 .faq details[open] summary::after{background-size:100% 3px,0 0}
 .faq p{padding:0 40px 26px 0;max-width:62ch}
 
-.last{z-index:2;min-height:100svh;padding:var(--pad);background:#1533d6;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;isolation:isolate;overflow:hidden;--ink:#fff;--btn:#ffb02e;--bt:#060b34}
-.last .pic{position:absolute;inset:0;z-index:-1;background:#1533d6;isolation:isolate}.last .pic img{position:absolute;inset:0;object-position:50% 25%}
-.last .pic img:first-child{mix-blend-mode:luminosity}.last .pic img+img{opacity:0;transition:opacity .6s}
+.last{z-index:2;min-height:84svh;padding:var(--pad);background:#0c0d10;color:#f4f1ea;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;isolation:isolate;overflow:hidden;--ink:#f4f1ea;--btn:#c8a96e;--bt:#0c0d10}
+.last .pic{position:absolute;inset:0;z-index:-1;background:#0c0d10;isolation:isolate}.last .pic img{position:absolute;inset:0;object-position:50% 25%}
+.last .pic img:first-child{filter:brightness(.72)}.last .pic img+img{opacity:0;transition:opacity .6s}
 .last:has(.btn:hover,.btn:focus-visible) .pic img+img{opacity:1}
-.last .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#060b3400 35%,#060b34d9)}
+.last .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,13,16,.15) 30%,rgba(12,13,16,.88))}
 .last h2{font-size:clamp(38px,8.4vw,168px)}
 
 .rows{display:grid;gap:6px}.r{display:flex;gap:6px}.r>*{flex:var(--a) 1 0;text-decoration:none;display:block}
@@ -175,19 +175,25 @@ form fieldset{border:0;margin:0;padding:0;min-width:0;grid-column:1/-1}form .w{g
 form legend,form .f{font-weight:600;padding:0}form .f{display:grid;gap:8px;align-content:start}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .opts label{position:relative;cursor:pointer}.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.opts span{display:grid;place-items:center;min-height:56px;padding:6px 12px;text-align:center;background:#fff;font-weight:600;box-shadow:inset 0 0 0 1px #060b3480}
-.opts input:hover+span{box-shadow:inset 0 0 0 2px var(--blue)}.opts input:checked+span{background:var(--blue);color:#fff;box-shadow:none}
+.opts span{display:grid;place-items:center;min-height:56px;padding:6px 12px;text-align:center;background:#fff;font-weight:600;box-shadow:inset 0 0 0 1px rgba(20,21,24,.28)}
+.opts input:hover+span{box-shadow:inset 0 0 0 2px #141518}.opts input:checked+span{background:#141518;color:#f5f2eb;box-shadow:none}
 .opts input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
-form .f>*{font:400 18px/1.4 "Special Gothic",system-ui,sans-serif;color:#060b34;background:#fff;border:0;border-radius:0;box-shadow:inset 0 0 0 1px #060b3480;width:100%;min-width:0;height:54px;padding:0 14px;margin:0;-webkit-appearance:none;-moz-appearance:none;appearance:none;color-scheme:light}
+form .f>*{font:400 18px/1.4 "Special Gothic",system-ui,sans-serif;color:#141518;background:#fff;border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(20,21,24,.28);width:100%;min-width:0;height:54px;padding:0 14px;margin:0;-webkit-appearance:none;-moz-appearance:none;appearance:none;color-scheme:light}
 form .f>textarea{height:auto;min-height:104px;padding:13px 14px;resize:vertical;display:block}
-form .f>select{cursor:pointer;padding-right:40px;background:linear-gradient(45deg,#0000 50%,#060b34 50%) calc(100% - 22px) 50%/7px 7px no-repeat,linear-gradient(-45deg,#0000 50%,#060b34 50%) calc(100% - 15px) 50%/7px 7px no-repeat,#fff}
-form .f>:hover{box-shadow:inset 0 0 0 2px var(--blue)}form .f>:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--blue)}
-form ::placeholder{color:#4a5280;opacity:1}
+form .f>select{cursor:pointer;padding-right:40px;background:linear-gradient(45deg,#0000 50%,#141518 50%) calc(100% - 22px) 50%/7px 7px no-repeat,linear-gradient(-45deg,#0000 50%,#141518 50%) calc(100% - 15px) 50%/7px 7px no-repeat,#fff}
+form .f>:hover{box-shadow:inset 0 0 0 2px #141518}form .f>:focus-visible{outline:none;box-shadow:inset 0 0 0 3px #141518}
+form ::placeholder{color:#6a665f;opacity:1}
 .send{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}form #said{margin:0;font-size:16px;max-width:60ch}
 
-footer{position:relative;z-index:2;background:var(--bg);transition:background-color .5s;padding:clamp(56px,7vw,120px) var(--pad) 36px;display:grid;gap:clamp(30px,5vw,90px)}
-footer .cols{display:grid;grid-template-columns:2fr 1.3fr 1fr;gap:30px}
-footer a{display:inline-block;padding:8px 0;font-weight:500}footer .x{justify-self:start;font-size:12vw;text-decoration:none;white-space:nowrap;line-height:.9}
+footer{position:relative;z-index:2;background:#0c0d10;color:#f4f1ea;border-top:1px solid rgba(244,241,234,.12);padding:clamp(34px,4vw,52px) var(--pad) 28px;display:grid;gap:24px;font-size:15.5px}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:20px 40px;align-items:start}
+footer .brand{font:400 20px/1.1 "Special Gothic Expanded One","Arial Black",sans-serif;letter-spacing:-.025em;text-decoration:none;display:inline-block;margin-bottom:8px;color:#f4f1ea}
+footer .tagline{font-size:14.5px;color:#9d9a92;max-width:38ch;line-height:1.45}
+footer .fcol{display:grid;gap:6px;align-content:start}
+footer a{display:inline-block;padding:2px 0;font-weight:500;text-decoration:none;color:#d6d2c8;width:fit-content}
+footer a:hover{color:#c8a96e;text-decoration:underline;text-underline-offset:5px}
+footer .fbot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:18px;border-top:1px solid rgba(244,241,234,.1);font-size:13.5px;color:#85827a}
+.arch-more{margin-top:28px;display:flex;justify-content:flex-start}
 
 #prints{position:fixed;right:clamp(16px,3vw,48px);bottom:24px;z-index:12;pointer-events:none}
 #prints img{position:absolute;right:0;bottom:0;width:clamp(130px,15vw,230px);border:10px solid #fff;border-bottom-width:34px;box-shadow:0 14px 34px #060b3455;transform:rotate(var(--r));animation:drop .5s cubic-bezier(.2,.9,.3,1)}
@@ -196,8 +202,8 @@ input[type=range]{width:100%;height:40px;accent-color:var(--ink);display:block}
 .studio>.over{display:grid;grid-template-columns:minmax(0,38ch) minmax(200px,360px) auto;gap:20px clamp(24px,5vw,90px);align-items:end}
 .studio label{font-weight:600}
 #drop{position:fixed;inset:0;z-index:30;visibility:hidden;pointer-events:none}#flash{position:fixed;inset:0;z-index:31;background:#fff;opacity:0;pointer-events:none}
-dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#060b34;color:#fff;--ink:#fff;z-index:100}
-dialog::backdrop{background:#060b34}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#0c0d10;color:#f4f1ea;--ink:#f4f1ea;z-index:100}
+dialog::backdrop{background:#0c0d10}
 dialog button{position:absolute;min-width:48px;min-height:48px;background:none;border:0;font-weight:600;padding:0 18px;z-index:1}
 dialog .c{top:10px;right:10px}#box .v{left:6px;bottom:8px}#box .w{right:6px;bottom:8px}
 #box img{position:absolute;inset:64px clamp(12px,7vw,110px);width:calc(100% - 2*clamp(12px,7vw,110px));height:calc(100% - 128px);object-fit:contain}
@@ -208,7 +214,7 @@ dialog .c{top:10px;right:10px}#box .v{left:6px;bottom:8px}#box .w{right:6px;bott
  body{font-size:17px}
  header{padding-block:8px;gap:10px}
  #menu{display:block;background:none;border:0;min-height:48px;padding:0;font-weight:600;font-size:18px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
- nav{position:fixed;inset:0;height:100svh;background:#060b34;color:#fff;--ink:#fff;--btn:#ffb02e;--bt:#060b34;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;padding:80px 16px 36px;visibility:hidden;z-index:-1}
+ nav{position:fixed;inset:0;height:100svh;background:#0c0d10;color:#f4f1ea;--ink:#f4f1ea;--btn:#c8a96e;--bt:#0c0d10;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;padding:80px 16px 36px;visibility:hidden;z-index:-1}
  .open nav{visibility:visible}.open header{--ink:#fff;background:none;transform:none!important}
  nav a:not(.btn){font:400 39px/1.05 "Special Gothic Expanded One",sans-serif;letter-spacing:-.035em;padding:9px 0}.lang{margin:12px 0}nav .btn{min-height:56px}
  h1{white-space:normal}
@@ -232,7 +238,7 @@ dialog .c{top:10px;right:10px}#box .v{left:6px;bottom:8px}#box .w{right:6px;bott
  footer .cols{grid-template-columns:1fr;gap:14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.studio h1{color:var(--blue)}
+.studio h1{color:#141518}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js":"sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js":"sha384-S52/WAm3DaIIFna675h5dmavqea/akLlPFtPdnzgWWhnz+/nMqR6PPsSXPOd8Gpw","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js":"sha384-wOjwauvHlJO7K6APr7FmMGH2nupQa3Ndzas9bJZhsAMOK055efJud8ns4aYmASKv"}}</script>
 </head>
@@ -264,17 +270,18 @@ const cta=()=>`<a class="btn" href="#book">${t(BOOK)}</a>`;
 
 const NAV=[['photography',['Photography','Photo']],['film',['Film','Film']],['production',['Production','Production']],['work',['Work','Projets']]];
 const NEEDS=[ // name, what it is, picture, service in the form
- [['A brand film','Un film de marque'],['Sixty to ninety seconds for your homepage that show who you serve and how you work.','De soixante à quatre-vingt-dix secondes pour votre page d’accueil : qui vous servez et comment vous travaillez.'],'c-delta',2],
- [['Client stories','Des témoignages'],['Your clients on camera, cut short enough for LinkedIn and a sales deck.','Vos clients devant la caméra, dans un format court pour LinkedIn et vos présentations.'],'po2',1],
- [['Team portraits','Des portraits d’équipe'],['Everyone in the same light on the same day, from reception to the board.','Toute l’équipe dans la même lumière, le même jour, de l’accueil à la direction.'],'po1',0],
+ [['A brand film','Un film de marque'],['Sixty to ninety seconds for your homepage that show who you serve and how you work.','De soixante à quatre-vingt-dix secondes pour votre page d’accueil : qui vous servez et comment vous travaillez.'],'c-afffair',2],
+ [['Fashion & bridal','Mode et mariage'],['Editorial lookbooks, couture gowns and runway campaigns, in studio or on location.','Lookbooks éditoriaux, haute couture mariage et campagnes mode, en studio ou en extérieur.'],'br1',0],
+ [['Executive portraits','Portraits de direction'],['Everyone in the same refined light on the same day, from founders to the full team.','Toute l’équipe dans la même lumière soignée, le même jour, des fondateurs à l’équipe.'],'po1',0],
  [['A live event','Un événement'],['Several cameras in the room, and photographs ready for press and sponsors.','Plusieurs caméras dans la salle, et des photos prêtes pour la presse et les commanditaires.'],'se1',2],
  [['A product','Un produit'],['Packaging, food and drink, each lit on its own for web, print and ads.','Emballages, plats et boissons, éclairés un à un pour le web, l’imprimé et la pub.'],'st2',0],
  [['A hotel or property','Un hôtel'],['Rooms, pools and façades, photographed when the sky and the lamps match.','Chambres, piscines et façades, quand le ciel et les lampes s’accordent.'],'ho1',0]];
 const SUBJECTS=[
- [['Product and food','Produit et cuisine'],['Packaging, bottles and plates, each lit on its own.','Emballages, bouteilles et assiettes, éclairés un à un.'],'st1 st2 st3|st4 st7 st5'],
- [['Fashion','Mode'],['Lookbooks and campaigns, in the studio or on location.','Lookbooks et campagnes, en studio ou à l’extérieur.'],'fa1 fa2 fa5 fa6|fa3 fa4'],
+ [['Fashion & lookbooks','Mode et lookbooks'],['High-fashion lookbooks, menswear campaigns, avant-garde studio and Fashion Week runway.','Lookbooks mode, campagnes homme, studio avant-garde et défilés Fashion Week.'],'af1 lb1 lb2 af2|lb3 lb4 lb5 fa1|te1 lb6 lb7 fa4'],
+ [['Bridal & couture','Mariage et couture'],['Palace bridal editorials, sweeping couture gowns and golden-hour silhouettes.','Éditoriaux mariage en palais, robes haute couture et silhouettes à l’heure dorée.'],'br1 br2|fa2 br3 br4 fa6|br5 br6 fa3'],
  [['Hotels','Hôtels'],['Rooms, pools and façades at blue hour.','Chambres, piscines et façades à l’heure bleue.'],'ho1 ho2|ho3 ho4 ho5|ho8 ho9'],
- [['Portraits and stage','Portraits et scène'],['Executives, artists and the crowd in front of them.','Dirigeants, artistes et le public devant eux.'],'po1 po2|po3 po4 se5 se7']];
+ [['Portraits and stage','Portraits et scène'],['Executives, artists and the crowd in front of them.','Dirigeants, artistes et le public devant eux.'],'po1 po3 po4|se1 se5 se7'],
+ [['Product and food','Produit et cuisine'],['Packaging, bottles and plates, each lit on its own.','Emballages, bouteilles et assiettes, éclairés un à un.'],'st1 st2 st3|st4 st7 st5']];
 const FORMATS=[['16:9',['For YouTube, your website and TV','Pour YouTube, votre site et la télé']],['9:16',['For Reels, TikTok and Shorts','Pour Reels, TikTok et Shorts']],['1:1',['For feed posts and ads','Pour les publications et la pub']],['2.39:1',['For cinema and brand films','Pour le cinéma et les films de marque']]];
 const STEPS=[
  [['The call','L’appel'],['You tell us who needs to see this, by when and for how much. The floor is still empty.','Vous nous dites qui doit voir le résultat, pour quand et à quel budget. Le plateau est encore vide.']],
@@ -307,9 +314,24 @@ const PHOTO={ // key: width over height, what it shows
  st1:[1.416,'Pasta and onions in a basket','Pâtes et oignons dans un panier'],st2:[1.093,'Coffee grinder with roasted beans','Moulin à café et grains torréfiés'],st3:[.77,'Peonies, grapes and red wine','Pivoines, raisins et vin rouge'],st4:[.725,'Spaghetti, oil and peppers from above','Spaghettis, huile et piments vus d’en haut'],st5:[1.024,'Paper towel packaging','Emballage d’essuie-mains'],st6:[1.896,'Sanitizing wipes range','Gamme de lingettes désinfectantes'],st7:[.77,'Bowl of fresh vegetables','Bol de légumes frais'],
  no1:[1.5,'Woman cooking at a smoky hearth','Femme cuisinant près d’un âtre enfumé'],no2:[1.5,'Nomad camp under wide clouds','Campement nomade sous de grands nuages'],no3:[1.5,'Elder with tea in a reed tent','Aîné et son thé sous une tente de roseaux'],no5:[1.5,'Gulls over the Bosphorus bridge','Mouettes sur le pont du Bosphore'],no7:[.667,'Man on a peak at sunset','Homme sur un sommet au couchant'],no9:[1.5,'Farmer in a smoking field','Agriculteur dans un champ fumant'],
  fa1:[.667,'Velvet coat dress on red','Robe-manteau de velours sur fond rouge'],fa2:[.608,'Bride at a palace window','Mariée à la fenêtre d’un palais'],fa3:[1.778,'Blue suit in front of a white arch at sunset','Costume bleu devant une arche blanche au couchant'],fa4:[1.5,'Runway finale under black umbrellas','Final de défilé sous des parapluies noirs'],fa5:[.667,'Dancer with an orange scarf','Danseuse à l’écharpe orange'],fa6:[.667,'Bridal gown on a grand staircase','Robe de mariée sur un grand escalier'],
- po1:[1.5,'Man in a suit under palms and sky','Homme en costume sous les palmiers'],po2:[1.5,'Older man at a microphone by a window','Homme âgé au micro près d’une fenêtre'],po3:[.667,'Close portrait on white','Portrait serré sur fond blanc'],po4:[.911,'Low-key character portrait','Portrait de caractère en clair-obscur'],bs1:[1.5,'Backstage make-up tables at fashion week','Tables de maquillage en coulisses']};
+ po1:[1.5,'Man in a suit under palms and sky','Homme en costume sous les palmiers'],po3:[.667,'Close portrait on white','Portrait serré sur fond blanc'],po4:[.911,'Low-key character portrait','Portrait de caractère en clair-obscur'],bs1:[1.5,'Backstage make-up tables at fashion week','Tables de maquillage en coulisses'],
+ lb1:[.75,'Afffair luxury menswear studio duo campaign','Campagne studio mode masculine Afffair','006-fashion-10-hero-006-fin-afffair-final-mg-1920'],
+ lb2:[.739,'Afffair luxury linen resort lookbook','Lookbook lin resort Afffair','008-fashion-10-hero-008-fin-afffair-final-jpg-af-0888v1'],
+ lb3:[.666,'Avant-garde bronze tunic and pleated cape editorial','Éditorial studio tunique bronze et cape plissée','001-fashion-10-hero-001-fin-100eos5d-mg-6466'],
+ lb4:[.666,'Billowing sheer black coat studio editorial in motion','Manteau noir vaporeux en mouvement en studio','003-fashion-10-hero-003-fin-100eos5d-mg-6578'],
+ lb5:[1.5,'Fashion Week runway walk in black leather dress','Défilé Fashion Week en robe de cuir noir','023-fashion-10-hero-023-fin-murat-aytulum-eq0c2179'],
+ lb6:[1.5,'Three-model denim campaign in smoky backlit loft','Campagne denim à trois mannequins dans un loft enfumé','053-fashion-10-hero-053-raw-temper-backstage-eq0c1759'],
+ lb7:[1.5,'Tailored menswear suit on dramatic sunlit colonnade','Costume sur mesure dans une colonnade ensoleillée','029-fashion-10-hero-029-fin-portfolio-eq0c0650-1'],
+ br1:[1.789,'Sweeping ivory bridal gown across gilded palace stairs','Robe de mariée ivoire sur un escalier de palais doré','039-fashion-10-hero-039-fin-portfolio-relactive-gelinlik-2'],
+ br2:[1.778,'High-angle bridal editorial ascending ornate palace staircase','Éditorial mariage en plongée dans un escalier de palais','036-fashion-10-hero-036-fin-portfolio-eq0c5677-ogesini-akilli-nesne-ol'],
+ br3:[.666,'Grand palace ballroom bridal portrait under chandeliers','Portrait de mariée sous les lustres d’une salle de bal','042-fashion-10-hero-042-raw-100eos5d-eq0c5600'],
+ br4:[.666,'Ethereal backlit bridal silhouette in tall ornate window','Silhouette de mariée à contre-jour devant une grande fenêtre','043-fashion-10-hero-043-raw-100eos5d-eq0c5643'],
+ br5:[1.5,'Couture bridal gown fanned on red carpeted palace stairs','Robe de mariée haute couture déployée sur un escalier royal','044-fashion-10-hero-044-raw-100eos5d-eq0c5668'],
+ br6:[1.5,'Sweeping profile of bride descending golden palace staircase','Profil de mariée descendant un escalier doré de palais','045-fashion-10-hero-045-raw-100eos5d-eq0c5680']};
 const alt=k=>PHOTO[k][1+L];
-const img=(k,z='(max-width:860px) 96vw, 50vw')=>`<img src="/img/v4/${k}-s.jpg" srcset="/img/v4/${k}-s.jpg ${PHOTO[k][0]>1?800:Math.round(800*PHOTO[k][0])}w, /img/v4/${k}.jpg ${PHOTO[k][0]>1?1600:Math.round(1600*PHOTO[k][0])}w" sizes="${z}" alt="${alt(k)}" loading="lazy" decoding="async">`;
+const srcSmall=k=>PHOTO[k][3]?`/media/portfolio/thumb/${PHOTO[k][3]}.webp`:`/img/v4/${k}-s.jpg`;
+const srcFull=k=>PHOTO[k][3]?`/media/portfolio/full/${PHOTO[k][3]}.webp`:`/img/v4/${k}.jpg`;
+const img=(k,z='(max-width:860px) 96vw, 50vw')=>`<img src="${srcSmall(k)}" srcset="${srcSmall(k)} ${PHOTO[k][0]>1?800:Math.round(800*PHOTO[k][0])}w, ${srcFull(k)} ${PHOTO[k][0]>1?1600:Math.round(1600*PHOTO[k][0])}w" sizes="${z}" alt="${alt(k)}" loading="lazy" decoding="async">`;
 const film=k=>`<video src="/img/v4/${k}.mp4" poster="/img/v4/${k}.jpg" muted loop playsinline preload="none"${calm?' controls':' data-auto'}></video>`;
 const media=(k,z)=>PHOTO[k]?img(k,z):film(k);
 const size=x=>PHOTO[x]?PHOTO[x][0]:2.388;
@@ -318,7 +340,7 @@ const last=(k,h,r,b)=>`<section class="last"><div class="pic">${img(k,'100vw')}$
 const RING=['fa1','ho7','af1','no7','st3','te1','fa5','se4','fa2','no1','af4','st4'];
 // height, project, name, kind
 const STRIP=[['c-afffair',70,1.6,1,'Afffair',['Runway film','Film de défilé']],['af1',52,.667,1,'Afffair',['Lookbook','Lookbook']],['ho7',62,1.5,3,['Resorts','Hôtels'],['Hotel photography','Photo d’hôtellerie']],['no7',74,.667,6,'Nomad',['Documentary','Documentaire']],['se1',56,1.5,4,'Sezen Aksu',['Concert','Concert']],['fa1',70,.667,0,['Velvet on red','Velours sur rouge'],['Fashion','Mode']],['te1',58,1.758,2,'Temper',['Denim campaign','Campagne denim']],['st2',66,1.093,5,['Still life','Nature morte'],['Food','Cuisine']]];
-const FILMS=[['c-delta',['Commercials','Publicités'],'Delta Dental',1],['c-kolay',['Music videos','Vidéoclips'],'Dile Kolay'],['c-ataker',['Fashion films','Films de mode'],'John Paul Ataker'],['c-gentile',['Lookbook films','Films de lookbook'],'Giovane Gentile',1],['c-dental',['Motion graphics','Animation graphique'],'Dental Monitoring'],['c-milk',['Product films','Films de produit'],'Wegan']];
+const FILMS=[['c-temper',['Commercial campaigns','Campagnes publicitaires'],'TEMPER Denim',1],['c-afffair',['Runway & fashion films','Films mode et défilé'],'AFFFAIR MBFW'],['c-ataker',['Couture films','Films haute couture'],'John Paul Ataker'],['c-gentile',['Lookbook films','Films de lookbook'],'Giovane Gentile',1],['c-kolay',['Music videos','Vidéoclips'],'Dile Kolay'],['c-milk',['Product films','Films de produit'],'Wegan']];
 const form={name:'',email:'',service:0,city:0,date:'',about:''};
 const SERV=[['Photography','Photographie'],['Videography','Vidéographie'],['Full production','Production complète'],['Other','Autre']], CITY=['Ottawa','Gatineau','Montréal','Toronto',['Other','Autre']];
 const opts=(a,v)=>a.map((x,i)=>`<option value="${i}"${i==v?' selected':''}>${t(x)}</option>`).join('');
@@ -352,7 +374,7 @@ photography:()=>`
 <section class="live studio" data-g="p"><div class="back">${lines(['Move the light','Bougez la lumière'])}</div><div class="over"><p class="lead">${t(['This studio works. Slide the softbox around the set, take the picture and keep the print.','Ce studio fonctionne. Déplacez la boîte à lumière, prenez la photo et gardez le tirage.'])}</p>
 <label for="key">${t(['Softbox position','Position de la lumière'])}<input type="range" id="key" min="0" max="100" value="30"></label><button class="btn" id="shutter">${t(['Take the photo','Prendre la photo'])}</button></div></section>
 <section class="wall n"><div class="say"><h2>${t(['What we photograph','Ce qu’on photographie'])}</h2><p class="lead" id="subjsay" aria-live="polite">${t(SUBJECTS[UI.subj][1])}</p></div>
-<div class="seg">${SUBJECTS.map((s,i)=>`<button data-subj="${i}" aria-pressed="${i==UI.subj}">${t(s[0])}</button>`).join('')}</div><div id="subj" class="wide">${rows(SUBJECTS[UI.subj][2])}</div></section>
+<div class="seg">${SUBJECTS.map((s,i)=>`<button data-subj="${i}" aria-pressed="${i==UI.subj}">${t(s[0])}</button>`).join('')}</div><div id="subj" class="wide">${rows(SUBJECTS[UI.subj][2])}</div><div class="arch-more"><a class="line" href="/projects/?cat=fashion">${t(['Explore all 284 photographs in full portfolio →','Explorer les 284 photos dans le portfolio complet →'])}</a></div></section>
 ${last('fa4',['Put your product under our lights','Votre produit sous nos lumières'],'film',['See the films','Voir les films'])}`,
 
 film:()=>`
@@ -398,13 +420,12 @@ function draw(){
   $('#menu').textContent='Menu';
   $('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}"${n[0]==UI.page?' aria-current="page"':''}>${t(n[1])}</a>`).join('')+`<button class="lang" id="lang" aria-label="${L?'Switch to English':'Passer au français'}">${L?'EN':'FR'}</button><a class="btn" href="#book">${t(BOOK)}</a>`;
   $('#main').innerHTML=PAGES[UI.page]();
-  $('#foot').innerHTML=`<div class="cols"><p class="lead">${t(['Photography, film and production in Ottawa, Gatineau, Montréal and Toronto, in English and French.','Photo, film et production à Ottawa, Gatineau, Montréal et Toronto, en français et en anglais.'])}</p><div><a href="mailto:info@startcreative.ca">info@startcreative.ca</a><br><a href="tel:+14372311277">(437) 231-1277</a><br><a href="https://startcreative.ca/booking/">${t(['Pick a time online','Choisir une heure en ligne'])}</a></div><div><a href="https://www.youtube.com/@MesutAkkoyun1" target="_blank" rel="noopener noreferrer">YouTube</a><br><a href="https://vimeo.com/mesutakkoyun" target="_blank" rel="noopener noreferrer">Vimeo</a><br><a href="https://startcreative.ca/projects/">${t(['Full portfolio','Portfolio complet'])}</a><br><a href="https://startcreative.ca/blog/">${t(['Guides','Guides'])}</a></div></div><a class="x" href="#home">Start Creative</a>`;
+  $('#foot').innerHTML=`<div class="cols"><div><a class="brand" href="#home">Start Creative</a><p class="tagline">${t(['Commercial photography, film and full production across Ottawa, Gatineau, Montréal and Toronto.','Photographie commerciale, film et production complète à Ottawa, Gatineau, Montréal et Toronto.'])}</p></div><div class="fcol"><a href="mailto:info@startcreative.ca">info@startcreative.ca</a><a href="tel:+14372311277">(437) 231-1277</a><a href="https://startcreative.ca/booking/">${t(['Pick a time online','Choisir une heure en ligne'])}</a></div><div class="fcol"><a href="https://startcreative.ca/projects/">${t(['Full portfolio','Portfolio complet'])}</a><a href="https://startcreative.ca/blog/">${t(['Guides','Guides'])}</a><a href="https://www.youtube.com/@MesutAkkoyun1" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://vimeo.com/mesutakkoyun" target="_blank" rel="noopener noreferrer">Vimeo</a></div></div><div class="fbot"><span>© ${new Date().getFullYear()} Start Creative</span><span>Ottawa · Gatineau · Montréal · Toronto</span></div>`;
   UI.fmt=0;UI.part=-1;UI.key=.3;$('#prints').innerHTML='';watch();fit();grow();
 }
 /* a headline fills the width it is given, in either language */
 function fit(){
   const h=$('#main h1'); if(!h)return; const W=$('#foot').clientWidth-2*parseFloat(getComputedStyle($('#foot')).paddingLeft),small=innerWidth<=860,k=UI.page=='book'&&!small?.46:1;
-  const x=$('#foot .x');x.style.fontSize='100px';x.style.fontSize=W/x.getBoundingClientRect().width*99.5+'px';
   h.style.fontSize='100px';h.style.whiteSpace='nowrap'; let w=0;
   const wide=()=>h.querySelectorAll('span').forEach(s=>{s.style.display='inline-block';w=Math.max(w,s.getBoundingClientRect().width);s.style.display=''});
   if(small){wide();if(W/w*100>innerWidth*.112){h.style.fontSize=Math.min(W/w*99.5,innerWidth*.16)+'px';return}w=0;const c=document.createElement('canvas').getContext('2d');c.font='100px "Special Gothic Expanded One"';for(const x of h.textContent.split(/\s+/))w=Math.max(w,c.measureText(x).width);h.style.whiteSpace='normal';h.style.fontSize=Math.min(innerWidth*.142,W/w*100)+'px';h.querySelectorAll('span').forEach(s=>s.style.display='inline');return}
@@ -430,14 +451,14 @@ addEventListener('scroll',tone,{passive:true});addEventListener('resize',()=>{fi
 document.fonts.ready.then(()=>{fit();lay()});document.fonts.load('40px "Special Gothic Expanded One"').then(()=>{fit();lay()}).catch(()=>{});
 /* enlarge a photograph, then step through its neighbours */
 let set=[],pic=0;
-const open=i=>{pic=(i+set.length)%set.length;const k=set[pic],m=$('#box img');m.src='/img/v4/'+k+'.jpg';m.alt=alt(k);$('#box p').textContent=alt(k)};
+const open=i=>{pic=(i+set.length)%set.length;const k=set[pic],m=$('#box img');m.src=srcFull(k);m.alt=alt(k);$('#box p').textContent=alt(k)};
 $('#box').addEventListener('click',e=>{const c=e.target.className;if(c=='w')open(pic+1);else if(c=='v')open(pic-1);else $('#box').close()});
 $('#box').addEventListener('keydown',e=>{if(e.key=='ArrowRight')open(pic+1);if(e.key=='ArrowLeft')open(pic-1)});
 $('#cine .c').onclick=()=>$('#cine').close();$('#cine').addEventListener('close',()=>$('#cine video').pause());
 let moving=false;
 async function go(){
   const r=route(); shut(); if(moving)return; if(r==UI.page){if(spot())jump(spot(),calm?'auto':'smooth');return} moving=true;
-  const d=$('#drop'); d.style.background=UI.page=='home'||UI.page=='book'?'#ffb02e':'#1533d6'; d.style.visibility='visible';
+  const d=$('#drop'); d.style.background=UI.page=='home'||UI.page=='book'?'#c8a96e':'#0c0d10'; d.style.visibility='visible';
   if(!calm)await d.animate([{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}],{duration:520,easing:'cubic-bezier(.6,0,.3,1)'}).finished;
   UI.page=r; draw(); scrollTo(0,0); was=0; away=false; if(spot())jump(spot()); tone(); UI.stage?.show(r);
   if(!calm)await d.animate([{opacity:1},{opacity:0}],{duration:260,delay:60,fill:'backwards'}).finished;
@@ -516,7 +537,7 @@ const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.ShadowMater
 
 /* --- small modelling kit --- */
 const M=(color,roughness=.6,metalness=0,o={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...o});
-const K={black:M('#19191b',.3,.62),rub:M('#202022',.62,.1),steel:M('#c9ccd0',.25,1),white:M('#f6f4f0',.7),coral:M('#ffb02e',.42),blue:M('#1533d6',.45),wood:M('#a9683a',.7),brass:M('#d9a640',.25,1),glow:M('#fff',1,0,{emissive:'#fff1d6',emissiveIntensity:2.4}),leaf:M('#2f7d4a',.7,0,{side:2})};
+const K={black:M('#19191b',.3,.62),rub:M('#202022',.62,.1),steel:M('#c9ccd0',.25,1),white:M('#f6f4f0',.7),coral:M('#c8a96e',.42,.35),blue:M('#242730',.45,.2),wood:M('#a9683a',.7),brass:M('#c8a96e',.25,1),glow:M('#fff',1,0,{emissive:'#fff1d6',emissiveIntensity:2.4}),leaf:M('#2f7d4a',.7,0,{side:2})};
 const mesh=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o};
 const box=(w,h,d,m,x,y,z,r=.03)=>mesh(new RoundedBoxGeometry(w,h,d,2,min(r,w/2.1,h/2.1,d/2.1)),m,x,y,z);
 const cyl=(a,b,h,m,x,y,z,n=40)=>mesh(new THREE.CylinderGeometry(a,b,h,n),m,x,y,z);
@@ -636,7 +657,7 @@ photography(){
  const g=G(),tt=G(cyl(2.75,2.75,.18,K.white,0,.09,0,96),tube(2.74,2.8,.08,K.blue,.09,.01));[product,fashion,villa,()=>at(mic(),0,0,0,0,1.15)].forEach((f,i)=>{const a=i*PI/2,h=G(at(f(),sin(a)*1.38,.18,cos(a)*1.38,a,i==2?.72:.85));tt.add(h)});
  const sb=softbox(),lamp=new THREE.SpotLight('#fff0d8',170,18,.62,.55,2);lamp.castShadow=true;lamp.shadow.mapSize.set(1024,1024);lamp.shadow.bias=-.0005;lamp.shadow.normalBias=.03;lamp.target.position.set(0,.9,1.3);g.add(tt,sb,lamp,lamp.target);let r=0,k=.3;
  return {g,sun:.55,gear:sb,cams:[[0,3.3,12.4,0,1.5,.6,0,-.015]],
- up(tm,f){r+=(-UI.subj*PI/2-r)*.07;tt.rotation.y=r+sin(tm*.4)*.1;k+=(UI.key-k)*.1;const a=mix(-1.75,1.75,k),x=sin(a)*3.2,z=1.0+cos(a)*2.2-1.4;at(sb,x,0,z);sb.head.lookAt(g.localToWorld(V(0,1,1.2)));sb.head.rotation.z=0;lamp.position.set(x,2.7,z)}};
+ up(tm,f){r+=(-((UI.subj)%4)*PI/2-r)*.07;tt.rotation.y=r+sin(tm*.4)*.1;k+=(UI.key-k)*.1;const a=mix(-1.75,1.75,k),x=sin(a)*3.2,z=1.0+cos(a)*2.2-1.4;at(sb,x,0,z);sb.head.lookAt(g.localToWorld(V(0,1,1.2)));sb.head.rotation.z=0;lamp.position.set(x,2.7,z)}};
 },
 film(){
  const g=G(),frames=canvasTex(2048,256,(x,w,h)=>{x.fillStyle='#1a120e';x.fillRect(0,0,w,h);for(let i=0;i<8;i++){const X=i*256;x.save();x.beginPath();x.roundRect(X+10,46,236,164,8);x.clip();const s=x.createLinearGradient(0,46,0,210);s.addColorStop(0,['#ee4d52','#f4502f','#f7752f','#f79a2e','#f7b92e','#f79a2e','#f7752f','#f4502f'][i]);s.addColorStop(1,'#ffd98c');x.fillStyle=s;x.fillRect(X,46,256,164);x.fillStyle='#fff6df';x.beginPath();x.arc(X+128,150-sin(i/8*PI)*62,26,0,7);x.fill();x.fillStyle='#5b1f45';x.beginPath();x.moveTo(X,210);for(let q=0;q<=256;q+=8)x.lineTo(X+q,168+sin((q+i*26)/34)*14);x.lineTo(X+256,210);x.fill();x.restore();x.globalCompositeOperation='destination-out';for(let q=0;q<4;q++)for(const y of[10,218]){x.beginPath();x.roundRect(X+q*64+20,y,26,28,6);x.fill()}x.globalCompositeOperation='source-over'}});
@@ -658,7 +679,7 @@ film(){
 production(){
  const g=G(box(6,.3,4.6,M('#f3f1ec',.8),0,.15,0,.06)),items=[],ghosts=G(),lm=new THREE.LineBasicMaterial({color:'#ffffff',transparent:true});
  const put=(o,x,y,z,r=0,s=1)=>{at(o,x,y+.3,z,r,s);const h=G(o);h.d=items.length*.045;items.push(h);g.add(h);return o};
- const wall=M('#2748ea',.9),sofa=M('#ffb02e',.85),setb=(w,h,d,m,x,y,z)=>{const b=box(w,h,d,m,0,0,0,.05);put(b,x,y,z);const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,d)),lm);e.position.set(x,y+.3,z);ghosts.add(e);return b};
+ const wall=M('#2b2e37',.9),sofa=M('#c8a96e',.85),setb=(w,h,d,m,x,y,z)=>{const b=box(w,h,d,m,0,0,0,.05);put(b,x,y,z);const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,d)),lm);e.position.set(x,y+.3,z);ghosts.add(e);return b};
  setb(3.9,2.3,.12,wall,-.3,1.15,-1.9);setb(.12,2.3,2.2,wall,-2.25,1.15,-.8);setb(2.6,.03,1.6,M('#fff4e4',1),-.4,.015,-.5);setb(1.7,.34,.7,sofa,-.4,.25,-1.2);setb(1.7,.5,.2,sofa,-.4,.6,-1.5);setb(.2,.5,.7,sofa,-1.3,.33,-1.2);setb(.2,.5,.7,sofa,.5,.33,-1.2);setb(.7,.3,.45,K.wood,-.4,.16,-.3);
  const art=screen(.9,.6,K.white);put(art,-.4,1.65,-1.8);const lp=G(cyl(.02,.02,1.5,K.black,0,.75,0),cyl(.16,.28,.32,K.glow,0,1.55,0),cyl(.17,.19,.04,K.black,0,.02,0));put(lp,1.05,0,-1.35);put(at(palm(1),0,0,0),-1.75,0,-1.4,0,.8);
  for(const z of[1.35,1.75]){const r=cyl(.03,.03,3.4,K.steel,0,0,0);r.rotation.z=PI/2;put(r,-.4,.06,z)}for(let i=0;i<7;i++)setb(.1,.04,.6,K.wood,-1.9+i*.5,.02,1.55);
@@ -679,7 +700,7 @@ book(){
  const tx=canvasTex(1200,860,(x,w,h)=>{x.fillStyle='#1b1b1d';x.fillRect(0,0,w,h);x.strokeStyle=x.fillStyle='#f7f3ec';x.lineWidth=5;x.textAlign='left';const c=(X,Y,W,H,l,v,z=74)=>{x.strokeRect(X,Y,W,H);x.font='600 27px "Special Gothic",Arial';x.globalAlpha=.75;x.fillText(l,X+20,Y+38);x.globalAlpha=1;fit(x,v,W-40,z);x.fillText(v,X+20,Y+H-28)};
   x.font='400 58px "Special Gothic Expanded One",Arial';x.fillText('Start Creative',36,84);
   c(36,120,1128,200,t(['Name','Nom']),form.name||t(['Your name here','Votre nom ici']),110);c(36,320,564,170,'Service',t(SERV[form.service]));c(600,320,564,170,t(['City','Ville']),t(CITY[form.city]));c(36,490,564,170,'Date',form.date||t(['Pick a day','À choisir']));c(600,490,564,170,t(['Roll, scene, take','Bobine, scène, prise']),'1, 1, 1');c(36,660,1128,164,t(['Project','Projet']),(form.about||t(['What are we making?','Quel est le projet ?'])).replace(/\s+/g,' ').slice(0,90),62)});
- const st=canvasTex(1200,130,(x,w,h)=>{x.fillStyle='#ffb02e';x.fillRect(0,0,w,h);x.fillStyle='#060b34';for(let i=-1;i<9;i++){x.beginPath();x.moveTo(i*160,h);x.lineTo(i*160+80,h);x.lineTo(i*160+150,0);x.lineTo(i*160+70,0);x.fill()}});
+ const st=canvasTex(1200,130,(x,w,h)=>{x.fillStyle='#c8a96e';x.fillRect(0,0,w,h);x.fillStyle='#0c0d10';for(let i=-1;i<9;i++){x.beginPath();x.moveTo(i*160,h);x.lineTo(i*160+80,h);x.lineTo(i*160+150,0);x.lineTo(i*160+70,0);x.fill()}});
  const face=(w,h,m)=>mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:m,roughness:.55}),0,0,.1);
  const bar=()=>G(box(4.2,.44,.16,K.black,0,0,0,.02),face(4.16,.41,st));
  const b=G(box(4.2,3.04,.16,K.black,0,0,0,.04),face(4.12,2.95,tx)),low=bar();low.position.y=1.74;const hinge=G(),top=bar();top.position.set(2.1,.22,0);hinge.position.set(-2.1,1.97,0);hinge.add(top);const h1=cyl(.13,.13,.22,K.brass,-1.95,1.96,0);h1.rotation.x=PI/2;
