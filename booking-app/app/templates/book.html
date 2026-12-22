@@ -9,125 +9,122 @@
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1533d6">
 <style>
-:root{--bg:#0d0d0c;--bg2:#151513;--line:#2a2a26;--ink:#f3efe6;--mute:#a39e92;--accent:#e8553a;--accent2:#f2b84b;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line);background:rgba(13,13,12,.9)}
-nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-family:var(--serif);font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px}
-.logo span{color:var(--accent)}
-.navr{display:flex;gap:18px;align-items:center;font-size:15px;color:var(--mute)}
-.navr a:hover{color:var(--ink)}
-.lang{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--ink);background:none;cursor:pointer;font-family:var(--sans)}
-.head{padding:64px 0 30px}
-.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);font-weight:600;margin-bottom:16px}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-.02em}
-.lead{color:var(--mute);max-width:620px;margin-top:16px}
-.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;padding-bottom:80px}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:26px}
-.card h2{font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:16px;display:flex;gap:12px;align-items:baseline}
-.card h2 b{font-family:var(--sans);font-size:13px;color:var(--accent2);letter-spacing:.14em}
-.step{margin-bottom:22px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:10px 16px;font:500 14px var(--sans);cursor:pointer;transition:.15s}
-.chip:hover{border-color:var(--mute)}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.cal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.cal-top b{font-family:var(--serif);font-weight:400;font-size:20px}
-.arrow{background:none;border:1px solid var(--line);color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px}
-.arrow:disabled{opacity:.3;cursor:default}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
-.cal .dow{font-size:12px;color:var(--mute);padding:4px 0}
-.cal button{aspect-ratio:1;border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;font:500 14px var(--sans);cursor:pointer}
-.cal button:hover:not(:disabled){border-color:var(--accent2)}
-.cal button:disabled{color:#55524a;border-color:transparent;cursor:default}
-.cal button.full{text-decoration:line-through}
-.cal button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.hint{color:var(--mute);font-size:14px}
-label{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
-input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:13px 14px;font:15px var(--sans)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent2)}
-textarea{min-height:110px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+:root{--night:#060b34;--blue:#1533d6;--amber:#ffb02e;--paper:#e6edfc;--soft:#4a5280;--edge:#060b3480;--pad:clamp(16px,3.2vw,56px);--wide:"Special Gothic Expanded One","Arial Black",sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--blue);color:#fff;font:400 18px/1.5 "Special Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2{font-family:var(--wide);font-weight:400;margin:0;letter-spacing:-.035em;text-wrap:balance}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}.card :focus-visible{outline-color:var(--night)}
+header{display:flex;align-items:center;gap:30px;padding:14px var(--pad)}
+.logo{font:400 21px/1 var(--wide);letter-spacing:-.035em;text-decoration:none;margin-right:auto;padding:14px 0;white-space:nowrap}
+nav{display:flex;gap:30px}
+nav a,.back,.lang{font-weight:500;font-size:17px;padding:10px 0;text-decoration:none;background:none;border:0;min-height:46px;min-width:32px}
+nav a:hover,.back:hover,.lang:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.back{display:none;white-space:nowrap}
+main{flex:1;padding:clamp(30px,4.4vw,76px) var(--pad) clamp(56px,7vw,120px)}
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(28px,4vw,80px);align-items:end;margin-bottom:clamp(28px,3.4vw,56px)}
+h1{font-size:clamp(40px,6.5vw,124px);line-height:.94}
+.lead{font-size:clamp(18px,1.45vw,23px);line-height:1.4;max-width:44ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(14px,1.4vw,24px);align-items:start}
+.card{background:var(--paper);color:var(--night);padding:clamp(20px,2.6vw,44px)}
+.card h2{font-size:clamp(23px,1.9vw,32px);line-height:1.1;margin-bottom:16px}
+.step{container-type:inline-size}.step+.step{margin-top:36px}
+.chips,.slots{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.slots{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.chip{min-height:54px;padding:6px 10px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--edge);font-weight:600;font-size:17px;line-height:1.2;text-wrap:balance}
+.chip:hover{box-shadow:inset 0 0 0 2px var(--blue)}
+.chip.on,.cal button.on{background:var(--blue);color:#fff;box-shadow:none}
+.cal-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cal-top b{font-weight:600;font-size:20px;margin-right:auto}.cal-top b::first-letter{text-transform:uppercase}
+.arrow{width:48px;height:48px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--edge);display:grid;place-items:center}
+.arrow:before{content:"";width:10px;height:10px;border:solid var(--night);border-width:0 0 2.5px 2.5px;transform:translateX(2px) rotate(45deg)}
+#next:before{transform:translateX(-2px) rotate(225deg)}
+.arrow:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--blue)}.arrow:disabled{opacity:.35;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.cal .dow{font-size:15px;font-weight:600;color:var(--soft);padding:6px 0}
+.cal button{height:clamp(46px,4.2vw,62px);padding:0;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--edge);font-weight:600;font-size:18px}
+.cal button:hover:not(:disabled,.on){box-shadow:inset 0 0 0 3px var(--blue)}
+.cal button:disabled{background:none;box-shadow:none;color:var(--soft);font-weight:400;cursor:default}
+.cal button.full{text-decoration:line-through;text-decoration-thickness:2px}
+.hint{color:var(--soft);font-size:16px;grid-column:1/-1}.cal+.hint{margin-top:10px}
+#slotlabel{font-weight:600;margin:24px 0 10px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}form>*{grid-column:1/-1}form>.half{grid-column:auto}
+label{display:grid;gap:8px;font-weight:600;font-size:17px;align-content:start}
+label>*{font-weight:400;font-size:18px;color:var(--night);background:#fff;border:0;border-radius:0;box-shadow:inset 0 0 0 1px var(--edge);width:100%;height:54px;padding:0 14px;appearance:none}
+label>span{all:unset}
+label>textarea{height:auto;min-height:112px;padding:13px 14px;resize:vertical;line-height:1.4;display:block}
+label>select{cursor:pointer;padding-right:40px;background:linear-gradient(45deg,#0000 50%,var(--night) 50%) calc(100% - 22px) 50%/7px 7px no-repeat,linear-gradient(-45deg,#0000 50%,var(--night) 50%) calc(100% - 15px) 50%/7px 7px no-repeat,#fff}
+label>:is(input,select,textarea):hover{box-shadow:inset 0 0 0 2px var(--blue)}label>:is(input,select,textarea):focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--blue)}
+::placeholder{color:var(--soft);opacity:1}
 .hp{position:absolute;left:-9999px}
-.summary{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:15px}
-.summary div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
-.summary span{color:var(--mute)}
-.btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 26px;border-radius:99px;font:600 15px var(--sans);border:0;cursor:pointer;margin-top:18px;width:100%}
-.btn:disabled{opacity:.45;cursor:default}
-.err{color:#ff8b74;font-size:14px;margin-top:10px;min-height:20px}
-.done{text-align:center;padding:40px 10px}
-.done h2{justify-content:center;font-size:30px}
-.done p{color:var(--mute)}
-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px}
-@media(max-width:860px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+.summary{background:var(--amber);padding:18px 20px;display:grid;gap:6px}
+.summary div{display:grid;grid-template-columns:84px 1fr;gap:12px}.summary .hint{color:var(--night)}
+.btn{min-height:58px;padding:0 28px;background:var(--blue);color:#fff;border:0;font-weight:600;font-size:18px}
+.btn:hover:not(:disabled){box-shadow:inset 0 0 0 3px var(--night)}.btn:disabled{background:#c3cbe6;color:#3c4470;cursor:default}
+.err{color:#a3121f;font-weight:600;font-size:17px}.err:empty{display:none}
+.done{grid-column:1/-1;padding-block:clamp(48px,8vw,130px)}.done h2{font-size:clamp(34px,5vw,84px);line-height:.98}.done p{font-size:21px}
+footer{background:var(--night);padding:34px var(--pad);display:flex;flex-wrap:wrap;gap:8px 32px}footer a{padding:8px 0;font-weight:500}footer span{padding:8px 0}
+@media(max-width:1000px){.head,.grid{grid-template-columns:1fr}.head{gap:16px}}
+@media(max-width:860px){nav{display:none}.back{display:inline-flex;align-items:center}header{gap:22px;padding-block:8px}.grid{margin-inline:calc(4px - var(--pad))}main{padding-bottom:24px}.card{padding:22px 14px}.cal{gap:4px}}
+@container(max-width:600px){.chips{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){form>.half{grid-column:1/-1}}
 </style>
 </head>
 <body>
-<header><nav class="wrap">
-  <a href="/" class="logo"><img src="/img/logo-mark.png" alt="" width="34" height="34">Start<span>.</span>Creative</a>
-  <div class="navr">
-    <a href="/" data-en="← Back to site" data-fr="← Retour au site">← Back to site</a>
-    <button class="lang" id="lang">FR</button>
-  </div>
-</nav></header>
+<header>
+  <a href="/" class="logo">Start Creative</a>
+  <nav><a href="/#photography" data-en="Photography" data-fr="Photo">Photography</a><a href="/#film" data-en="Film" data-fr="Film">Film</a><a href="/#production" data-en="Production" data-fr="Production">Production</a><a href="/#work" data-en="Work" data-fr="Projets">Work</a></nav>
+  <a class="back" href="/" data-en="Back to site" data-fr="Retour au site">Back to site</a>
+  <button class="lang" id="lang">FR</button>
+</header>
 
-<main class="wrap">
+<main>
   <div class="head">
-    <div class="eyebrow" data-en="Booking" data-fr="Réservation">Booking</div>
-    <h1 data-en="Book your shoot." data-fr="Réservez votre séance.">Book your shoot.</h1>
-    <p class="lead" data-en="Pick a service, a day and a start time. We'll confirm by email within one business day. Nothing is charged online." data-fr="Choisissez un service, une date et une heure. Nous confirmons par courriel en un jour ouvrable. Aucun paiement en ligne.">Pick a service, a day and a start time. We'll confirm by email within one business day. Nothing is charged online.</p>
+    <h1 data-en="Pick your day" data-fr="Choisissez votre jour">Pick your day</h1>
+    <p class="lead" data-en="Choose a service, a day and a start time. We confirm by email within one business day. Nothing is charged online." data-fr="Choisissez un service, une date et une heure. Nous confirmons par courriel en un jour ouvrable. Aucun paiement en ligne.">Choose a service, a day and a start time. We confirm by email within one business day. Nothing is charged online.</p>
   </div>
 
   <div class="grid" id="grid">
     <div class="card">
       <div class="step">
-        <h2><b>01</b><span data-en="Service" data-fr="Service">Service</span></h2>
-        <div class="chips" id="services">
-          {% for key, en, fr in services %}<button type="button" class="chip" data-v="{{ key }}" data-en="{{ en }}" data-fr="{{ fr }}">{{ en }}</button>{% endfor %}
+        <h2 id="h1s" data-en="What do you need?" data-fr="De quoi avez-vous besoin ?">What do you need?</h2>
+        <div class="chips" id="services" role="group" aria-labelledby="h1s">
+          {% for key, en, fr in services %}<button type="button" class="chip" aria-pressed="false" data-v="{{ key }}" data-en="{{ en }}" data-fr="{{ fr }}">{{ en }}</button>{% endfor %}
         </div>
       </div>
       <div class="step">
-        <h2><b>02</b><span data-en="Length" data-fr="Durée">Length</span></h2>
-        <div class="chips" id="lengths">
-          {% for h, en, fr in lengths %}<button type="button" class="chip{% if h == 1 %} on{% endif %}" data-v="{{ h }}" data-en="{{ en }}" data-fr="{{ fr }}">{{ en }}</button>{% endfor %}
+        <h2 id="h2s" data-en="For how long?" data-fr="Pour combien de temps ?">For how long?</h2>
+        <div class="chips" id="lengths" role="group" aria-labelledby="h2s">
+          {% for h, en, fr in lengths %}<button type="button" class="chip{% if h == 1 %} on{% endif %}" aria-pressed="{{ 'true' if h == 1 else 'false' }}" data-v="{{ h }}" data-en="{{ en }}" data-fr="{{ fr }}">{{ en }}</button>{% endfor %}
         </div>
       </div>
       <div class="step">
-        <h2><b>03</b><span data-en="Day &amp; time" data-fr="Date et heure">Day &amp; time</span></h2>
+        <h2 data-en="Which day?" data-fr="Quel jour ?">Which day?</h2>
         <div class="cal-top">
-          <button type="button" class="arrow" id="prev" aria-label="Previous month">‹</button>
-          <b id="mlabel"></b>
-          <button type="button" class="arrow" id="next" aria-label="Next month">›</button>
+          <b id="mlabel" aria-live="polite"></b>
+          <button type="button" class="arrow" id="prev"></button>
+          <button type="button" class="arrow" id="next"></button>
         </div>
         <div class="cal" id="cal"></div>
-        <label id="slotlabel" data-en="Start time" data-fr="Heure de début">Start time</label>
-        <div class="slots" id="slots"><span class="hint" data-en="Choose a day first." data-fr="Choisissez d'abord une date.">Choose a day first.</span></div>
+        <p class="hint" id="calnote"></p>
+        <p id="slotlabel" data-en="Start time" data-fr="Heure de début">Start time</p>
+        <div class="slots" id="slots" role="group" aria-labelledby="slotlabel"></div>
       </div>
     </div>
 
     <div class="card">
-      <h2><b>04</b><span data-en="Your details" data-fr="Vos coordonnées">Your details</span></h2>
+      <h2 data-en="Your details" data-fr="Vos coordonnées">Your details</h2>
       <form id="f" novalidate>
-        <label for="name" data-en="Name" data-fr="Nom">Name</label>
-        <input id="name" name="name" required autocomplete="name">
-        <div class="row">
-          <div><label for="email" data-en="Email" data-fr="Courriel">Email</label>
-          <input id="email" name="email" type="email" required autocomplete="email"></div>
-          <div><label for="phone" data-en="Phone (optional)" data-fr="Téléphone (facultatif)">Phone (optional)</label>
-          <input id="phone" name="phone" type="tel" autocomplete="tel"></div>
-        </div>
-        <label for="city" data-en="Shoot location" data-fr="Lieu du tournage">Shoot location</label>
-        <select id="city" name="city">{% for c in cities %}<option>{{ c }}</option>{% endfor %}</select>
-        <label for="notes" data-en="About the project" data-fr="Le projet">About the project</label>
-        <textarea id="notes" name="notes" data-ph-en="What are we shooting? Address, number of people, deliverables…" data-ph-fr="Que tournons-nous? Adresse, nombre de personnes, livrables…" placeholder="What are we shooting? Address, number of people, deliverables…"></textarea>
+        <label><span data-en="Your name" data-fr="Votre nom">Your name</span><input id="name" name="name" required maxlength="120" autocomplete="name"></label>
+        <label class="half"><span data-en="Your email" data-fr="Votre courriel">Your email</span><input id="email" name="email" type="email" required autocomplete="email"></label>
+        <label class="half"><span data-en="Phone (optional)" data-fr="Téléphone (facultatif)">Phone (optional)</span><input id="phone" name="phone" type="tel" autocomplete="tel"></label>
+        <label><span data-en="City" data-fr="Ville">City</span><select id="city" name="city">{% for c in cities %}<option>{{ c }}</option>{% endfor %}</select></label>
+        <label><span data-en="About the project" data-fr="À propos du projet">About the project</span><textarea id="notes" name="notes" data-ph-en="What are we shooting? Address, number of people, what you need at the end." data-ph-fr="Que tournons-nous ? Adresse, nombre de personnes, ce qu’il vous faut à la fin." placeholder="What are we shooting? Address, number of people, what you need at the end."></textarea></label>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="summary" id="sum"></div>
+        <div class="summary" id="sum" aria-live="polite"></div>
         <button class="btn" id="send" type="submit" disabled data-en="Send booking request" data-fr="Envoyer la demande">Send booking request</button>
         <div class="err" id="err" role="alert"></div>
       </form>
@@ -135,73 +132,75 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
   </div>
 </main>
 
-<footer><div class="wrap">© Start Creative · <a href="mailto:info@startcreative.ca">info@startcreative.ca</a> · (437) 231-1277</div></footer>
+<footer><a href="/">startcreative.ca</a><a href="mailto:info@startcreative.ca">info@startcreative.ca</a><a href="tel:+14372311277">(437) 231-1277</a><span>© Start Creative</span></footer>
 
 <script>
 const API = "{{ base }}";
 const TS = {{ ts }};
 const T = {
   en:{months:["January","February","March","April","May","June","July","August","September","October","November","December"],dow:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
-      none:"No free times on this day. Try another day or a shorter length.",choose:"Choose a day first.",service:"Service",when:"When",length:"Length",pick:"Pick a service, day and time above.",
+      none:"No free times on this day. Try another day or a shorter length.",choose:"Choose a day first.",service:"Service",when:"When",length:"Length",pick:"Pick a service, a day and a start time to continue.",crossed:"Crossed-out days are fully booked.",noload:"The calendar did not load. Refresh the page or email info@startcreative.ca.",prev:"Previous month",next:"Next month",
       missing:"Please add your name and a valid email.",taken:"Sorry, that time was just taken. Please pick another.",rate:"Too many requests. Please try again later or email us.",fail:"Something went wrong. Please try again or email info@startcreative.ca.",
-      doneT:"Request sent. Thank you!",doneP:"We'll confirm your booking by email within one business day."},
+      doneT:"Request sent. Thank you.",doneP:"We'll confirm your booking by email within one business day."},
   fr:{months:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],dow:["lun","mar","mer","jeu","ven","sam","dim"],
-      none:"Aucune disponibilité ce jour-là. Essayez une autre date ou une durée plus courte.",choose:"Choisissez d'abord une date.",service:"Service",when:"Quand",length:"Durée",pick:"Choisissez un service, une date et une heure ci-dessus.",
+      none:"Aucune disponibilité ce jour-là. Essayez une autre date ou une durée plus courte.",choose:"Choisissez d'abord une date.",service:"Service",when:"Quand",length:"Durée",pick:"Choisissez un service, une date et une heure pour continuer.",crossed:"Les jours barrés sont complets.",noload:"Le calendrier ne s’est pas chargé. Actualisez la page ou écrivez à info@startcreative.ca.",prev:"Mois précédent",next:"Mois suivant",
       missing:"Veuillez indiquer votre nom et un courriel valide.",taken:"Désolé, cette heure vient d'être prise. Choisissez-en une autre.",rate:"Trop de demandes. Réessayez plus tard ou écrivez-nous.",fail:"Une erreur s'est produite. Réessayez ou écrivez à info@startcreative.ca.",
-      doneT:"Demande envoyée. Merci!",doneP:"Nous confirmerons votre réservation par courriel en un jour ouvrable."}
+      doneT:"Demande envoyée. Merci.",doneP:"Nous confirmerons votre réservation par courriel en un jour ouvrable."}
 };
-let lang='en'; try{ if((navigator.language||'').startsWith('fr')) lang='fr'; }catch(e){}
+let lang=(navigator.language||'').startsWith('fr')?'fr':'en'; try{const v=localStorage.sclang; if(v==='1')lang='fr'; else if(v==='0')lang='en';}catch(e){} // same choice as the main site
 const st={service:null,hours:1,day:null,start:null};
 const today=new Date(); let view=new Date(today.getFullYear(),today.getMonth(),1);
 const maxDate=new Date(today.getTime()+{{ max_days }}*864e5);
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const fmtH=h=>lang==='fr'?`${h} h`:(h===12?'12 PM':h>12?`${h-12} PM`:`${h} AM`);
+const fmtH=h=>lang==='fr'?`${h}\u00a0h`:(h===12?'12 PM':h>12?`${h-12} PM`:`${h} AM`);
 
 function setLang(l){lang=l;document.documentElement.lang=l;
   document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[l];});
   document.querySelectorAll('[data-ph-en]').forEach(el=>{el.placeholder=el.dataset['ph'+(l==='en'?'En':'Fr')];});
-  $('lang').textContent=l==='en'?'FR':'EN'; drawCal(); drawSlots(); summary();}
-$('lang').onclick=()=>setLang(lang==='en'?'fr':'en');
+  $('lang').textContent=l==='en'?'FR':'EN';$('lang').setAttribute('aria-label',l==='en'?'Français':'English');document.title=l==='en'?'Book a shoot | Start Creative':'Réserver | Start Creative'; drawCal(); drawSlots(); summary();}
+$('lang').onclick=()=>{setLang(lang==='en'?'fr':'en');try{localStorage.sclang=lang==='fr'?'1':'0';}catch(e){}};
 
 function chips(id,key,cb){document.querySelectorAll(`#${id} .chip`).forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(`#${id} .chip`).forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll(`#${id} .chip`).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});
   st[key]=key==='hours'?+b.dataset.v:b.dataset.v; cb&&cb(); summary();});}
 chips('services','service'); chips('lengths','hours',()=>{st.start=null;loadMonth();if(st.day)loadSlots();});
 
-let monthData={}, slotData=null;
-async function loadMonth(){const m=`${view.getFullYear()}-${pad(view.getMonth()+1)}`;
-  try{const r=await fetch(`${API}/api/month?month=${m}&hours=${st.hours}`);monthData=(await r.json()).days||{};}catch(e){monthData={};}
+let monthData={}, slotData=null, loadBad=false, mReq=0, sReq=0; // counters drop answers that arrive late
+async function loadMonth(){const n=++mReq,m=`${view.getFullYear()}-${pad(view.getMonth()+1)}`;
+  try{const r=await fetch(`${API}/api/month?month=${m}&hours=${st.hours}`);if(n!==mReq)return;if(!r.ok)throw 0;monthData=(await r.json()).days||{};loadBad=false;}catch(e){if(n!==mReq)return;monthData={};loadBad=true;}
   drawCal();}
-function drawCal(){const t=T[lang];$('mlabel').textContent=`${t.months[view.getMonth()]} ${view.getFullYear()}`;
+function drawCal(){const t=T[lang];$('prev').setAttribute('aria-label',t.prev);$('next').setAttribute('aria-label',t.next);const loc=lang==='fr'?'fr-CA':'en-CA';$('mlabel').textContent=`${t.months[view.getMonth()]} ${view.getFullYear()}`;
   const c=$('cal');c.innerHTML=t.dow.map(d=>`<div class="dow">${d}</div>`).join('');
   const off=(view.getDay()+6)%7; for(let i=0;i<off;i++)c.insertAdjacentHTML('beforeend','<div></div>');
   const days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
   for(let d=1;d<=days;d++){const k=iso(new Date(view.getFullYear(),view.getMonth(),d));const s=monthData[k]||'closed';
     const b=document.createElement('button');b.type='button';b.textContent=d;b.disabled=s!=='open';if(s==='full')b.classList.add('full');
-    if(st.day===k)b.classList.add('on');b.onclick=()=>{st.day=k;st.start=null;drawCal();loadSlots();summary();};c.appendChild(b);}
+    b.setAttribute('aria-label',new Date(view.getFullYear(),view.getMonth(),d).toLocaleDateString(loc,{weekday:'long',month:'long',day:'numeric'}));b.setAttribute('aria-pressed',st.day===k);
+    if(st.day===k)b.classList.add('on');b.onclick=()=>{st.day=k;st.start=null;drawCal();document.querySelector('#cal .on')?.focus({preventScroll:true});loadSlots();summary();};c.appendChild(b);}
+  $('calnote').textContent=loadBad?t.noload:Object.values(monthData).includes('full')?t.crossed:'';
   $('prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
   $('next').disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>maxDate;}
 $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);loadMonth();};
 $('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);loadMonth();};
 
-async function loadSlots(){slotData=null;drawSlots();
-  try{const r=await fetch(`${API}/api/slots?day=${st.day}&hours=${st.hours}`);slotData=(await r.json()).slots||[];}catch(e){slotData=[];}
+async function loadSlots(){const n=++sReq;slotData=null;drawSlots();
+  try{const r=await fetch(`${API}/api/slots?day=${st.day}&hours=${st.hours}`);const v=(await r.json()).slots||[];if(n!==sReq)return;slotData=v;}catch(e){if(n!==sReq)return;slotData=[];}
   drawSlots();}
 function drawSlots(){const el=$('slots'),t=T[lang];
   if(!st.day){el.innerHTML=`<span class="hint">${t.choose}</span>`;return;}
   if(slotData===null){el.innerHTML='<span class="hint">…</span>';return;}
   if(!slotData.length){el.innerHTML=`<span class="hint">${t.none}</span>`;return;}
   el.innerHTML='';slotData.forEach(h=>{const b=document.createElement('button');b.type='button';b.className='chip'+(st.start===h?' on':'');
-    b.textContent=fmtH(h);b.onclick=()=>{st.start=h;drawSlots();summary();};el.appendChild(b);});}
+    b.textContent=fmtH(h);b.setAttribute('aria-pressed',st.start===h);b.onclick=()=>{st.start=h;drawSlots();document.querySelector('#slots .on')?.focus({preventScroll:true});summary();};el.appendChild(b);});}
 
 function summary(){const t=T[lang],ready=st.service&&st.day&&st.start!==null;$('send').disabled=!ready;
   if(!ready){$('sum').innerHTML=`<span class="hint">${t.pick}</span>`;return;}
   const svc=document.querySelector(`#services .chip[data-v="${st.service}"]`).dataset[lang];
   const len=document.querySelector(`#lengths .chip[data-v="${st.hours}"]`).dataset[lang];
   const [y,m,d]=st.day.split('-').map(Number);const date=new Date(y,m-1,d).toLocaleDateString(lang==='fr'?'fr-CA':'en-CA',{weekday:'long',month:'long',day:'numeric'});
-  $('sum').innerHTML=`<div><span>${t.service}</span><b>${svc}</b></div><div><span>${t.length}</span><b>${len}</b></div><div><span>${t.when}</span><b>${date}, ${fmtH(st.start)}–${fmtH(st.start+st.hours)}</b></div>`;}
+  $('sum').innerHTML=`<div><span>${t.service}</span><b>${svc}</b></div><div><span>${t.length}</span><b>${len}</b></div><div><span>${t.when}</span><b>${date}, ${fmtH(st.start)}${lang==='fr'?' à ':' to '}${fmtH(st.start+st.hours)}</b></div>`;}
 
 $('f').onsubmit=async e=>{e.preventDefault();const t=T[lang],f=new FormData(e.target);$('err').textContent='';
   const email=(f.get('email')||'').trim();
@@ -209,7 +208,7 @@ $('f').onsubmit=async e=>{e.preventDefault();const t=T[lang],f=new FormData(e.ta
   $('send').disabled=true;
   try{const r=await fetch(`${API}/api/book`,{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({...st,name:f.get('name'),email,phone:f.get('phone'),city:f.get('city'),notes:f.get('notes'),website:f.get('website'),lang,ts:TS})});
-    if(r.ok){$('grid').innerHTML=`<div class="card done" style="grid-column:1/-1"><h2>${t.doneT}</h2><p>${t.doneP}</p></div>`;return;}
+    if(r.ok){$('grid').innerHTML=`<div class="card done" tabindex="-1"><h2>${t.doneT}</h2><p>${t.doneP}</p></div>`;const d=document.querySelector('.done');d.focus({preventScroll:true});d.scrollIntoView({block:'center'});return;}
     const j=await r.json().catch(()=>({}));
     if(j.error==='taken'){$('err').textContent=t.taken;st.start=null;loadSlots();loadMonth();}
     else if(j.error==='rate'){$('err').textContent=t.rate;}
@@ -218,7 +217,7 @@ $('f').onsubmit=async e=>{e.preventDefault();const t=T[lang],f=new FormData(e.ta
   }catch(err){$('err').textContent=t.fail;}
   summary();};
 
-if(lang==='fr') setLang('fr'); else {summary();}
+setLang(lang);
 loadMonth();
 </script>
 </body>
