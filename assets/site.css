@@ -2,6 +2,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap");
 :root{--night:#0c0d10;--blue:#15171d;--amber:#c8a96e;--paper:#f5f2eb;--soft:#615d55;--pad:clamp(16px,3.2vw,56px);--wide:"Special Gothic Expanded One","Arial Black",sans-serif;--bg:#f5f2eb;--ink:#141518;--mute:#615d55;--accent:#8d7040;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--blue);color:#f4f1ea;font:400 18px/1.5 "Special Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
 main{flex:1 0 auto}

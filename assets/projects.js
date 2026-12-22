@@ -44,11 +44,16 @@
     $('col').innerHTML = `<option value="all">${t('All projects', 'Tous les projets')}</option>` + cols.map(c => `<option value="${esc(c.slug)}"${c.slug === col ? ' selected' : ''}>${esc(tidy(of(c, '')))}</option>`).join('');
     photos();
   }
+  function syncMore() {
+    const left = Math.max(0, list.length - shown);
+    const btn = $('more');
+    btn.hidden = left <= 0;
+    btn.disabled = left <= 0;
+    if (left > 0) btn.textContent = t(`Show more (${left} left)`, `Afficher plus (${left} restantes)`);
+  }
   function photos() {
     $('photos').innerHTML = list.slice(0, shown).map(photoCard).join('');
-    const left = list.length - shown;
-    $('more').hidden = left <= 0;
-    $('more').textContent = t(`Show more (${left} left)`, `Afficher plus (${left} restantes)`);
+    syncMore();
   }
   document.querySelector('.filters').addEventListener('click', e => {
     const d = e.target.closest('button')?.dataset; if (!d) return;
@@ -57,7 +62,14 @@
     document.querySelector(d.tier ? `[data-tier="${d.tier}"]` : `[data-cat="${d.cat}"]`).focus({ preventScroll: true });
   });
   $('col').onchange = e => { col = e.target.value; shown = STEP; archive(); };
-  $('more').onclick = () => { const at = shown; shown += STEP; $('photos').insertAdjacentHTML('beforeend', list.slice(at, shown).map((p, i) => photoCard(p, at + i)).join('')); const left = list.length - shown; $('more').hidden = left <= 0; $('more').textContent = t(`Show more (${left} left)`, `Afficher plus (${left} restantes)`); $('photos').children[at]?.focus({ preventScroll: true }); };
+  $('more').onclick = () => {
+    if (shown >= list.length) { syncMore(); return; }
+    const at = shown;
+    shown = Math.min(list.length, shown + STEP);
+    $('photos').insertAdjacentHTML('beforeend', list.slice(at, shown).map((p, i) => photoCard(p, at + i)).join(''));
+    syncMore();
+    $('photos').children[at]?.focus({ preventScroll: true });
+  };
 
   /* photograph viewer */
   let set = [], at = 0;
