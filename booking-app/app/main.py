@@ -306,7 +306,8 @@ SECURITY = [(k.encode(), v.encode()) for k, v in {
     "x-frame-options": "DENY",
     "x-content-type-options": "nosniff",
     "referrer-policy": "strict-origin-when-cross-origin",
-    "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
+    "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+    "cross-origin-opener-policy": "same-origin",
     "strict-transport-security": "max-age=31536000; includeSubDomains",
 }.items()]
 
@@ -372,7 +373,39 @@ def recent(store, ip, seconds):
 
 
 def client_ip(req):
-    return (req.headers.get("x-forwarded-for") or (req.client.host if req.client else "")).split(",")[0].strip()
+    # Behind Traefik, the proxy appends the real client IP on the right; taking [-1] prevents XFF spoof bypass
+    xff = req.headers.get("x-forwarded-for", "")
+    parts = [p.strip() for p in xff.split(",") if p.strip()]
+    if parts:
+        return parts[-1]
+    return req.client.host if req.client else ""
+
+
+def _allowed_origin(req: Request) -> bool:
+    origin = (req.headers.get("origin") or "").strip()
+    if not origin:
+        return True
+    try:
+        pub = urllib.parse.urlparse(PUBLIC_URL)
+        got = urllib.parse.urlparse(origin)
+        return got.scheme == pub.scheme and got.netloc == pub.netloc
+    except Exception:
+        return False
+
+
+def csrf_token(req: Request) -> str:
+    tok = req.session.get("csrf")
+    if not tok:
+        tok = secrets.token_hex(32)
+        req.session["csrf"] = tok
+    return tok
+
+
+def check_csrf(req: Request, token: str) -> bool:
+    if not _allowed_origin(req):
+        return False
+    expected = str(req.session.get("csrf") or "")
+    return bool(expected and token and hmac.compare_digest(expected.encode(), token.encode()))
 
 
 def render(req, name, **ctx):
@@ -430,17 +463,20 @@ def api_slots(day: str, hours: int = 1):
 
 @app.post("/api/book")
 async def api_book(req: Request):
+    if not _allowed_origin(req):
+        return JSONResponse({"error": "forbidden"}, 403)
     try:
         f = await req.json()
     except Exception:
         return JSONResponse({"error": "bad"}, 400)
     if not isinstance(f, dict):
         return JSONResponse({"error": "bad"}, 400)
-    # spam guards: honeypot field, too-fast submit, per-IP rate limit
+    # spam guards: honeypot field, bounded form-age check, per-IP rate limit
     if str(f.get("website") or "").strip():
         return {"ok": True}
     try:
-        if time.time() - int(f.get("ts", 0)) < 4:
+        age = time.time() - int(f.get("ts", 0))
+        if age < 4 or age > 86400:
             return JSONResponse({"error": "slow"}, 400)
     except Exception:
         return JSONResponse({"error": "slow"}, 400)
@@ -501,14 +537,18 @@ def login(req: Request, password: str = Form("")):
     if len(fails) >= 8:
         return RedirectResponse(u("/admin/login?err=Çok fazla deneme, 15 dakika bekle."), 303)
     if ADMIN_PASSWORD and hmac.compare_digest(password.encode(), ADMIN_PASSWORD.encode()):
+        req.session.clear()
         req.session["admin"] = True
+        req.session["csrf"] = secrets.token_hex(32)
         return RedirectResponse(u("/admin"), 303)
     _login_fails[ip] = fails + [time.time()]
     return RedirectResponse(u("/admin/login?err=Şifre yanlış."), 303)
 
 
-@app.get("/admin/logout")
-def logout(req: Request):
+@app.post("/admin/logout")
+def logout(req: Request, csrf: str = Form("")):
+    if not is_admin(req) or not check_csrf(req, csrf):
+        return RedirectResponse(u("/admin/login"), 303)
     req.session.clear()
     return RedirectResponse(u("/admin/login"), 303)
 
@@ -536,12 +576,13 @@ def admin(req: Request, show: str = "upcoming", msg: str = ""):
         req, "admin.html", pending=pending, rest=rest, blocked=blocked, show=show,
         services=SERVICE_KEYS, ics_url=f"{PUBLIC_URL}/calendar.ics?key={ics_key()}",
         notify_set=channels(), msg=msg, tg_token=bool(TELEGRAM_BOT_TOKEN), tg_linked=bool(tg_chat_id()),
+        csrf=csrf_token(req),
     )
 
 
 @app.post("/admin/test-notify")
-def test_notify(req: Request):
-    if not is_admin(req):
+def test_notify(req: Request, csrf: str = Form("")):
+    if not is_admin(req) or not check_csrf(req, csrf):
         return RedirectResponse(u("/admin/login"), 303)
     if not channels():
         return RedirectResponse(u("/admin?msg=" + urllib.parse.quote("Bildirim kanalı ayarlı değil.")), 303)
@@ -551,9 +592,9 @@ def test_notify(req: Request):
 
 
 @app.post("/admin/telegram-link")
-def telegram_link(req: Request):
+def telegram_link(req: Request, csrf: str = Form("")):
     """Find the chat of the person who last wrote /start to the bot and save it."""
-    if not is_admin(req):
+    if not is_admin(req) or not check_csrf(req, csrf):
         return RedirectResponse(u("/admin/login"), 303)
     if not TELEGRAM_BOT_TOKEN:
         return RedirectResponse(u("/admin?msg=" + urllib.parse.quote("TELEGRAM_BOT_TOKEN tanımlı değil.")), 303)
@@ -582,8 +623,8 @@ def telegram_link(req: Request):
 
 
 @app.post("/admin/status/{bid}")
-def set_status(req: Request, bid: int, status: str = Form(...), admin_note: str = Form("")):
-    if not is_admin(req):
+def set_status(req: Request, bid: int, status: str = Form(...), admin_note: str = Form(""), csrf: str = Form("")):
+    if not is_admin(req) or not check_csrf(req, csrf):
         return RedirectResponse(u("/admin/login"), 303)
     if status not in ("pending", "confirmed", "declined", "cancelled"):
         return RedirectResponse(u("/admin"), 303)
@@ -593,8 +634,8 @@ def set_status(req: Request, bid: int, status: str = Form(...), admin_note: str 
 
 
 @app.post("/admin/block")
-def block(req: Request, day: str = Form(...), note: str = Form("")):
-    if not is_admin(req):
+def block(req: Request, day: str = Form(...), note: str = Form(""), csrf: str = Form("")):
+    if not is_admin(req) or not check_csrf(req, csrf):
         return RedirectResponse(u("/admin/login"), 303)
     if parse_day(day):
         with connect() as c:
@@ -603,8 +644,8 @@ def block(req: Request, day: str = Form(...), note: str = Form("")):
 
 
 @app.post("/admin/unblock")
-def unblock(req: Request, day: str = Form(...)):
-    if not is_admin(req):
+def unblock(req: Request, day: str = Form(...), csrf: str = Form("")):
+    if not is_admin(req) or not check_csrf(req, csrf):
         return RedirectResponse(u("/admin/login"), 303)
     with connect() as c:
         c.execute("DELETE FROM blocked WHERE day=?", (day,))

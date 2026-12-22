@@ -5,7 +5,7 @@
 <title>Start Creative: Photo, film and production in Ottawa, Gatineau, Montréal and Toronto</title>
 <meta name="description" content="Start Creative: commercial photography, cinematic video and full production in Ottawa, Gatineau, Montréal and Toronto.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/three@0.170.0/ 'sha256-KaCQ16LwBe52fn5WK6NPUo6A+7xz3Ys9Aot3mqsPXd4=' 'sha256-bRLBU4vhOF/83yiW7gGWU+lby2m5vHj4h1vTQ6vvz1E=' 'sha256-jvPYuBjZrn6dLRbY2tbWg/8mwn7reh4sq31IsIuizZU='; style-src https://fonts.googleapis.com/css2 'sha256-QI5kbxnq3oyb8CRdv8bBNexBPu+z/c9iyGm16B0e4Ms='; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/three@0.170.0/ 'sha256-KaCQ16LwBe52fn5WK6NPUo6A+7xz3Ys9Aot3mqsPXd4=' 'sha256-11YG/jU5etXJblZVmhosmM/L9Kuwu5B+KGHB4Rf74cg=' 'sha256-EIrlEOUnkOLmYSs0MWbAdZwL0Xv9PBLRK7GdaTBbCCM='; style-src https://fonts.googleapis.com/css2 'sha256-VSF3sGK89cfcfDgKQnm4eipMvJB8g1ifMDnd+KM3hw0='; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://startcreative.ca/">
@@ -168,7 +168,7 @@ form legend,form .f{font-weight:600;padding:0}form .f{display:grid;gap:8px;align
 .opts span{display:grid;place-items:center;min-height:56px;padding:6px 12px;text-align:center;background:#fff;font-weight:600;box-shadow:inset 0 0 0 1px #060b3480}
 .opts input:hover+span{box-shadow:inset 0 0 0 2px var(--blue)}.opts input:checked+span{background:var(--blue);color:#fff;box-shadow:none}
 .opts input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
-form .f>*{font:400 18px/1.4 "Special Gothic",system-ui,sans-serif;color:#060b34;background:#fff;border:0;border-radius:0;box-shadow:inset 0 0 0 1px #060b3480;width:100%;min-width:0;height:54px;padding:0 14px;margin:0;appearance:none;color-scheme:light}
+form .f>*{font:400 18px/1.4 "Special Gothic",system-ui,sans-serif;color:#060b34;background:#fff;border:0;border-radius:0;box-shadow:inset 0 0 0 1px #060b3480;width:100%;min-width:0;height:54px;padding:0 14px;margin:0;-webkit-appearance:none;-moz-appearance:none;appearance:none;color-scheme:light}
 form .f>textarea{height:auto;min-height:104px;padding:13px 14px;resize:vertical;display:block}
 form .f>select{cursor:pointer;padding-right:40px;background:linear-gradient(45deg,#0000 50%,#060b34 50%) calc(100% - 22px) 50%/7px 7px no-repeat,linear-gradient(-45deg,#0000 50%,#060b34 50%) calc(100% - 15px) 50%/7px 7px no-repeat,#fff}
 form .f>:hover{box-shadow:inset 0 0 0 2px var(--blue)}form .f>:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--blue)}
@@ -186,7 +186,8 @@ input[type=range]{width:100%;height:40px;accent-color:var(--ink);display:block}
 .studio>.over{display:grid;grid-template-columns:minmax(0,38ch) minmax(200px,360px) auto;gap:20px clamp(24px,5vw,90px);align-items:end}
 .studio label{font-weight:600}
 #drop{position:fixed;inset:0;z-index:30;visibility:hidden;pointer-events:none}#flash{position:fixed;inset:0;z-index:31;background:#fff;opacity:0;pointer-events:none}
-dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#060b34f7;color:#fff;--ink:#fff}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#060b34;color:#fff;--ink:#fff;z-index:100}
+dialog::backdrop{background:#060b34}
 dialog button{position:absolute;min-width:48px;min-height:48px;background:none;border:0;font-weight:600;padding:0 18px;z-index:1}
 dialog .c{top:10px;right:10px}#box .v{left:6px;bottom:8px}#box .w{right:6px;bottom:8px}
 #box img{position:absolute;inset:64px clamp(12px,7vw,110px);width:calc(100% - 2*clamp(12px,7vw,110px));height:calc(100% - 128px);object-fit:contain}
@@ -236,8 +237,8 @@ dialog .c{top:10px;right:10px}#box .v{left:6px;bottom:8px}#box .w{right:6px;bott
 <main id="main"></main>
 <footer id="foot"></footer>
 <div id="prints" aria-live="polite"></div>
-<dialog id="box"><img alt=""><p></p><button class="v"></button><button class="w"></button><button class="c"></button></dialog>
-<dialog id="cine"><button class="c"></button><video src="/img/v4/reel.mp4" poster="/img/v4/reel.jpg" controls playsinline preload="none" aria-label="Showreel"></video></dialog>
+<dialog id="box" aria-label="Photograph lightbox"><img alt=""><p></p><button class="v"></button><button class="w"></button><button class="c"></button></dialog>
+<dialog id="cine" aria-label="Showreel player"><button class="c"></button><video src="/img/v4/reel.mp4" poster="/img/v4/reel.jpg" controls playsinline preload="none" aria-label="Showreel"></video></dialog>
 <div id="drop"></div><div id="flash"></div>
 
 <script>
@@ -382,7 +383,7 @@ function draw(){
   $('#menu').textContent='Menu';
   $('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}"${n[0]==UI.page?' aria-current="page"':''}>${t(n[1])}</a>`).join('')+`<button class="lang" id="lang" aria-label="${L?'Switch to English':'Passer au français'}">${L?'EN':'FR'}</button><a class="btn" href="#book">${t(BOOK)}</a>`;
   $('#main').innerHTML=PAGES[UI.page]();
-  $('#foot').innerHTML=`<div class="cols"><p class="lead">${t(['Photography, film and production in Ottawa, Gatineau, Montréal and Toronto, in English and French.','Photo, film et production à Ottawa, Gatineau, Montréal et Toronto, en français et en anglais.'])}</p><div><a href="mailto:info@startcreative.ca">info@startcreative.ca</a><br><a href="tel:+14372311277">(437) 231-1277</a><br><a href="https://startcreative.ca/booking/">${t(['Pick a time online','Choisir une heure en ligne'])}</a></div><div><a href="https://www.youtube.com/@MesutAkkoyun1">YouTube</a><br><a href="https://vimeo.com/mesutakkoyun">Vimeo</a><br><a href="https://startcreative.ca/projects/">${t(['Full portfolio','Portfolio complet'])}</a><br><a href="https://startcreative.ca/blog/">${t(['Guides','Guides'])}</a></div></div><a class="x" href="#home">Start Creative</a>`;
+  $('#foot').innerHTML=`<div class="cols"><p class="lead">${t(['Photography, film and production in Ottawa, Gatineau, Montréal and Toronto, in English and French.','Photo, film et production à Ottawa, Gatineau, Montréal et Toronto, en français et en anglais.'])}</p><div><a href="mailto:info@startcreative.ca">info@startcreative.ca</a><br><a href="tel:+14372311277">(437) 231-1277</a><br><a href="https://startcreative.ca/booking/">${t(['Pick a time online','Choisir une heure en ligne'])}</a></div><div><a href="https://www.youtube.com/@MesutAkkoyun1" target="_blank" rel="noopener noreferrer">YouTube</a><br><a href="https://vimeo.com/mesutakkoyun" target="_blank" rel="noopener noreferrer">Vimeo</a><br><a href="https://startcreative.ca/projects/">${t(['Full portfolio','Portfolio complet'])}</a><br><a href="https://startcreative.ca/blog/">${t(['Guides','Guides'])}</a></div></div><a class="x" href="#home">Start Creative</a>`;
   UI.fmt=0;UI.part=-1;UI.key=.3;$('#prints').innerHTML='';watch();fit();grow();
 }
 /* a headline fills the width it is given, in either language */
@@ -474,9 +475,7 @@ function ride(){
     do e=e.nextElementSibling;while(e&&!e.matches('.live'));s=e}
   return y;
 }
-UI.page=route(); draw(); if(spot())jump(spot());
-window.claude?.hot?.snapshot?.(()=>({form}));
-window.claude?.hot?.ready?.(d=>{if(d?.form){Object.assign(form,d.form);if(UI.page=='book'){draw();UI.stage?.slate()}}});
+UI.page=route(); draw(); if(spot())requestAnimationFrame(()=>requestAnimationFrame(()=>jump(spot())));
 </script>
 
 <script type="module">
@@ -610,7 +609,7 @@ home(){
  const P=V(),at2=[0,0];let first=1;ap=.05;
  return {g,still:1,cams:[[0,2.4,11,0,2.4,0,0,0],[0,2.9,12.6,0,2.4,0,0,.07]],map:F=>F<2?0:1,
  up(tm,q,F){look();const hero=q<.5,small=vw<=860,hh=Math.tan(PI/12)*cam.position.distanceTo(P.set(0,2.4,0)),hw=hh*cam.aspect;let e=0,sc=1;
-  if(hero){const rest=small?[.3*hw,.26*hh]:[.56*hw,.27*hh],w=UI.moved&&!small?[mix(rest[0],UI.mx*hw,.7),mix(rest[1],-UI.my*hh,.6)]:[rest[0]+sin(tm*.6)*.2,rest[1]+cos(tm*.5)*.12];
+  if(hero){const rest=small?[.3*hw,.22*hh]:[.54*hw,.18*hh],w=UI.moved&&!small?[mix(rest[0],UI.mx*hw,.7),mix(rest[1],-UI.my*hh,.6)]:[rest[0]+sin(tm*.6)*.2,rest[1]+cos(tm*.5)*.12];
    sc=small?1.35:.88;for(const i of[0,1]){at2[i]=first?w[i]:at2[i]+(w[i]-at2[i])*.07}first=0;const up=scrollY/innerHeight;tilt.position.set(at2[0],at2[1]+up*2*hh,0);tilt.rotation.set(at2[1]/hh*.16,-at2[0]/hw*.2,0);
    g.updateMatrixWorld(true);show.getWorldPosition(P).project(cam);R.getDrawingBufferSize(U.R.value);U.C.value.set(P.x*.5+.5,P.y*.5+.5);U.d.value=1.13*sc/(2*hh);U.y.value=up}
   else{first=1;const n=F-4;e=clamp(1.25-abs(n)*1.5);tilt.position.set(small?0:-.15,small?-.2:0,0);sc=small?.62:.96;tilt.rotation.set(.16+UI.my*.08,-1.12+n*.5+UI.mx*.12,0)}
