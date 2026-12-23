@@ -23,10 +23,12 @@ from datetime import date, datetime, timedelta
 from email.message import EmailMessage
 from zoneinfo import ZoneInfo
 
-from fastapi import FastAPI, Form, Request
+from fastapi import FastAPI, File, Form, Request, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
+
+from . import cms
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("booking")
@@ -44,7 +46,9 @@ TZ = ZoneInfo(env("TIMEZONE", "America/Toronto"))
 ADMIN_PASSWORD = env("ADMIN_PASSWORD")
 # no guessable fallback: without a configured secret, sessions simply end at restart
 SESSION_SECRET = env("SESSION_SECRET") or secrets.token_hex(32)
-MAX_BODY = 32 * 1024  # bytes; the largest real form is a booking with 2000 characters of notes
+MAX_BODY = 32 * 1024  # bytes; the largest real public form is a booking with 2000 characters of notes
+MAX_ADMIN_JSON = 1024 * 1024  # 1 MB for authenticated admin blog/config edits
+MAX_UPLOAD_BODY = 60 * 1024 * 1024  # 60 MB for authenticated multi-photo uploads
 DATA_DIR = env("DATA_DIR", "/data")
 DB_PATH = os.path.join(DATA_DIR, "booking.db")
 
@@ -301,8 +305,8 @@ class StripBasePath:
 SECURITY = [(k.encode(), v.encode()) for k, v in {
     "content-security-policy": (
         "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; "
-        "font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; "
-        "base-uri 'none'; frame-ancestors 'none'"),
+        "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self'; "
+        "form-action 'self'; base-uri 'none'; frame-ancestors 'none'"),
     "x-frame-options": "DENY",
     "x-content-type-options": "nosniff",
     "referrer-policy": "strict-origin-when-cross-origin",
@@ -321,37 +325,63 @@ class Guard:
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             return await self.inner(scope, receive, send)
-        private = scope.get("path", "").removeprefix(BASE).startswith(("/admin", "/calendar.ics"))
+        rel = scope.get("path", "").removeprefix(BASE)
+        private = rel.startswith(("/admin", "/calendar.ics"))
 
         async def out(m):
             if m["type"] == "http.response.start":
                 m = {**m, "headers": [*m.get("headers", []), *SECURITY, *([(b"cache-control", b"no-store")] if private else [])]}
             await send(m)
 
-        body = b""
         if scope["method"] not in ("GET", "HEAD", "OPTIONS"):
+            if rel == "/admin/api/photos/upload":
+                cl = dict(scope["headers"]).get(b"content-length", b"0")
+                if cl and cl.isdigit() and int(cl) > MAX_UPLOAD_BODY:
+                    return await JSONResponse({"error": "Dosyalar çok büyük (en fazla 60 MB)."}, 413)(scope, receive, out)
+                seen = 0
+
+                async def limited_receive():
+                    nonlocal seen
+                    m = await receive()
+                    if m["type"] == "http.request":
+                        seen += len(m.get("body", b""))
+                        if seen > MAX_UPLOAD_BODY:
+                            raise ValueError("upload_too_large")
+                    return m
+
+                try:
+                    return await self.inner(scope, limited_receive, out)
+                except ValueError as e:
+                    if str(e) == "upload_too_large":
+                        return await JSONResponse({"error": "Dosyalar çok büyük (en fazla 60 MB)."}, 413)(scope, receive, out)
+                    raise
+
+            limit = MAX_ADMIN_JSON if rel.startswith("/admin/api/") else MAX_BODY
             length = dict(scope["headers"]).get(b"content-length", b"0")
-            too_big = not length.isdigit() or int(length) > MAX_BODY
+            too_big = not length.isdigit() or int(length) > limit
+            body = b""
             while not too_big:
                 m = await receive()
                 if m["type"] == "http.disconnect":
                     return
                 body += m.get("body", b"")
-                too_big = len(body) > MAX_BODY
+                too_big = len(body) > limit
                 if not m.get("more_body"):
                     break
             if too_big:
                 return await JSONResponse({"error": "too large"}, 413)(scope, receive, out)
-        sent = False
+            sent = False
 
-        async def replay():
-            nonlocal sent
-            if sent:
-                return await receive()
-            sent = True
-            return {"type": "http.request", "body": body, "more_body": False}
+            async def replay():
+                nonlocal sent
+                if sent:
+                    return await receive()
+                sent = True
+                return {"type": "http.request", "body": body, "more_body": False}
 
-        await self.inner(scope, replay, out)
+            return await self.inner(scope, replay, out)
+
+        await self.inner(scope, receive, out)
 
 
 asgi = Guard(StripBasePath(app))
@@ -578,8 +608,231 @@ def admin(req: Request, show: str = "upcoming", msg: str = ""):
         req, "admin.html", pending=pending, rest=rest, blocked=blocked, show=show,
         services=SERVICE_KEYS, ics_url=f"{PUBLIC_URL}/calendar.ics?key={ics_key()}",
         notify_set=channels(), msg=msg, tg_token=bool(TELEGRAM_BOT_TOKEN), tg_linked=bool(tg_chat_id()),
-        csrf=csrf_token(req),
+        csrf=csrf_token(req), media_ready=cms.media_available(),
+        ai_ready=bool(env("GEMINI_API_KEY") or env("ANTHROPIC_API_KEY")),
     )
+
+
+# ---------------- Studio CMS Admin APIs ----------------
+
+
+def _admin_guard(req: Request, verify_csrf: bool = False, form_csrf: str = ""):
+    if not is_admin(req):
+        return JSONResponse({"error": "Oturum süresi doldu, tekrar giriş yapın."}, 401)
+    if verify_csrf:
+        tok = form_csrf or req.headers.get("x-csrf-token", "")
+        if not check_csrf(req, tok):
+            return JSONResponse({"error": "Güvenlik doğrulaması (CSRF) başarısız. Sayfayı yenileyin."}, 403)
+    return None
+
+
+@app.get("/admin/api/portfolio")
+def admin_api_portfolio(req: Request):
+    err = _admin_guard(req)
+    if err:
+        return err
+    data = cms.load_portfolio()
+    data["media_ready"] = cms.media_available()
+    data["ai_ready"] = bool(env("GEMINI_API_KEY") or env("ANTHROPIC_API_KEY"))
+    return data
+
+
+@app.post("/admin/api/photos/upload")
+async def admin_api_photos_upload(
+    req: Request,
+    files: list[UploadFile] = File(...),
+    category: str = Form("fashion"),
+    collection: str = Form(""),
+    caption: str = Form(""),
+    hero: str = Form("1"),
+    csrf: str = Form(""),
+):
+    err = _admin_guard(req, verify_csrf=True, form_csrf=csrf)
+    if err:
+        return err
+    if not cms.media_available():
+        return JSONResponse({"error": "Medya klasörü bağlı değil (MEDIA_DIR yazılabilir değil)."}, 503)
+    if len(files) > 20:
+        return JSONResponse({"error": "Tek seferde en fazla 20 fotoğraf yüklenebilir."}, 400)
+
+    is_hero = hero.lower() in ("1", "true", "yes", "on")
+    added, failed = [], []
+    for f in files:
+        try:
+            raw = await f.read()
+            entry = cms.add_photo_bytes(
+                raw, f.filename or "photo.jpg",
+                category=category, collection=collection, caption=caption, hero=is_hero,
+            )
+            added.append(entry)
+        except Exception as exc:
+            failed.append(f"{f.filename}: {exc}")
+    return {"ok": True, "added": added, "failed": failed, "portfolio": cms.load_portfolio()}
+
+
+@app.post("/admin/api/photos/{photo_id}/update")
+async def admin_api_photo_update(req: Request, photo_id: str):
+    err = _admin_guard(req, verify_csrf=True)
+    if err:
+        return err
+    try:
+        payload = await req.json()
+        photo = cms.update_photo(photo_id, payload if isinstance(payload, dict) else {})
+        return {"ok": True, "photo": photo, "portfolio": cms.load_portfolio()}
+    except KeyError as exc:
+        return JSONResponse({"error": str(exc)}, 404)
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, 400)
+
+
+@app.post("/admin/api/photos/{photo_id}/delete")
+def admin_api_photo_delete(req: Request, photo_id: str):
+    err = _admin_guard(req, verify_csrf=True)
+    if err:
+        return err
+    n = cms.delete_photos([photo_id])
+    if not n:
+        return JSONResponse({"error": "Fotoğraf bulunamadı."}, 404)
+    return {"ok": True, "deleted": n, "portfolio": cms.load_portfolio()}
+
+
+@app.post("/admin/api/photos/bulk-delete")
+async def admin_api_photos_bulk_delete(req: Request):
+    err = _admin_guard(req, verify_csrf=True)
+    if err:
+        return err
+    try:
+        payload = await req.json()
+        ids = payload.get("ids") if isinstance(payload, dict) else []
+        n = cms.delete_photos(ids if isinstance(ids, list) else [])
+        return {"ok": True, "deleted": n, "portfolio": cms.load_portfolio()}
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, 400)
+
+
+@app.post("/admin/api/films/add")
+async def admin_api_film_add(req: Request):
+    err = _admin_guard(req, verify_csrf=True)
+    if err:
+        return err
+    try:
+        payload = await req.json()
+        film = cms.add_film(payload if isinstance(payload, dict) else {})
+        return {"ok": True, "film": film, "portfolio": cms.load_portfolio()}
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, 400)
+
+
+@app.post("/admin/api/films/{film_id}/delete")
+def admin_api_film_delete(req: Request, film_id: str):
+    err = _admin_guard(req, verify_csrf=True)
+    if err:
+        return err
+    if not cms.delete_film(film_id):
+        return JSONResponse({"error": "Film bulunamadı."}, 404)
+    return {"ok": True, "portfolio": cms.load_portfolio()}
+
+
+@app.post("/admin/api/projects/{slug}/update")
+async def admin_api_project_update(req: Request, slug: str):
+    err = _admin_guard(req, verify_csrf=True)
+    if err:
+        return err
+    try:
+        payload = await req.json()
+        proj = cms.update_featured_project(slug, payload if isinstance(payload, dict) else {})
+        return {"ok": True, "project": proj, "portfolio": cms.load_portfolio()}
+    except KeyError as exc:
+        return JSONResponse({"error": str(exc)}, 404)
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, 400)
+
+
+@app.get("/admin/api/blog")
+def admin_api_blog_list(req: Request):
+    err = _admin_guard(req)
+    if err:
+        return err
+    return {"posts": cms.load_blog_posts(), "ai_ready": bool(env("GEMINI_API_KEY") or env("ANTHROPIC_API_KEY"))}
+
+
+@app.get("/admin/api/blog/{slug}")
+def admin_api_blog_detail(req: Request, slug: str):
+    err = _admin_guard(req)
+    if err:
+        return err
+    try:
+        return cms.get_blog_post_detail(slug)
+    except KeyError as exc:
+        return JSONResponse({"error": str(exc)}, 404)
+
+
+@app.post("/admin/api/blog/save")
+async def admin_api_blog_save(req: Request):
+    err = _admin_guard(req, verify_csrf=True)
+    if err:
+        return err
+    try:
+        p = await req.json()
+        entry = cms.save_blog_post(
+            title=str(p.get("title") or ""),
+            slug=str(p.get("slug") or ""),
+            category=str(p.get("category") or "Production Journal"),
+            excerpt=str(p.get("excerpt") or ""),
+            body_html=str(p.get("body_html") or ""),
+            cover_url=str(p.get("cover_url") or ""),
+            meta_description=str(p.get("meta_description") or ""),
+            date_override=str(p.get("date") or ""),
+        )
+        return {"ok": True, "post": entry, "posts": cms.load_blog_posts()}
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, 400)
+
+
+@app.post("/admin/api/blog/{slug}/delete")
+def admin_api_blog_delete(req: Request, slug: str):
+    err = _admin_guard(req, verify_csrf=True)
+    if err:
+        return err
+    if not cms.delete_blog_post(slug):
+        return JSONResponse({"error": "Yazı bulunamadı."}, 404)
+    return {"ok": True, "posts": cms.load_blog_posts()}
+
+
+@app.post("/admin/api/blog/generate-ai")
+async def admin_api_blog_generate_ai(req: Request):
+    err = _admin_guard(req, verify_csrf=True)
+    if err:
+        return err
+    try:
+        p = await req.json()
+        topic = str(p.get("topic") or "") if isinstance(p, dict) else ""
+        cat = str(p.get("category") or "") if isinstance(p, dict) else ""
+        res = cms.generate_ai_blog_post(custom_topic=topic, custom_category=cat)
+        return {"ok": True, **res, "posts": cms.load_blog_posts()}
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, 500)
+
+
+@app.get("/admin/api/site-config")
+def admin_api_site_config_get(req: Request):
+    err = _admin_guard(req)
+    if err:
+        return err
+    return cms.load_site_config()
+
+
+@app.post("/admin/api/site-config")
+async def admin_api_site_config_save(req: Request):
+    err = _admin_guard(req, verify_csrf=True)
+    if err:
+        return err
+    try:
+        p = await req.json()
+        cfg = cms.save_site_config(p if isinstance(p, dict) else {})
+        return {"ok": True, "config": cfg}
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, 400)
 
 
 @app.post("/admin/test-notify")

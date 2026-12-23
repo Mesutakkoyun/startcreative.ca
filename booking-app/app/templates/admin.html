@@ -1,43 +1,750 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rezervasyon paneli</title><meta name="robots" content="noindex">{% include "_style.html" %}</head>
-<body><div class="wrap">
-<div class="top"><div><h1>Rezervasyonlar</h1>
-<div class="mute">Bildirim: {% if notify_set %}{{ notify_set|join(', ') }}{% else %}kapalı (yeni talepleri burada görürsün){% endif %} · Sayfa: <a href="{{ u('/') }}" target="_blank">{{ u('/') }}</a></div></div>
-<form class="inline" method="post" action="{{ u('/admin/logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="b">Çıkış</button></form></div>
-{% if msg %}<div class="card" style="border-color:#f2b84b;margin-top:14px">{{ msg }}</div>{% endif %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start Creative — Stüdyo Yönetim Paneli</title>
+<meta name="robots" content="noindex">
+{% include "_style.html" %}
+</head>
+<body>
+<div class="wrap">
 
-{% macro row(b, actions) %}
-<div class="card">
- <div class="top"><b>{{ b.day }} · {{ '%02d'|format(b.start) }}:00–{{ '%02d'|format(b.start + b.hours) }}:00 · {{ services[b.service][1] if b.service in services else b.service }} ({{ b.hours }} sa)</b>
- <span class="tag {{ b.status }}">{{ {'pending':'Bekliyor','confirmed':'Onaylı','declined':'Reddedildi','cancelled':'İptal'}[b.status] }}</span></div>
- <div>{{ b.name }} · <a href="mailto:{{ b.email }}">{{ b.email }}</a>{% if b.phone %} · <a href="tel:{{ b.phone }}">{{ b.phone }}</a>{% endif %} · {{ b.city }} · {{ 'FR' if b.lang=='fr' else 'EN' }}</div>
- {% if b.notes %}<div class="mute" style="white-space:pre-wrap;margin-top:6px">{{ b.notes }}</div>{% endif %}
- {% if b.admin_note %}<div class="mute">Not: {{ b.admin_note }}</div>{% endif %}
- <div class="mute">Talep: {{ b.created_at[:16].replace('T',' ') }}</div>
- {% for st, label, cls in actions %}
- <form class="inline" method="post" action="{{ u('/admin/status/' ~ b.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="status" value="{{ st }}"><input type="hidden" name="admin_note" value="{{ b.admin_note or '' }}"><button class="b {{ cls }}">{{ label }}</button></form>
- {% endfor %}
-</div>
-{% endmacro %}
-
-<h2>Bekleyen talepler ({{ pending|length }})</h2>
-{% for b in pending %}{{ row(b, [('confirmed','Onayla','ok'),('declined','Reddet','no')]) }}{% else %}<p class="mute">Bekleyen talep yok.</p>{% endfor %}
-<p class="mute">Onay veya red müşteriye kendiliğinden e-posta göndermez; ona sen yazarsın.</p>
-
-<h2>{% if show=='all' %}Geçmiş ve diğerleri{% else %}Yaklaşan onaylı çekimler{% endif %} · <a href="{{ u('/admin?show=' ~ ('upcoming' if show=='all' else 'all')) }}">{% if show=='all' %}yaklaşanlar{% else %}tümünü gör{% endif %}</a></h2>
-{% for b in rest %}{{ row(b, [('cancelled','İptal et','no')] if b.status=='confirmed' else [('pending','Beklemeye al','')]) }}{% else %}<p class="mute">Kayıt yok.</p>{% endfor %}
-
-<h2>Kapalı günler</h2>
-<form class="inline card" method="post" action="{{ u('/admin/block') }}" style="display:flex"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="date" name="day" required><input name="note" placeholder="Not (isteğe bağlı)"><button class="b">Günü kapat</button></form>
-{% for d in blocked %}<form class="inline" method="post" action="{{ u('/admin/unblock') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><span class="tag">{{ d.day }}{% if d.note %} · {{ d.note }}{% endif %}</span><input type="hidden" name="day" value="{{ d.day }}"><button class="b">Aç</button></form> {% endfor %}
-
-<h2>Bildirimler</h2>
-<div class="card">
- <div class="mute">Açık kanallar: {% if notify_set %}{{ notify_set|join(', ') }}{% else %}yok{% endif %}</div>
- {% if tg_token and not tg_linked %}<div style="margin-top:8px">Telegram: botuna Telegram'da /start yaz, sonra bu düğmeye bas.</div>{% endif %}
- {% if tg_token %}<form class="inline" method="post" action="{{ u('/admin/telegram-link') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="b">{% if tg_linked %}Telegram'ı yeniden bağla{% else %}Telegram'ı bağla{% endif %}</button></form>{% endif %}
- <form class="inline" method="post" action="{{ u('/admin/test-notify') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="b ok">Test bildirimi gönder</button></form>
+<div class="top header-bar">
+  <div>
+    <div class="brand-row">
+      <h1>Start Creative Stüdyo Paneli</h1>
+      <span class="pill {% if media_ready %}ok{% else %}warn{% endif %}">{% if media_ready %}Canlı Medya Bağlı{% else %}Medya Bağlı Değil{% endif %}</span>
+      <span class="pill {% if ai_ready %}ok{% endif %}">{% if ai_ready %}AI Blog Hazır{% else %}AI Anahtarı Bekleniyor{% endif %}</span>
+    </div>
+    <div class="mute" style="margin-top:5px">
+      Değişiklikler anında canlıya geçer ·
+      <a href="/" target="_blank">Ana Sayfa ↗</a> ·
+      <a href="/projects/" target="_blank">Portfolyo ↗</a> ·
+      <a href="/blog/" target="_blank">Blog ↗</a> ·
+      <a href="{{ u('/') }}" target="_blank">Randevu ↗</a>
+    </div>
+  </div>
+  <form class="inline" method="post" action="{{ u('/admin/logout') }}" style="margin:0">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button class="b">Çıkış</button>
+  </form>
 </div>
 
-<h2>Takvim</h2>
-<div class="card"><div class="mute">Bu adresi Google veya Apple Takvim'e "URL ile abone ol" olarak eklersen çekimler takviminde görünür. Adresi kimseyle paylaşma.</div><code>{{ ics_url }}</code></div>
-</div></body></html>
+{% if msg %}<div class="card" style="border-color:var(--gold)">{{ msg }}</div>{% endif %}
+
+<div class="tabs" role="tablist">
+  <button class="tab active" data-tab="photos">📸 Fotoğraflar <span class="cnt" id="cnt-photos">…</span></button>
+  <button class="tab" data-tab="films">🎬 Filmler &amp; Projeler <span class="cnt" id="cnt-films">…</span></button>
+  <button class="tab" data-tab="blog">✍️ Blog &amp; AI <span class="cnt" id="cnt-blog">…</span></button>
+  <button class="tab" data-tab="site">📝 Site &amp; Fiyatlar</button>
+  <button class="tab" data-tab="bookings">📅 Randevular <span class="cnt">{{ pending|length }}</span></button>
+</div>
+
+<!-- ==================== TAB 1: PHOTOS ==================== -->
+<section id="tab-photos">
+  <div class="card">
+    <h3>Yeni Fotoğraf Yükle (Otomatik WebP + Thumbnail)</h3>
+    <div class="dropzone" id="dropzone">
+      <strong>Fotoğrafları buraya sürükleyip bırakın veya tıklayıp seçin</strong>
+      <span class="mute">JPG, PNG, WebP, TIFF · Tek seferde 20 fotoğraf · Otomatik 2000px + 800px WebP'ye çevrilir</span>
+      <input type="file" id="up-files" accept="image/*" multiple hidden>
+    </div>
+    <div id="up-preview" class="mute" style="margin-top:8px"></div>
+    <div class="grid3" style="margin-top:12px">
+      <label class="fld">Kategori
+        <select id="up-cat">
+          <option value="fashion">Fashion &amp; Editorial (Moda &amp; Gelinlik)</option>
+          <option value="architecture">Hospitality &amp; Architecture (Otel &amp; Mimari)</option>
+          <option value="portraits">Portraits &amp; Live Stage (Portre &amp; Sahne)</option>
+          <option value="product">Commercial &amp; Product (Ürün &amp; Yemek)</option>
+          <option value="documentary">Documentary &amp; Fine Art (Belgesel)</option>
+        </select>
+      </label>
+      <label class="fld">Koleksiyon / Seri Adı
+        <input id="up-col" placeholder="Örn: Ottawa Bridal Editorial 2026">
+      </label>
+      <label class="fld">Açıklama / Alt Text (opsiyonel)
+        <input id="up-cap" placeholder="Boş bırakılırsa seri adından üretilir">
+      </label>
+    </div>
+    <div class="top" style="margin-top:12px">
+      <label class="chk"><input type="checkbox" id="up-hero" checked> ★ HERO (10/10 Öne Çıkan Seçkiye Ekle)</label>
+      <button class="b gold" id="up-btn">Fotoğrafları Yükle ve Yayınla</button>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <select id="f-cat">
+      <option value="all">Tüm Kategoriler</option>
+      <option value="fashion">Fashion &amp; Editorial</option>
+      <option value="architecture">Hospitality &amp; Architecture</option>
+      <option value="portraits">Portraits &amp; Live Stage</option>
+      <option value="product">Commercial &amp; Product</option>
+      <option value="documentary">Documentary &amp; Fine Art</option>
+    </select>
+    <select id="f-hero">
+      <option value="all">Tüm Fotoğraflar</option>
+      <option value="hero">Sadece ★ HERO</option>
+      <option value="nonhero">HERO Olmayanlar</option>
+    </select>
+    <input id="f-search" placeholder="Seri veya açıklama ara…">
+    <span class="mute" id="p-summary" style="margin-right:auto"></span>
+    <button class="b no sm" id="bulk-del" hidden>Seçilenleri Sil (<span id="sel-cnt">0</span>)</button>
+  </div>
+
+  <div class="pgrid" id="pgrid"></div>
+  <div style="margin-top:16px;text-align:center"><button class="b" id="p-more" hidden>Daha Fazla Göster</button></div>
+</section>
+
+<!-- ==================== TAB 2: FILMS & PROJECTS ==================== -->
+<section id="tab-films" hidden>
+  <div class="card">
+    <h3>Yeni Film Ekle (YouTube)</h3>
+    <div class="grid3">
+      <label class="fld">YouTube Linki veya Video ID<input id="fm-yt" placeholder="https://youtu.be/... veya video ID"></label>
+      <label class="fld">Başlık (EN)<input id="fm-ten" placeholder="Brand Film — Client Name"></label>
+      <label class="fld">Başlık (FR, opsiyonel)<input id="fm-tfr" placeholder="Boşsa EN kullanılır"></label>
+      <label class="fld">Açıklama (EN)<input id="fm-den" placeholder="Kısa film açıklaması"></label>
+      <label class="fld">Yıl<input id="fm-yr" value="2026"></label>
+      <label class="fld">Kategori
+        <select id="fm-cat">
+          <option value="fashion">Fashion &amp; Editorial</option>
+          <option value="architecture">Hospitality &amp; Architecture</option>
+          <option value="portraits">Portraits &amp; Live Stage</option>
+          <option value="product">Commercial &amp; Product</option>
+          <option value="documentary">Documentary &amp; Fine Art</option>
+        </select>
+      </label>
+    </div>
+    <div style="margin-top:12px"><button class="b gold" id="fm-add">Filmi Ekle</button></div>
+  </div>
+
+  <h2>Yayındaki Filmler</h2>
+  <div id="films-admin-list"></div>
+
+  <h2>Öne Çıkan Kampanyalar / Proje Kapakları</h2>
+  <div id="projects-admin-list"></div>
+</section>
+
+<!-- ==================== TAB 3: BLOG & AI ==================== -->
+<section id="tab-blog" hidden>
+  <div class="card">
+    <h3>✨ AI ile Anında SEO Blog Yazısı Üret</h3>
+    <p class="mute" style="margin-bottom:10px">AI her sabah 09:30 (Toronto) otomatik yayınlar; buradan istediğin an ek makale üretebilirsin. Konuyu boş bırakırsan sıradaki Ottawa/Montréal/Toronto ticari konusunu seçip portfolyodan 2 gerçek WebP fotoğrafla yayınlar.</p>
+    <div class="grid2">
+      <label class="fld">Özel Konu (isteğe bağlı)<input id="ai-topic" placeholder="Örn: Luxury wedding & bridal lookbook lighting in Ottawa"></label>
+      <label class="fld">Kategori (isteğe bağlı)<input id="ai-cat" placeholder="Örn: Fashion & Bridal"></label>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button class="b gold" id="ai-gen-btn">✨ Şimdi AI Yazı Üret ve Yayınla</button>
+      <span class="mute" id="ai-status"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="top" style="margin-bottom:10px">
+      <h3 id="bl-form-title" style="margin:0">Manuel Yazı Ekle / Düzenle</h3>
+      <button class="b sm" id="bl-reset">Temizle (Yeni Yazı)</button>
+    </div>
+    <div class="grid2">
+      <label class="fld">Başlık<input id="bl-title" placeholder="SEO makale başlığı"></label>
+      <label class="fld">URL Slug (boşsa otomatik)<input id="bl-slug" placeholder="ornek-makale-slug"></label>
+      <label class="fld">Kategori<input id="bl-cat" value="Production Journal"></label>
+      <label class="fld">Kapak Fotoğrafı URL
+        <div style="display:flex;gap:6px">
+          <input id="bl-cover" placeholder="/media/portfolio/full/...">
+          <button class="b sm" type="button" id="bl-pick-cover" style="white-space:nowrap">Galeriden Seç</button>
+        </div>
+      </label>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <label class="fld">Kısa Özet (Blog kartı &amp; giriş)<textarea id="bl-excerpt" rows="2"></textarea></label>
+      <label class="fld">SEO Meta Açıklama (150 karakter)<textarea id="bl-meta" rows="2"></textarea></label>
+    </div>
+    <label class="fld" style="margin-top:10px">Makale İçeriği (HTML: &lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;figure&gt;, &lt;div class="callout"&gt; destekler)
+      <textarea id="bl-body" rows="10" placeholder="<h2>Alt Başlık</h2>&#10;<p>Paragraf...</p>"></textarea>
+    </label>
+    <div style="margin-top:12px"><button class="b ok" id="bl-save">Makaleyi Kaydet ve Yayınla</button></div>
+  </div>
+
+  <h2>Yayındaki AI &amp; Dinamik Blog Yazıları</h2>
+  <div id="blog-admin-list"></div>
+</section>
+
+<!-- ==================== TAB 4: SITE & PRICING ==================== -->
+<section id="tab-site" hidden>
+  <div class="card">
+    <h3>Ana Sayfa Başlık &amp; İletişim</h3>
+    <p class="mute" style="margin-bottom:12px">Satır kırmak için <code>|</code> işareti kullanın (örn: <code>Make them|look twice</code>).</p>
+    <div class="grid2">
+      <label class="fld">Hero Başlık (EN)<input id="sc-hten"></label>
+      <label class="fld">Hero Başlık (FR)<input id="sc-htfr"></label>
+      <label class="fld">Hero Alt Metin (EN)<textarea id="sc-hlen" rows="2"></textarea></label>
+      <label class="fld">Hero Alt Metin (FR)<textarea id="sc-hlfr" rows="2"></textarea></label>
+    </div>
+    <div class="grid3" style="margin-top:10px">
+      <label class="fld">E-posta<input id="sc-email"></label>
+      <label class="fld">Telefon (Görünen)<input id="sc-phone"></label>
+      <label class="fld">Telefon Linki (tel:)<input id="sc-phref"></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="top" style="margin-bottom:10px">
+      <h3 style="margin:0">Fiyat Paketleri (Ana Sayfa)</h3>
+      <button class="b sm" id="sc-add-pack">+ Paket Ekle</button>
+    </div>
+    <div id="sc-packs"></div>
+  </div>
+
+  <div class="card">
+    <div class="top" style="margin-bottom:10px">
+      <h3 style="margin:0">Sık Sorulan Sorular (SSS)</h3>
+      <button class="b sm" id="sc-add-faq">+ Soru Ekle</button>
+    </div>
+    <div id="sc-faqs"></div>
+  </div>
+
+  <button class="b gold" id="sc-save" style="padding:12px 24px;font-size:15px">💾 Tüm Site &amp; Fiyat Değişikliklerini Canlıya Kaydet</button>
+</section>
+
+<!-- ==================== TAB 5: BOOKINGS (EXISTING) ==================== -->
+<section id="tab-bookings" hidden>
+  {% macro row(b, actions) %}
+  <div class="card">
+   <div class="top"><b>{{ b.day }} · {{ '%02d'|format(b.start) }}:00–{{ '%02d'|format(b.start + b.hours) }}:00 · {{ services[b.service][1] if b.service in services else b.service }} ({{ b.hours }} sa)</b>
+   <span class="tag {{ b.status }}">{{ {'pending':'Bekliyor','confirmed':'Onaylı','declined':'Reddedildi','cancelled':'İptal'}[b.status] }}</span></div>
+   <div>{{ b.name }} · <a href="mailto:{{ b.email }}">{{ b.email }}</a>{% if b.phone %} · <a href="tel:{{ b.phone }}">{{ b.phone }}</a>{% endif %} · {{ b.city }} · {{ 'FR' if b.lang=='fr' else 'EN' }}</div>
+   {% if b.notes %}<div class="mute" style="white-space:pre-wrap;margin-top:6px">{{ b.notes }}</div>{% endif %}
+   {% if b.admin_note %}<div class="mute">Not: {{ b.admin_note }}</div>{% endif %}
+   <div class="mute">Talep: {{ b.created_at[:16].replace('T',' ') }}</div>
+   {% for st, label, cls in actions %}
+   <form class="inline" method="post" action="{{ u('/admin/status/' ~ b.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="status" value="{{ st }}"><input type="hidden" name="admin_note" value="{{ b.admin_note or '' }}"><button class="b sm {{ cls }}">{{ label }}</button></form>
+   {% endfor %}
+  </div>
+  {% endmacro %}
+
+  <h2>Bekleyen Talepler ({{ pending|length }})</h2>
+  {% for b in pending %}{{ row(b, [('confirmed','Onayla','ok'),('declined','Reddet','no')]) }}{% else %}<p class="mute">Bekleyen talep yok.</p>{% endfor %}
+
+  <h2>{% if show=='all' %}Geçmiş ve Diğerleri{% else %}Yaklaşan Onaylı Çekimler{% endif %} · <a href="{{ u('/admin?show=' ~ ('upcoming' if show=='all' else 'all')) }}#bookings">{% if show=='all' %}yaklaşanlar{% else %}tümünü gör{% endif %}</a></h2>
+  {% for b in rest %}{{ row(b, [('cancelled','İptal et','no')] if b.status=='confirmed' else [('pending','Beklemeye al','')]) }}{% else %}<p class="mute">Kayıt yok.</p>{% endfor %}
+
+  <h2>Kapalı Günler</h2>
+  <form class="inline card" method="post" action="{{ u('/admin/block') }}" style="display:flex"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="date" name="day" required><input name="note" placeholder="Not (isteğe bağlı)"><button class="b">Günü kapat</button></form>
+  {% for d in blocked %}<form class="inline" method="post" action="{{ u('/admin/unblock') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><span class="tag">{{ d.day }}{% if d.note %} · {{ d.note }}{% endif %}</span><input type="hidden" name="day" value="{{ d.day }}"><button class="b sm">Aç</button></form> {% endfor %}
+
+  <h2>Bildirimler &amp; Takvim</h2>
+  <div class="card">
+   <div class="mute">Açık kanallar: {% if notify_set %}{{ notify_set|join(', ') }}{% else %}yok{% endif %}</div>
+   {% if tg_token %}<form class="inline" method="post" action="{{ u('/admin/telegram-link') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="b sm">{% if tg_linked %}Telegram'ı yeniden bağla{% else %}Telegram'ı bağla{% endif %}</button></form>{% endif %}
+   <form class="inline" method="post" action="{{ u('/admin/test-notify') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="b sm ok">Test bildirimi gönder</button></form>
+   <div class="mute" style="margin-top:12px">Takvim aboneliği (.ics): <code>{{ ics_url }}</code></div>
+  </div>
+</section>
+
+</div>
+
+<!-- Photo Edit Modal -->
+<dialog class="modal" id="photo-modal">
+  <div class="top" style="margin-bottom:12px"><h3 style="margin:0">Fotoğrafı Düzenle</h3><button class="b sm" id="pm-close">Kapat</button></div>
+  <img id="pm-img" src="" alt="" style="width:100%;max-height:240px;object-fit:contain;background:#08090c;border-radius:10px;margin-bottom:12px">
+  <div style="display:grid;gap:10px">
+    <label class="fld">Kategori
+      <select id="pm-cat">
+        <option value="fashion">Fashion &amp; Editorial</option>
+        <option value="architecture">Hospitality &amp; Architecture</option>
+        <option value="portraits">Portraits &amp; Live Stage</option>
+        <option value="product">Commercial &amp; Product</option>
+        <option value="documentary">Documentary &amp; Fine Art</option>
+      </select>
+    </label>
+    <label class="fld">Koleksiyon / Seri Adı<input id="pm-col"></label>
+    <label class="fld">Açıklama / Alt Text<input id="pm-alt"></label>
+    <label class="chk"><input type="checkbox" id="pm-hero"> ★ HERO (Öne Çıkan 10/10)</label>
+    <div class="top" style="margin-top:6px">
+      <button class="b sm" id="pm-top">⬆ En Başa Taşı</button>
+      <button class="b gold" id="pm-save">Kaydet</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Visual Photo Picker Modal (for Project Cover & Blog Cover) -->
+<dialog class="modal" id="picker-modal">
+  <div class="top" style="margin-bottom:8px"><h3 style="margin:0">Portfolyodan Kapak Fotoğrafı Seç</h3><button class="b sm" id="pk-close">Kapat</button></div>
+  <input id="pk-search" placeholder="Kategori veya seri ara…">
+  <div class="picker-grid" id="pk-grid"></div>
+</dialog>
+
+<div id="toast"></div>
+
+<script>
+const BASE = {{ base|tojson }};
+const CSRF = {{ csrf|tojson }};
+const u = p => BASE + p;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let PORT = { photos: [], films: [], featured_projects: [], categories: [] };
+let BLOG = [];
+let CFG = null;
+let SELECTED = new Set();
+let P_LIMIT = 48;
+let EDIT_PID = null;
+let PICK_CB = null;
+
+function toast(msg, isErr = false) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.className = isErr ? 'err' : '';
+  el.style.display = 'block';
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.style.display = 'none'; }, 4200);
+}
+
+async function api(path, opts = {}) {
+  const headers = Object.assign({}, opts.headers || {});
+  if (opts.method === 'POST') headers['X-CSRF-Token'] = CSRF;
+  if (opts.json !== undefined) {
+    headers['Content-Type'] = 'application/json';
+    opts.body = JSON.stringify(opts.json);
+    delete opts.json;
+  }
+  const r = await fetch(u(path), Object.assign({}, opts, { headers }));
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'İşlem başarısız (' + r.status + ')');
+  return d;
+}
+
+/* ---------- Tabs ---------- */
+function openTab(name) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  ['photos','films','blog','site','bookings'].forEach(t => { $('tab-' + t).hidden = t !== name; });
+  history.replaceState(null, '', '#' + name);
+  if (name === 'site' && !CFG) loadSiteConfig();
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => openTab(b.dataset.tab));
+
+/* ---------- Photos ---------- */
+function filteredPhotos() {
+  const cat = $('f-cat').value, h = $('f-hero').value, q = $('f-search').value.trim().toLowerCase();
+  return (PORT.photos || []).filter(p => {
+    if (cat !== 'all' && p.cat !== cat) return false;
+    if (h === 'hero' && !p.hero) return false;
+    if (h === 'nonhero' && p.hero) return false;
+    if (q && !(String(p.alt || '').toLowerCase().includes(q) || String(p.collection_en || '').toLowerCase().includes(q) || String(p.cat || '').toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+
+function renderPhotos() {
+  $('cnt-photos').textContent = (PORT.photos || []).length;
+  $('cnt-films').textContent = (PORT.films || []).length;
+  const list = filteredPhotos();
+  $('p-summary').textContent = `${list.length} fotoğraf gösteriliyor (Toplam ${PORT.total_photos || 0}, HERO ${PORT.hero_count || 0})`;
+  $('sel-cnt').textContent = SELECTED.size;
+  $('bulk-del').hidden = SELECTED.size === 0;
+
+  const slice = list.slice(0, P_LIMIT);
+  $('pgrid').innerHTML = slice.map(p => `
+    <div class="pcard${SELECTED.has(p.id) ? ' sel' : ''}" data-id="${esc(p.id)}">
+      <div class="thumb">
+        <img src="${esc(p.thumb)}" alt="${esc(p.alt)}" loading="lazy">
+        <input type="checkbox" class="pick-chk" data-sel="${esc(p.id)}"${SELECTED.has(p.id) ? ' checked' : ''}>
+        ${p.hero ? '<span class="badge-hero">★ HERO</span>' : ''}
+      </div>
+      <div class="pbody">
+        <div class="ptitle" title="${esc(p.alt)}">${esc(p.collection_en || p.cat_en)}</div>
+        <div class="pmeta"><span>${esc(p.cat)}</span><span>${p.w || ''}×${p.h || ''}</span></div>
+        <div class="pacts">
+          <button class="b sm ${p.hero ? 'gold' : ''}" data-act="hero" data-id="${esc(p.id)}" title="HERO aç/kapa">★</button>
+          <button class="b sm" data-act="top" data-id="${esc(p.id)}" title="En başa taşı">⬆</button>
+          <button class="b sm" data-act="edit" data-id="${esc(p.id)}">Düzenle</button>
+          <button class="b sm no" data-act="del" data-id="${esc(p.id)}">Sil</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  const left = Math.max(0, list.length - P_LIMIT);
+  $('p-more').hidden = left <= 0;
+  if (left > 0) $('p-more').textContent = `Daha Fazla Göster (${left} kaldı)`;
+}
+
+$('p-more').onclick = () => { P_LIMIT += 48; renderPhotos(); };
+['f-cat','f-hero'].forEach(id => $(id).onchange = () => { P_LIMIT = 48; renderPhotos(); });
+$('f-search').oninput = () => { P_LIMIT = 48; renderPhotos(); };
+
+$('pgrid').addEventListener('change', e => {
+  const id = e.target.dataset.sel;
+  if (!id) return;
+  if (e.target.checked) SELECTED.add(id); else SELECTED.delete(id);
+  renderPhotos();
+});
+
+$('pgrid').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  const { act, id } = btn.dataset;
+  const p = (PORT.photos || []).find(x => x.id === id);
+  if (!p) return;
+
+  if (act === 'edit') {
+    EDIT_PID = id;
+    $('pm-img').src = p.thumb;
+    $('pm-cat').value = p.cat || 'fashion';
+    $('pm-col').value = p.collection_en || '';
+    $('pm-alt').value = p.alt || '';
+    $('pm-hero').checked = !!p.hero;
+    $('photo-modal').showModal();
+    return;
+  }
+  try {
+    if (act === 'hero') {
+      const r = await api(`/admin/api/photos/${encodeURIComponent(id)}/update`, { method: 'POST', json: { hero: !p.hero } });
+      PORT = r.portfolio; renderPhotos(); toast(p.hero ? 'HERO kaldırıldı.' : '★ HERO olarak işaretlendi.');
+    } else if (act === 'top') {
+      const r = await api(`/admin/api/photos/${encodeURIComponent(id)}/update`, { method: 'POST', json: { move: 'top' } });
+      PORT = r.portfolio; renderPhotos(); toast('Fotoğraf en başa taşındı.');
+    } else if (act === 'del') {
+      if (!confirm('Bu fotoğraf canlı portfolyodan ve sunucudan kalıcı olarak silinsin mi?')) return;
+      const r = await api(`/admin/api/photos/${encodeURIComponent(id)}/delete`, { method: 'POST' });
+      SELECTED.delete(id); PORT = r.portfolio; renderPhotos(); renderProjects(); toast('Fotoğraf silindi.');
+    }
+  } catch (err) { toast(err.message, true); }
+});
+
+$('bulk-del').onclick = async () => {
+  if (!SELECTED.size || !confirm(`Seçili ${SELECTED.size} fotoğraf kalıcı olarak silinsin mi?`)) return;
+  try {
+    const r = await api('/admin/api/photos/bulk-delete', { method: 'POST', json: { ids: [...SELECTED] } });
+    SELECTED.clear(); PORT = r.portfolio; renderPhotos(); renderProjects(); toast(`${r.deleted} fotoğraf silindi.`);
+  } catch (err) { toast(err.message, true); }
+};
+
+$('pm-close').onclick = () => $('photo-modal').close();
+$('pm-save').onclick = async () => {
+  if (!EDIT_PID) return;
+  try {
+    const r = await api(`/admin/api/photos/${encodeURIComponent(EDIT_PID)}/update`, {
+      method: 'POST',
+      json: { cat: $('pm-cat').value, collection: $('pm-col').value, alt: $('pm-alt').value, hero: $('pm-hero').checked },
+    });
+    PORT = r.portfolio; renderPhotos(); $('photo-modal').close(); toast('Fotoğraf güncellendi.');
+  } catch (err) { toast(err.message, true); }
+};
+$('pm-top').onclick = async () => {
+  if (!EDIT_PID) return;
+  try {
+    const r = await api(`/admin/api/photos/${encodeURIComponent(EDIT_PID)}/update`, { method: 'POST', json: { move: 'top' } });
+    PORT = r.portfolio; renderPhotos(); $('photo-modal').close(); toast('En başa taşındı.');
+  } catch (err) { toast(err.message, true); }
+};
+
+/* Drag & drop upload */
+const dz = $('dropzone'), upInput = $('up-files');
+let QUEUED_FILES = [];
+function showQueued(files) {
+  QUEUED_FILES = [...files].slice(0, 20);
+  $('up-preview').textContent = QUEUED_FILES.length
+    ? `${QUEUED_FILES.length} dosya hazır: ` + QUEUED_FILES.map(f => f.name).slice(0, 5).join(', ') + (QUEUED_FILES.length > 5 ? ' …' : '')
+    : '';
+}
+dz.onclick = () => upInput.click();
+upInput.onchange = () => showQueued(upInput.files);
+dz.ondragover = e => { e.preventDefault(); dz.classList.add('drag'); };
+dz.ondragleave = () => dz.classList.remove('drag');
+dz.ondrop = e => { e.preventDefault(); dz.classList.remove('drag'); showQueued(e.dataTransfer.files); };
+
+$('up-btn').onclick = async () => {
+  if (!QUEUED_FILES.length) { toast('Önce fotoğraf seçin veya sürükleyip bırakın.', true); return; }
+  const btn = $('up-btn'); btn.disabled = true; btn.textContent = 'WebP dönüştürülüyor ve yükleniyor…';
+  try {
+    const fd = new FormData();
+    QUEUED_FILES.forEach(f => fd.append('files', f));
+    fd.append('category', $('up-cat').value);
+    fd.append('collection', $('up-col').value);
+    fd.append('caption', $('up-cap').value);
+    fd.append('hero', $('up-hero').checked ? '1' : '0');
+    fd.append('csrf', CSRF);
+    const r = await api('/admin/api/photos/upload', { method: 'POST', body: fd });
+    PORT = r.portfolio; QUEUED_FILES = []; upInput.value = ''; $('up-preview').textContent = '';
+    renderPhotos(); renderProjects();
+    toast(`${r.added.length} fotoğraf WebP olarak canlı portfolyoya eklendi!` + (r.failed.length ? ` (${r.failed.length} hata)` : ''));
+  } catch (err) { toast(err.message, true); }
+  finally { btn.disabled = false; btn.textContent = 'Fotoğrafları Yükle ve Yayınla'; }
+};
+
+/* ---------- Films & Featured Projects ---------- */
+function renderFilms() {
+  $('cnt-films').textContent = (PORT.films || []).length;
+  $('films-admin-list').innerHTML = (PORT.films || []).map(f => `
+    <div class="item-row">
+      <img src="https://i.ytimg.com/vi/${esc(f.youtube_id)}/hqdefault.jpg" alt="">
+      <div>
+        <b>${esc(f.title_en)}</b> <span class="tag">${esc(f.year || '')}</span> <span class="tag">${esc(f.cat || '')}</span>
+        <div class="mute" style="margin-top:4px">${esc(f.desc_en || '')}</div>
+        <div class="mute">YouTube ID: <code>${esc(f.youtube_id)}</code></div>
+      </div>
+      <button class="b sm no" data-fdel="${esc(f.id)}">Sil</button>
+    </div>
+  `).join('') || '<p class="mute">Film yok.</p>';
+}
+
+$('fm-add').onclick = async () => {
+  try {
+    const r = await api('/admin/api/films/add', {
+      method: 'POST',
+      json: { youtube_id: $('fm-yt').value, title_en: $('fm-ten').value, title_fr: $('fm-tfr').value, desc_en: $('fm-den').value, year: $('fm-yr').value, cat: $('fm-cat').value },
+    });
+    PORT = r.portfolio; renderFilms();
+    ['fm-yt','fm-ten','fm-tfr','fm-den'].forEach(id => $(id).value = '');
+    toast('Film canlı portfolyoya eklendi.');
+  } catch (err) { toast(err.message, true); }
+};
+
+$('films-admin-list').addEventListener('click', async e => {
+  const id = e.target.dataset.fdel;
+  if (!id || !confirm('Bu film silinsin mi?')) return;
+  try {
+    const r = await api(`/admin/api/films/${encodeURIComponent(id)}/delete`, { method: 'POST' });
+    PORT = r.portfolio; renderFilms(); toast('Film silindi.');
+  } catch (err) { toast(err.message, true); }
+});
+
+function renderProjects() {
+  $('projects-admin-list').innerHTML = (PORT.featured_projects || []).map(pr => `
+    <div class="card" data-proj="${esc(pr.slug)}">
+      <div class="item-row" style="border:0;padding:0;margin:0;background:none">
+        <img src="${esc(pr.cover_thumb)}" alt="" class="pr-img">
+        <div style="display:grid;gap:8px">
+          <div class="grid2">
+            <label class="fld">Başlık (EN)<input class="pr-ten" value="${esc(pr.title_en)}"></label>
+            <label class="fld">Başlık (FR)<input class="pr-tfr" value="${esc(pr.title_fr)}"></label>
+          </div>
+          <label class="fld">Özet (EN)<input class="pr-sen" value="${esc(pr.summary_en)}"></label>
+          <input type="hidden" class="pr-cid" value="">
+        </div>
+        <div style="display:grid;gap:6px">
+          <button class="b sm pr-pick">Kapak Seç</button>
+          <button class="b sm gold pr-save">Kaydet</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+$('projects-admin-list').addEventListener('click', async e => {
+  const card = e.target.closest('[data-proj]');
+  if (!card) return;
+  const slug = card.dataset.proj;
+  if (e.target.classList.contains('pr-pick')) {
+    openPicker(p => {
+      card.querySelector('.pr-cid').value = p.id;
+      card.querySelector('.pr-img').src = p.thumb;
+      toast('Yeni kapak seçildi — kaydetmek için "Kaydet" butonuna basın.');
+    });
+  } else if (e.target.classList.contains('pr-save')) {
+    try {
+      const r = await api(`/admin/api/projects/${encodeURIComponent(slug)}/update`, {
+        method: 'POST',
+        json: {
+          title_en: card.querySelector('.pr-ten').value,
+          title_fr: card.querySelector('.pr-tfr').value,
+          summary_en: card.querySelector('.pr-sen').value,
+          cover_photo_id: card.querySelector('.pr-cid').value,
+        },
+      });
+      PORT = r.portfolio; renderProjects(); toast('Proje güncellendi.');
+    } catch (err) { toast(err.message, true); }
+  }
+});
+
+/* Visual photo picker modal */
+function openPicker(cb) {
+  PICK_CB = cb;
+  $('pk-search').value = '';
+  renderPicker();
+  $('picker-modal').showModal();
+}
+function renderPicker() {
+  const q = $('pk-search').value.trim().toLowerCase();
+  const list = (PORT.photos || []).filter(p => !q || (p.collection_en + ' ' + p.cat + ' ' + p.alt).toLowerCase().includes(q)).slice(0, 120);
+  $('pk-grid').innerHTML = list.map(p => `<button type="button" data-pk="${esc(p.id)}" title="${esc(p.collection_en)}"><img src="${esc(p.thumb)}" loading="lazy"></button>`).join('');
+}
+$('pk-search').oninput = renderPicker;
+$('pk-close').onclick = () => $('picker-modal').close();
+$('pk-grid').addEventListener('click', e => {
+  const b = e.target.closest('[data-pk]'); if (!b) return;
+  const p = (PORT.photos || []).find(x => x.id === b.dataset.pk);
+  if (p && PICK_CB) PICK_CB(p);
+  $('picker-modal').close();
+});
+
+/* ---------- Blog & AI ---------- */
+function renderBlog() {
+  $('cnt-blog').textContent = BLOG.length;
+  $('blog-admin-list').innerHTML = BLOG.map(p => `
+    <div class="item-row">
+      <img src="${esc(p.cover || '/img/v4/share.jpg')}" alt="">
+      <div>
+        <b>${esc(p.title)}</b>
+        <div class="mute" style="margin-top:3px">${esc(p.category)} · ${esc(p.date)} · ${esc(p.read_time || '')}</div>
+        <div class="mute" style="margin-top:4px">${esc(p.excerpt || '')}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <a class="b sm" href="${esc(p.url)}" target="_blank">Aç ↗</a>
+        <button class="b sm" data-bedit="${esc(p.slug)}">Düzenle</button>
+        <button class="b sm no" data-bdel="${esc(p.slug)}">Sil</button>
+      </div>
+    </div>
+  `).join('') || '<p class="mute">Henüz AI/dinamik blog yazısı yok.</p>';
+}
+
+$('bl-pick-cover').onclick = () => openPicker(p => { $('bl-cover').value = p.full; toast('Kapak fotoğrafı seçildi.'); });
+$('bl-reset').onclick = () => {
+  $('bl-form-title').textContent = 'Manuel Yazı Ekle / Düzenle';
+  ['bl-title','bl-slug','bl-cover','bl-excerpt','bl-meta','bl-body'].forEach(id => $(id).value = '');
+  $('bl-cat').value = 'Production Journal';
+};
+
+$('bl-save').onclick = async () => {
+  try {
+    const r = await api('/admin/api/blog/save', {
+      method: 'POST',
+      json: {
+        title: $('bl-title').value, slug: $('bl-slug').value, category: $('bl-cat').value,
+        cover_url: $('bl-cover').value, excerpt: $('bl-excerpt').value,
+        meta_description: $('bl-meta').value, body_html: $('bl-body').value,
+      },
+    });
+    BLOG = r.posts; renderBlog(); toast('Makale canlıya kaydedildi: ' + r.post.url);
+  } catch (err) { toast(err.message, true); }
+};
+
+$('blog-admin-list').addEventListener('click', async e => {
+  const editSlug = e.target.dataset.bedit, delSlug = e.target.dataset.bdel;
+  try {
+    if (editSlug) {
+      const p = await api(`/admin/api/blog/${encodeURIComponent(editSlug)}`);
+      $('bl-form-title').textContent = 'Düzenleniyor: ' + p.slug;
+      $('bl-title').value = p.title || '';
+      $('bl-slug').value = p.slug || '';
+      $('bl-cat').value = p.category || '';
+      $('bl-cover').value = p.hero || p.cover || '';
+      $('bl-excerpt').value = p.excerpt || '';
+      $('bl-meta').value = p.excerpt || '';
+      $('bl-body').value = p.body_html || '';
+      $('bl-title').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else if (delSlug) {
+      if (!confirm('Bu blog yazısı kalıcı olarak silinsin mi?')) return;
+      const r = await api(`/admin/api/blog/${encodeURIComponent(delSlug)}/delete`, { method: 'POST' });
+      BLOG = r.posts; renderBlog(); toast('Blog yazısı silindi.');
+    }
+  } catch (err) { toast(err.message, true); }
+});
+
+$('ai-gen-btn').onclick = async () => {
+  const btn = $('ai-gen-btn'); btn.disabled = true; $('ai-status').textContent = 'AI makale yazıyor ve WebP görsel eşleştiriyor (20-50 sn)…';
+  try {
+    const r = await api('/admin/api/blog/generate-ai', {
+      method: 'POST',
+      json: { topic: $('ai-topic').value, category: $('ai-cat').value },
+    });
+    BLOG = r.posts; renderBlog(); $('ai-topic').value = ''; $('ai-cat').value = '';
+    $('ai-status').textContent = `Yayınlandı (${r.provider}): ${r.post.title}`;
+    toast('Yeni AI makalesi canlıya yayınlandı!');
+  } catch (err) {
+    $('ai-status').textContent = ''; toast(err.message, true);
+  } finally { btn.disabled = false; }
+};
+
+/* ---------- Site Config (Pricing, FAQ, Hero, Contact) ---------- */
+function renderSiteConfig() {
+  if (!CFG) return;
+  $('sc-hten').value = CFG.hero_title_en || '';
+  $('sc-htfr').value = CFG.hero_title_fr || '';
+  $('sc-hlen').value = CFG.hero_lead_en || '';
+  $('sc-hlfr').value = CFG.hero_lead_fr || '';
+  $('sc-email').value = CFG.email || '';
+  $('sc-phone').value = CFG.phone || '';
+  $('sc-phref').value = CFG.phone_href || '';
+
+  $('sc-packs').innerHTML = (CFG.packs || []).map((pk, i) => `
+    <div class="card" style="background:var(--bg3)" data-pk="${i}">
+      <div class="top" style="margin-bottom:8px"><b>Paket #${i + 1}</b><button class="b sm no" data-rm-pk="${i}">Kaldır</button></div>
+      <div class="grid2">
+        <label class="fld">Ad (EN)<input class="pk-nen" value="${esc(pk.name_en)}"></label>
+        <label class="fld">Ad (FR)<input class="pk-nfr" value="${esc(pk.name_fr)}"></label>
+        <label class="fld">Fiyat (EN)<input class="pk-pen" value="${esc(pk.price_en)}"></label>
+        <label class="fld">Fiyat (FR)<input class="pk-pfr" value="${esc(pk.price_fr)}"></label>
+        <label class="fld">Alt Not (EN, örn: a month)<input class="pk-ten" value="${esc(pk.note_en || '')}"></label>
+        <label class="fld">Alt Not (FR, örn: par mois)<input class="pk-tfr" value="${esc(pk.note_fr || '')}"></label>
+        <label class="fld">İçerik (EN)<input class="pk-den" value="${esc(pk.desc_en)}"></label>
+        <label class="fld">İçerik (FR)<input class="pk-dfr" value="${esc(pk.desc_fr)}"></label>
+      </div>
+    </div>
+  `).join('');
+
+  $('sc-faqs').innerHTML = (CFG.faq || []).map((f, i) => `
+    <div class="card" style="background:var(--bg3)" data-fq="${i}">
+      <div class="top" style="margin-bottom:8px"><b>Soru #${i + 1}</b><button class="b sm no" data-rm-fq="${i}">Kaldır</button></div>
+      <div class="grid2">
+        <label class="fld">Soru (EN)<input class="fq-qen" value="${esc(f.q_en)}"></label>
+        <label class="fld">Soru (FR)<input class="fq-qfr" value="${esc(f.q_fr)}"></label>
+        <label class="fld">Cevap (EN)<textarea class="fq-aen" rows="2">${esc(f.a_en)}</textarea></label>
+        <label class="fld">Cevap (FR)<textarea class="fq-afr" rows="2">${esc(f.a_fr)}</textarea></label>
+      </div>
+    </div>
+  `).join('');
+}
+
+function collectSiteConfig() {
+  const packs = [...document.querySelectorAll('#sc-packs [data-pk]')].map((el, i) => ({
+    name_en: el.querySelector('.pk-nen').value, name_fr: el.querySelector('.pk-nfr').value,
+    price_en: el.querySelector('.pk-pen').value, price_fr: el.querySelector('.pk-pfr').value,
+    note_en: el.querySelector('.pk-ten').value, note_fr: el.querySelector('.pk-tfr').value,
+    desc_en: el.querySelector('.pk-den').value, desc_fr: el.querySelector('.pk-dfr').value,
+    service: (CFG.packs[i] && CFG.packs[i].service) || 0,
+  }));
+  const faq = [...document.querySelectorAll('#sc-faqs [data-fq]')].map(el => ({
+    q_en: el.querySelector('.fq-qen').value, q_fr: el.querySelector('.fq-qfr').value,
+    a_en: el.querySelector('.fq-aen').value, a_fr: el.querySelector('.fq-afr').value,
+  }));
+  return {
+    hero_title_en: $('sc-hten').value, hero_title_fr: $('sc-htfr').value,
+    hero_lead_en: $('sc-hlen').value, hero_lead_fr: $('sc-hlfr').value,
+    email: $('sc-email').value, phone: $('sc-phone').value, phone_href: $('sc-phref').value,
+    packs, faq,
+  };
+}
+
+$('sc-add-pack').onclick = () => { CFG = collectSiteConfig(); CFG.packs.push({ name_en:'', name_fr:'', price_en:'', price_fr:'', note_en:'', note_fr:'', desc_en:'', desc_fr:'', service:0 }); renderSiteConfig(); };
+$('sc-add-faq').onclick = () => { CFG = collectSiteConfig(); CFG.faq.push({ q_en:'', q_fr:'', a_en:'', a_fr:'' }); renderSiteConfig(); };
+$('sc-packs').addEventListener('click', e => { if (e.target.dataset.rmPk !== undefined) { CFG = collectSiteConfig(); CFG.packs.splice(+e.target.dataset.rmPk, 1); renderSiteConfig(); } });
+$('sc-faqs').addEventListener('click', e => { if (e.target.dataset.rmFq !== undefined) { CFG = collectSiteConfig(); CFG.faq.splice(+e.target.dataset.rmFq, 1); renderSiteConfig(); } });
+
+async function loadSiteConfig() {
+  try { CFG = await api('/admin/api/site-config'); renderSiteConfig(); } catch (err) { toast(err.message, true); }
+}
+$('sc-save').onclick = async () => {
+  try {
+    const r = await api('/admin/api/site-config', { method: 'POST', json: collectSiteConfig() });
+    CFG = r.config; renderSiteConfig(); toast('Ana sayfa ayarları & fiyatlar canlıya kaydedildi!');
+  } catch (err) { toast(err.message, true); }
+};
+
+/* ---------- Boot ---------- */
+(async () => {
+  const hash = location.hash.replace('#', '');
+  if (['photos','films','blog','site','bookings'].includes(hash)) openTab(hash);
+  try {
+    const [p, b] = await Promise.all([api('/admin/api/portfolio'), api('/admin/api/blog')]);
+    PORT = p; BLOG = b.posts || [];
+    renderPhotos(); renderFilms(); renderProjects(); renderBlog();
+  } catch (err) { toast(err.message, true); }
+})();
+</script>
+</body>
+</html>

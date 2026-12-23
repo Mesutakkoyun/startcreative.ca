@@ -5,7 +5,7 @@
 <title>Start Creative: Photo, film and production in Ottawa, Gatineau, Montréal and Toronto</title>
 <meta name="description" content="Start Creative: commercial photography, cinematic video and full production in Ottawa, Gatineau, Montréal and Toronto.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/three@0.170.0/ 'sha256-KaCQ16LwBe52fn5WK6NPUo6A+7xz3Ys9Aot3mqsPXd4=' 'sha256-0Lwe2c0tLR0wD9M5tlNkwwDnbvMA4Us3+UoVPKhWi84=' 'sha256-5tZdAQX3OpjaeEQLVexnqx72oK2UgQAHBFmWT3dNwRY='; style-src https://fonts.googleapis.com/css2 'sha256-Dy5Hji/Lqy1bscJIwJHcDOANIjca/dMdip8R8d7sp4I='; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/three@0.170.0/ 'sha256-KaCQ16LwBe52fn5WK6NPUo6A+7xz3Ys9Aot3mqsPXd4=' 'sha256-fZUbciHK8aQ4EelOxKlE+XKovIZ84PDJbzVfTqBmy0E=' 'sha256-5tZdAQX3OpjaeEQLVexnqx72oK2UgQAHBFmWT3dNwRY='; style-src https://fonts.googleapis.com/css2 'sha256-Dy5Hji/Lqy1bscJIwJHcDOANIjca/dMdip8R8d7sp4I='; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://startcreative.ca/">
@@ -322,17 +322,18 @@ const PROJECTS=[
  ['Sezen Aksu',['One concert, from the back row to the edge of the stage.','Un concert, du dernier rang jusqu’au bord de la scène.'],'se1','se5 se4 se6|se2 se3','n'],
  [['Still life','Nature morte'],['Packaging campaigns, and food lit like a painting.','Des campagnes d’emballage, et une cuisine éclairée comme une toile.'],'st1','st2 st3 st4 st7|st5 st6','a'],
  ['Nomad',['Documentary work across Anatolia and along the Bosphorus.','Un travail documentaire à travers l’Anatolie et le long du Bosphore.'],'no1','no2 no3|no7 no9 no5','p']];
-const PACKS=[ // from the studio's own 2026 price guide: name, price, note, contents, service in the form
+let PACKS=[ // from the studio's own 2026 price guide: name, price, note, contents, service in the form
  [['Half-day shoot','Demi-journée'],['$1,200 to $1,800','1 200 $ à 1 800 $'],'',['20 to 30 edited photographs and 2 vertical videos','De 20 à 30 photos retouchées et 2 vidéos verticales'],0],
  [['Film and photo day','Journée film et photo'],['$2,800 to $4,500','2 800 $ à 4 500 $'],'',['A brand film of 60 to 90 seconds, 5 social cuts and 40 photographs','Un film de marque de 60 à 90 secondes, 5 versions pour les réseaux et 40 photos'],2],
  [['Monthly content','Contenu mensuel'],['$2,200 to $3,800','2 200 $ à 3 800 $'],['a month','par mois'],['One shoot a month: 8 to 12 reels, 20 photographs and a visual plan','Un tournage par mois : 8 à 12 reels, 20 photos et un plan visuel'],2],
  [['Full event coverage','Événement complet'],['$3,000 to $5,500','3 000 $ à 5 500 $'],'',['A highlight film and the full set of edited photographs','Un film des temps forts et toutes les photos retouchées'],2]];
-const FAQ=[
+let FAQ=[
  [['How fast do we get the files?','Quand reçoit-on les fichiers ?'],['Usually 7 to 10 business days after the shoot. For launches and live events, previews can be ready in 48 hours.','En général de 7 à 10 jours ouvrables après le tournage. Pour un lancement ou un événement, un aperçu peut être prêt en 48 heures.']],
  [['How does payment work?','Comment se fait le paiement ?'],['Half when you book, which holds the date, and half when we deliver.','La moitié à la réservation, pour garder la date, et l’autre moitié à la livraison.']],
  [['Can you deliver in English and French?','Livrez-vous en français et en anglais ?'],['Yes. On-screen text, subtitles and voiceover can be produced in both, so one shoot covers both audiences.','Oui. Textes à l’écran, sous-titres et voix hors champ peuvent être produits dans les deux langues : un seul tournage suffit.']],
  [['Do you travel?','Vous déplacez-vous ?'],['Yes. We shoot regularly in Gatineau, Montréal and Toronto, and travel across Canada and abroad.','Oui. Nous tournons régulièrement à Gatineau, Montréal et Toronto, et partout au Canada ou à l’étranger.']],
  [['What do you need for a quote?','Que faut-il pour une soumission ?'],['Your launch date, where the images will be used, the languages you need, and two or three examples you like.','Votre date de lancement, où seront utilisées les images, les langues voulues et deux ou trois exemples que vous aimez.']]];
+const SITE={hero:['Make them|look twice','Attirez tous|les regards'],lead:['Start Creative films and photographs companies, hotels, artists and events in Ottawa, Gatineau, Montréal and Toronto.','Start Creative filme et photographie entreprises, hôtels, artistes et événements à Ottawa, Gatineau, Montréal et Toronto.'],email:'info@startcreative.ca',phone:'(437) 231-1277',phone_href:'+14372311277'};
 const GUIDES=[
  {url:'/blog/commercial-video-production-cost-ottawa-2026/',cover:'/media/portfolio/thumb/040-fashion-10-hero-040-fin-portfolio-temper-1.webp',category:['Pricing guide','Guide des prix'],mins:7,title:['What a commercial video costs in Ottawa, Gatineau and Montréal in 2026','Combien coûte une vidéo commerciale à Ottawa, Gatineau et Montréal en 2026'],excerpt:['Price ranges in Canadian dollars for a half-day shoot, a full commercial and monthly content.','Fourchettes de prix en dollars canadiens pour une demi-journée, une publicité complète et du contenu mensuel.']},
  {url:'/blog/fashion-lookbook-campaign-production-montreal-toronto/',cover:'/media/portfolio/thumb/006-fashion-10-hero-006-fin-afffair-final-mg-1920.webp',category:['Fashion','Mode'],mins:6,title:['Inside a fashion lookbook and campaign film','Dans les coulisses d’un lookbook et d’un film de mode'],excerpt:['How we direct editorial lookbooks and runway films with one cohesive crew.','Comment nous réalisons lookbooks et films de défilé avec une seule équipe.']},
@@ -383,8 +384,20 @@ const PAGES={
 home:()=>`
 <section class="open1" data-g="b"><div class="pic"><video id="hero" src="/img/v4/hero.mp4" poster="/img/v4/hero.jpg" muted loop playsinline preload="auto"${calm?'':' data-auto'} aria-label="${t(['Moments from our films','Extraits de nos films'])}"></video></div>
 <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><div class="vf-meta"><span class="vf-rec">24 FPS · 2.39:1</span><span>OTTAWA · GATINEAU · MONTRÉAL · TORONTO</span></div></div>
+<<<<<<< HEAD
 <div class="over">${lines(['Make them|look twice','Attirez tous|les regards'])}<div class="foot"><p class="lead">${t(['Start Creative films and photographs companies, hotels, artists and events in Ottawa, Gatineau, Montréal and Toronto.','Start Creative filme et photographie entreprises, hôtels, artistes et événements à Ottawa, Gatineau, Montréal et Toronto.'])}</p><div class="row">${cta()}<button class="line" data-cine>${t(['Watch the showreel','Voir la bande démo'])}</button></div></div></div></section>
 <section class="wall trio" aria-label="${t(['What we do','Ce que nous faisons'])}">${[['photography','fa5',['Photography','Photographie'],['Products, people and places','Produits, visages et lieux']],['film','c-sidar',['Film','Film'],['Brand films and music videos','Films de marque et vidéoclips']],['production','c-set',['Production','Production'],['Crew, locations and schedule','Équipe, lieux et horaire']]].map((x,i)=>`<a href="#${x[0]}"><span class="pic" aria-hidden="true">${media(x[1],i?'(max-width:860px) 100vw, 58vw':'(max-width:860px) 100vw, 42vw').replace(/alt="[^"]*"/,'alt=""')}</span><span class="tx"><b>${t(x[2])}</b><span>${t(x[3])}</span></span></a>`).join('')}</section>
+=======
+<div class="over">${lines(SITE.hero)}<div class="foot"><p class="lead">${esc(t(SITE.lead))}</p><div class="row">${cta()}<button class="line" data-cine>${t(['Watch the showreel','Voir la bande démo'])}</button></div></div></div></section>
+<section class="wall p tell"><p>${t([
+ 'We <a href="#photography">photograph</a> products, people and places, <a href="#film">film</a> the stories behind them and <a href="#production">produce</a> the whole shoot, so you only make one call.',
+ 'Nous <a href="#photography">photographions</a> produits, visages et lieux, <a href="#film">filmons</a> leur histoire et <a href="#production">produisons</a> tout le tournage. Vous ne faites qu’un appel.'])}</p>
+<div class="tell-grid">${[
+ ['01','#photography','ho7',['Photography','Photographie'],['Products, portraits, hotels and fashion lookbooks.','Produits, portraits, hôtels et lookbooks mode.']],
+ ['02','#film','c-oud',['Film','Film'],['Brand films, commercials, music videos and reels.','Films de marque, publicités, vidéoclips et reels.']],
+ ['03','#production','c-set',['Production','Production'],['Concept, crew, locations and delivery in one call.','Concept, équipe, lieux et livraison en un seul appel.']]
+].map(c=>`<a class="tell-card" href="${c[1]}"><div class="pic">${media(c[2],'(max-width:640px) 96vw, (max-width:1024px) 48vw, 31vw')}</div><div class="tell-meta"><small>${c[0]}</small><b>${t(c[3])}<i>→</i></b><span>${t(c[4])}</span></div></a>`).join('')}</div></section>
+>>>>>>> f4c2f92 (Add Full Studio Admin Panel (Photos/WebP, Films, Blog/AI, Live Site Config))
 <section class="wall n strip" id="strip"><div class="hold"><div class="track"><h2>${t(['Work that holds the room','Des images qui captent la salle'])}</h2>
 ${STRIP.map(x=>`<a href="#work${x[3]?'/'+x[3]:''}"><div class="pic" data-h="${x[1]}vh" data-a="${x[2]}">${media(x[0],'60vw')}</div><span class="cap"><b>${t(x[4])}</b><i>${t(x[5])}</i></span></a>`).join('')}
 <a class="end" href="#work">${t(['See all six projects','Voir les six projets'])}</a></div></div></section>
@@ -434,7 +447,7 @@ book:()=>`
 <div class="w send"><button class="btn">${t(['Write the email','Préparer le courriel'])}</button><a class="line" href="https://startcreative.ca/booking/">${t(['Pick a time online','Choisir une heure en ligne'])}</a></div>
 <p class="w" id="said" aria-live="polite">${t(['The button opens your email app with everything filled in. We reply within one business day.','Le bouton ouvre votre application de courriel, tout est déjà rempli. Réponse en un jour ouvrable.'])}</p></form></section>`};
 /* ---------- Router and page controls ---------- */
-const UI={page:'home',part:-1,need:0,subj:0,fmt:0,key:.3,mx:0,my:0,moved:0,form,stage:null,posts:null};
+const UI={page:'home',part:-1,need:0,subj:0,fmt:0,key:.3,mx:0,my:0,moved:0,form,stage:null,posts:null,cfgLoaded:0};
 const OLD={contact:'book'}; // links from the older pages: /#contact
 const TITLE={home:['Photo, film and production in Ottawa, Gatineau, Montréal and Toronto','Photo, film et production à Ottawa, Gatineau, Montréal et Toronto'],photography:['Photography','Photographie'],film:['Film','Film'],production:['Production','Production'],work:['Work','Réalisations'],book:['Book a shoot','Réserver un tournage']};
 const route=()=>{let h=location.hash.slice(1).split('/')[0];if(Object.hasOwn(OLD,h))h=OLD[h];return Object.hasOwn(PAGES,h)?h:'home'}; // own keys only: #constructor must not match
@@ -448,8 +461,22 @@ function draw(){
   $('#menu').textContent='Menu';
   $('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}"${n[0]==UI.page?' aria-current="page"':''}>${t(n[1])}</a>`).join('')+`<a href="/blog/">${t(['Blog','Blogue'])}</a><button class="lang" id="lang" aria-label="${L?'Switch to English':'Passer au français'}">${L?'EN':'FR'}</button><a class="btn" href="#book">${t(BOOK)}</a>`;
   $('#main').innerHTML=PAGES[UI.page]();
-  $('#foot').innerHTML=`<div class="cols"><div><a class="brand" href="#home">Start Creative</a><p class="tagline">${t(['Commercial photography, film and full production across Ottawa, Gatineau, Montréal and Toronto.','Photographie commerciale, film et production complète à Ottawa, Gatineau, Montréal et Toronto.'])}</p></div><div class="fcol"><a href="mailto:info@startcreative.ca">info@startcreative.ca</a><a href="tel:+14372311277">(437) 231-1277</a><a href="https://startcreative.ca/booking/">${t(['Pick a time online','Choisir une heure en ligne'])}</a></div><div class="fcol"><a href="https://startcreative.ca/projects/">${t(['Full portfolio','Portfolio complet'])}</a><a href="https://startcreative.ca/blog/">${t(['Blog & guides','Blogue et guides'])}</a><a href="https://www.youtube.com/@MesutAkkoyun1" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://vimeo.com/mesutakkoyun" target="_blank" rel="noopener noreferrer">Vimeo</a></div></div><div class="fbot"><span>© ${new Date().getFullYear()} Start Creative</span><span>Ottawa · Gatineau · Montréal · Toronto</span></div>`;
-  UI.fmt=0;UI.part=-1;UI.key=.3;$('#prints').innerHTML='';watch();fit();grow();loadJournal();
+  $('#foot').innerHTML=`<div class="cols"><div><a class="brand" href="#home">Start Creative</a><p class="tagline">${t(['Commercial photography, film and full production across Ottawa, Gatineau, Montréal and Toronto.','Photographie commerciale, film et production complète à Ottawa, Gatineau, Montréal et Toronto.'])}</p></div><div class="fcol"><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a><a href="tel:${esc(SITE.phone_href)}">${esc(SITE.phone)}</a><a href="https://startcreative.ca/booking/">${t(['Pick a time online','Choisir une heure en ligne'])}</a></div><div class="fcol"><a href="https://startcreative.ca/projects/">${t(['Full portfolio','Portfolio complet'])}</a><a href="https://startcreative.ca/blog/">${t(['Blog & guides','Blogue et guides'])}</a><a href="https://www.youtube.com/@MesutAkkoyun1" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://vimeo.com/mesutakkoyun" target="_blank" rel="noopener noreferrer">Vimeo</a></div></div><div class="fbot"><span>© ${new Date().getFullYear()} Start Creative</span><span>Ottawa · Gatineau · Montréal · Toronto</span></div>`;
+  UI.fmt=0;UI.part=-1;UI.key=.3;$('#prints').innerHTML='';watch();fit();grow();loadJournal();loadConfig();
+}
+function loadConfig(){
+  if(UI.cfgLoaded)return; UI.cfgLoaded=1;
+  fetch('/media/site-config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(c=>{
+    if(!c||typeof c!=='object'||!Object.keys(c).length)return;
+    if(c.hero_title_en)SITE.hero=[esc(c.hero_title_en),esc(c.hero_title_fr||c.hero_title_en)];
+    if(c.hero_lead_en)SITE.lead=[c.hero_lead_en,c.hero_lead_fr||c.hero_lead_en];
+    if(c.email)SITE.email=c.email;
+    if(c.phone)SITE.phone=c.phone;
+    if(c.phone_href)SITE.phone_href=c.phone_href;
+    if(Array.isArray(c.packs)&&c.packs.length)PACKS=c.packs.map(p=>[[esc(p.name_en),esc(p.name_fr||p.name_en)],[esc(p.price_en),esc(p.price_fr||p.price_en)],p.note_en?[esc(p.note_en),esc(p.note_fr||p.note_en)]:'',[esc(p.desc_en),esc(p.desc_fr||p.desc_en)],+p.service||0]);
+    if(Array.isArray(c.faq)&&c.faq.length)FAQ=c.faq.map(f=>[[esc(f.q_en),esc(f.q_fr||f.q_en)],[esc(f.a_en),esc(f.a_fr||f.a_en)]]);
+    const y=scrollY; draw(); scrollTo(0,y);
+  }).catch(()=>{});
 }
 function loadJournal(){
   if(UI.page!='home')return;
