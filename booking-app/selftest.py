@@ -7,7 +7,7 @@ import time
 import urllib.parse
 
 os.environ.update(DATA_DIR=tempfile.mkdtemp(), MEDIA_DIR=tempfile.mkdtemp(), BASE_PATH="/booking", SESSION_SECRET="selftest",
-                  PUBLIC_URL="https://startcreative.ca/booking", ADMIN_PASSWORD="selftest-pw", NTFY_TOPIC="", TELEGRAM_BOT_TOKEN="", SMTP_HOST="",
+                  PUBLIC_URL="https://startcreative.ca/booking", ADMIN_USERNAME="selftest-user", ADMIN_PASSWORD="selftest-pw", NTFY_TOPIC="", TELEGRAM_BOT_TOKEN="", SMTP_HOST="",
                   TOTP_DISABLE="", WORK_DAYS="0,1,2,3,4,5", WORK_START="9", WORK_END="19", MAX_DAYS_AHEAD="120", MIN_NOTICE_HOURS="24")
 from app import auth, main  # noqa: E402
 
@@ -54,8 +54,10 @@ async def call(method, path, form=None, cookie="", host="startcreative.ca", ip="
     return out["status"], h, out["body"].decode(), (cookies[-1].split(";")[0] if cookies else cookie), cookies
 
 
-async def login(pw="selftest-pw", code="", ip="203.0.113.1"):
-    return await call("POST", "/booking/admin/login", {"password": pw, "code": code}, ip=ip)
+async def login(pw="selftest-pw", code="", ip="203.0.113.1", user="selftest-user"):
+    _, _, page, ck, _ = await call("GET", "/booking/admin/login", ip=ip)
+    csrf = re.search(r'name="csrf" value="([0-9a-f]+)"', page)[1]
+    return await call("POST", "/booking/admin/login", {"username": user, "password": pw, "code": code, "csrf": csrf}, cookie=ck, ip=ip)
 
 
 async def run():
@@ -88,7 +90,9 @@ async def run():
     for path in (f"/booking/api/month?month={d:%Y-%m}", f"/booking/api/slots?day={d}"):
         s, _, b, *_ = await call("GET", path)
         assert s == 200 and "test@example.com" not in b and "alert" not in b, path
-    # the right password still opens the panel, and the markup stays text
+    # wrong username with right password is rejected
+    assert (await login(user="wrong-user", ip="203.0.113.9"))[1]["location"].endswith("err=1")
+    # the right username + password still opens the panel, and the markup stays text
     s, h, _, ck, raw = await login()
     assert h["location"] == "/booking/admin", h
     assert all(x in raw[-1].lower() for x in ("httponly", "secure", "samesite=lax", "max-age=43200")), raw
