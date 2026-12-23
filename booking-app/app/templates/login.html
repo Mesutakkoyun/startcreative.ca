@@ -2,9 +2,11 @@
 <body><div class="wrap narrow">
 <div class="brand-row"><h1>Start Creative</h1><span class="pill">Stüdyo Paneli</span></div>
 <p class="mute gap">Portfolyo, blog, site içeriği ve randevu yönetimi.</p>
-{% if no_password %}<p class="mute gap">ADMIN_PASSWORD tanımlı değil. Coolify'da ortam değişkeni olarak ekle ve yeniden başlat.</p>{% endif %}
+{% if no_password %}<p class="mute gap">ADMIN_USERNAME ve ADMIN_PASSWORD Coolify'da tanımlı değil. Ekleyip yeniden başlat.</p>{% endif %}
 {% if err %}<p class="errline gap">{{ err }}</p>{% endif %}
 <form method="post" action="{{ u('/admin/login') }}" class="card stack gap">
-<label class="fld">Yönetici Şifresi<input type="password" name="password" placeholder="Şifre" autocomplete="current-password" required autofocus></label>
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label class="fld">Kullanıcı Adı<input type="text" name="username" placeholder="Kullanıcı adı" autocomplete="username" required autofocus></label>
+<label class="fld">Şifre<input type="password" name="password" placeholder="Şifre" autocomplete="current-password" required></label>
 {% if totp %}<label class="fld">Doğrulama kodu<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="6 haneli kod" required></label>{% endif %}
 <button class="b gold">Panele Gir</button></form></div></body></html>

@@ -44,6 +44,7 @@ if BASE and not BASE.startswith("/"):
     BASE = "/" + BASE
 PUBLIC_URL = env("PUBLIC_URL", "http://localhost:8000").rstrip("/")
 TZ = ZoneInfo(env("TIMEZONE", "America/Toronto"))
+ADMIN_USERNAME = env("ADMIN_USERNAME")
 ADMIN_PASSWORD = env("ADMIN_PASSWORD")
 # no guessable fallback: without a configured secret, sessions simply end at restart
 SESSION_SECRET = env("SESSION_SECRET") or secrets.token_hex(32)
@@ -600,18 +601,26 @@ LOGIN_ERRORS = {"1": "Giriş bilgileri yanlış.", "2": "Çok fazla deneme. 15 d
 
 @app.get("/admin/login", response_class=HTMLResponse)
 def login_page(req: Request, err: str = ""):
-    return render(req, "login.html", err=LOGIN_ERRORS.get(err, ""), no_password=not ADMIN_PASSWORD, totp=bool(totp_secret()))
+    return render(
+        req, "login.html",
+        err=LOGIN_ERRORS.get(err, ""),
+        no_password=not (ADMIN_USERNAME and ADMIN_PASSWORD),
+        totp=bool(totp_secret()),
+        csrf=csrf_token(req),
+    )
 
 
 @app.post("/admin/login")
-async def login(req: Request, password: str = Form(""), code: str = Form("")):
+async def login(req: Request, username: str = Form(""), password: str = Form(""), code: str = Form(""), csrf: str = Form("")):
     ip = client_ip(req)
-    if not _allowed_origin(req):
+    if not check_csrf(req, csrf):
         return RedirectResponse(u("/admin/login?err=1"), 303)
     if logins.blocked(ip):
         log.warning("admin login refused, too many attempts from %s", ip)
         return RedirectResponse(u("/admin/login?err=2"), 303)
-    ok = bool(ADMIN_PASSWORD) and hmac.compare_digest(password.encode(), ADMIN_PASSWORD.encode())
+    u_ok = bool(ADMIN_USERNAME) and hmac.compare_digest(username.strip().encode(), ADMIN_USERNAME.encode())
+    p_ok = bool(ADMIN_PASSWORD) and hmac.compare_digest(password.encode(), ADMIN_PASSWORD.encode())
+    ok = u_ok and p_ok
     secret = totp_secret()
     if ok and secret:
         ok = use_code(secret, code)
@@ -620,6 +629,7 @@ async def login(req: Request, password: str = Form(""), code: str = Form("")):
         log.info("admin login ok from %s", ip)
         req.session.clear()
         req.session["admin"] = True
+        req.session["user"] = ADMIN_USERNAME
         req.session["epoch"] = session_epoch()
         req.session["csrf"] = secrets.token_hex(32)
         return RedirectResponse(u("/admin"), 303)
