@@ -5,7 +5,7 @@
 <title>Start Creative: Photo, film and production in Ottawa, Gatineau, Montréal and Toronto</title>
 <meta name="description" content="Start Creative: commercial photography, cinematic video and full production in Ottawa, Gatineau, Montréal and Toronto.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/three@0.170.0/ 'sha256-KaCQ16LwBe52fn5WK6NPUo6A+7xz3Ys9Aot3mqsPXd4=' 'sha256-TiKBvDqLEzxvP19osw1Q/io1rAp2WF+SGQkWba9zjsQ=' 'sha256-5tZdAQX3OpjaeEQLVexnqx72oK2UgQAHBFmWT3dNwRY='; style-src https://fonts.googleapis.com/css2 'sha256-Dy5Hji/Lqy1bscJIwJHcDOANIjca/dMdip8R8d7sp4I='; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/three@0.170.0/ 'sha256-KaCQ16LwBe52fn5WK6NPUo6A+7xz3Ys9Aot3mqsPXd4=' 'sha256-iXcAibIhhDFQFvw25vtwN9Lp650vCz7bm6iysszJXUc=' 'sha256-5tZdAQX3OpjaeEQLVexnqx72oK2UgQAHBFmWT3dNwRY='; style-src https://fonts.googleapis.com/css2 'sha256-Dy5Hji/Lqy1bscJIwJHcDOANIjca/dMdip8R8d7sp4I='; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://startcreative.ca/">
@@ -354,14 +354,14 @@ const PHOTO={ // key: width over height, what it shows
  lb3:[.666,'Avant-garde bronze tunic and pleated cape editorial','Éditorial studio tunique bronze et cape plissée','001-fashion-10-hero-001-fin-100eos5d-mg-6466'],
  lb4:[.666,'Billowing sheer black coat studio editorial in motion','Manteau noir vaporeux en mouvement en studio','003-fashion-10-hero-003-fin-100eos5d-mg-6578'],
  lb5:[1.5,'Fashion Week runway walk in black leather dress','Défilé Fashion Week en robe de cuir noir','023-fashion-10-hero-023-fin-murat-aytulum-eq0c2179'],
- lb6:[1.5,'Three-model denim campaign in smoky backlit loft','Campagne denim à trois mannequins dans un loft enfumé','053-fashion-10-hero-053-raw-temper-backstage-eq0c1759'],
+ lb6:[1.778,'Temper Denim editorial seated portrait beside sunlit factory window','Portrait éditorial Temper Denim près d’une fenêtre d’atelier','master-temper-seated-portrait'],
  lb7:[1.5,'Tailored menswear suit on dramatic sunlit colonnade','Costume sur mesure dans une colonnade ensoleillée','029-fashion-10-hero-029-fin-portfolio-eq0c0650-1'],
  br1:[1.789,'Sweeping ivory bridal gown across gilded palace stairs','Robe de mariée ivoire sur un escalier de palais doré','039-fashion-10-hero-039-fin-portfolio-relactive-gelinlik-2'],
  br2:[1.778,'High-angle bridal editorial ascending ornate palace staircase','Éditorial mariage en plongée dans un escalier de palais','036-fashion-10-hero-036-fin-portfolio-eq0c5677-ogesini-akilli-nesne-ol'],
- br3:[.666,'Grand palace ballroom bridal portrait under chandeliers','Portrait de mariée sous les lustres d’une salle de bal','042-fashion-10-hero-042-raw-100eos5d-eq0c5600'],
- br4:[.666,'Ethereal backlit bridal silhouette in tall ornate window','Silhouette de mariée à contre-jour devant une grande fenêtre','043-fashion-10-hero-043-raw-100eos5d-eq0c5643'],
- br5:[1.5,'Couture bridal gown fanned on red carpeted palace stairs','Robe de mariée haute couture déployée sur un escalier royal','044-fashion-10-hero-044-raw-100eos5d-eq0c5668'],
- br6:[1.5,'Sweeping profile of bride descending golden palace staircase','Profil de mariée descendant un escalier doré de palais','045-fashion-10-hero-045-raw-100eos5d-eq0c5680']};
+ br3:[1.543,'Bosphorus balcony lace couture bridal portrait','Portrait de mariée en dentelle sur un balcon du Bosphore','master-bridal-bosphorus-balcony'],
+ br4:[.666,'Grand palace chandelier full-length bridal couture portrait','Portrait de mariée en pied sous les lustres d’un palais','master-bridal-palace-chandelier'],
+ br5:[1.543,'Golden-hour luxury bridal and tuxedo editorial tableau','Tableau éditorial mariage et smoking à l’heure dorée','master-bridal-lawn-editorial'],
+ br6:[.696,'Ivory shawl-collar tuxedo portrait beside resort pool','Smoking ivoire au bord de la piscine','master-menswear-ivory-poolside']};
 const alt=k=>PHOTO[k][1+L];
 const srcSmall=k=>PHOTO[k][3]?`/media/portfolio/thumb/${PHOTO[k][3]}.webp`:`/img/v4/${k}-s.jpg`;
 const srcFull=k=>PHOTO[k][3]?`/media/portfolio/full/${PHOTO[k][3]}.webp`:`/img/v4/${k}.jpg`;
@@ -403,7 +403,7 @@ photography:()=>`
 <section class="live studio" data-g="p"><div class="back">${lines(['Move the light','Bougez la lumière'])}</div><div class="over"><p class="lead">${t(['This studio works. Slide the softbox around the set, take the picture and keep the print.','Ce studio fonctionne. Déplacez la boîte à lumière, prenez la photo et gardez le tirage.'])}</p>
 <label for="key">${t(['Softbox position','Position de la lumière'])}<input type="range" id="key" min="0" max="100" value="30"></label><button class="btn" id="shutter">${t(['Take the photo','Prendre la photo'])}</button></div></section>
 <section class="wall n"><div class="say"><h2>${t(['What we photograph','Ce qu’on photographie'])}</h2><p class="lead" id="subjsay" aria-live="polite">${t(SUBJECTS[UI.subj][1])}</p></div>
-<div class="seg">${SUBJECTS.map((s,i)=>`<button data-subj="${i}" aria-pressed="${i==UI.subj}">${t(s[0])}</button>`).join('')}</div><div id="subj" class="wide">${rows(SUBJECTS[UI.subj][2])}</div><div class="arch-more"><a class="line" href="/projects/?cat=fashion">${t(['Explore all 284 photographs in full portfolio →','Explorer les 284 photos dans le portfolio complet →'])}</a></div></section>
+<div class="seg">${SUBJECTS.map((s,i)=>`<button data-subj="${i}" aria-pressed="${i==UI.subj}">${t(s[0])}</button>`).join('')}</div><div id="subj" class="wide">${rows(SUBJECTS[UI.subj][2])}</div><div class="arch-more"><a class="line" href="/projects/?cat=fashion">${t(['Explore full curated portfolio →','Explorer tout le portfolio →'])}</a></div></section>
 ${last('fa4',['Put your product under our lights','Votre produit sous nos lumières'],'film',['See the films','Voir les films'])}`,
 
 film:()=>`
