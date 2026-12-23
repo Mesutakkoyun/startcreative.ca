@@ -5,6 +5,7 @@ booking request. Requests are saved as "pending" and Arthur is notified.
 Admin panel (Turkish): confirm / decline / cancel requests, block days,
 calendar feed (.ics) for confirmed bookings.
 """
+import asyncio
 import hashlib
 import hmac
 import json
@@ -28,7 +29,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Red
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
 
-from . import cms
+from . import auth, cms
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("booking")
@@ -46,6 +47,8 @@ TZ = ZoneInfo(env("TIMEZONE", "America/Toronto"))
 ADMIN_PASSWORD = env("ADMIN_PASSWORD")
 # no guessable fallback: without a configured secret, sessions simply end at restart
 SESSION_SECRET = env("SESSION_SECRET") or secrets.token_hex(32)
+SESSION_HOURS = 12
+TOTP_OFF = env("TOTP_DISABLE") in ("1", "true", "yes")  # way back in if the phone is lost
 MAX_BODY = 32 * 1024  # bytes; the largest real public form is a booking with 2000 characters of notes
 MAX_ADMIN_JSON = 1024 * 1024  # 1 MB for authenticated admin blog/config edits
 MAX_UPLOAD_BODY = 60 * 1024 * 1024  # 60 MB for authenticated multi-photo uploads
@@ -280,7 +283,7 @@ app.add_middleware(
     SessionMiddleware,
     secret_key=SESSION_SECRET,
     session_cookie="scbook",
-    max_age=14 * 24 * 3600,
+    max_age=SESSION_HOURS * 3600,
     https_only=PUBLIC_URL.startswith("https"),
     same_site="lax",
 )
@@ -303,10 +306,6 @@ class StripBasePath:
 
 
 SECURITY = [(k.encode(), v.encode()) for k, v in {
-    "content-security-policy": (
-        "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; "
-        "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self'; "
-        "form-action 'self'; base-uri 'none'; frame-ancestors 'none'"),
     "x-frame-options": "DENY",
     "x-content-type-options": "nosniff",
     "referrer-policy": "strict-origin-when-cross-origin",
@@ -314,6 +313,21 @@ SECURITY = [(k.encode(), v.encode()) for k, v in {
     "cross-origin-opener-policy": "same-origin",
     "strict-transport-security": "max-age=31536000; includeSubDomains",
 }.items()]
+
+
+def csp(nonce, admin=False):
+    """Only this answer's own <script> and <style> blocks may run. The admin page also keeps its small style="" bits."""
+    return (
+        f"default-src 'none'; script-src 'nonce-{nonce}'; style-src 'nonce-{nonce}' https://fonts.googleapis.com; "
+        + ("style-src-attr 'unsafe-inline'; " if admin else "")
+        + "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self'; "
+        "form-action 'self'; base-uri 'none'; frame-ancestors 'none'").encode()
+
+
+def other_host(scope):
+    """True when the page was asked for under www. or the server's temporary address instead of the real one."""
+    host = dict(scope["headers"]).get(b"host", b"").decode("latin-1").lower().split(":")[0]
+    return PUBLIC_URL.startswith("https://") and (host.startswith("www.") or host.endswith(".sslip.io"))
 
 
 class Guard:
@@ -327,11 +341,19 @@ class Guard:
             return await self.inner(scope, receive, send)
         rel = scope.get("path", "").removeprefix(BASE)
         private = rel.startswith(("/admin", "/calendar.ics"))
+        nonce = secrets.token_urlsafe(18)
+        scope = {**scope, "csp_nonce": nonce}
+        headers = [*SECURITY, (b"content-security-policy", csp(nonce, admin=rel.rstrip("/") == "/admin"))]
 
         async def out(m):
             if m["type"] == "http.response.start":
-                m = {**m, "headers": [*m.get("headers", []), *SECURITY, *([(b"cache-control", b"no-store")] if private else [])]}
+                m = {**m, "headers": [*m.get("headers", []), *headers, *([(b"cache-control", b"no-store")] if private else [])]}
             await send(m)
+
+        if scope["method"] in ("GET", "HEAD") and other_host(scope):
+            q = scope.get("query_string", b"").decode("latin-1")
+            to = PUBLIC_URL + urllib.parse.quote(rel or "/") + (f"?{q}" if q else "")
+            return await RedirectResponse(to, 308)(scope, receive, out)
 
         if scope["method"] not in ("GET", "HEAD", "OPTIONS"):
             if rel == "/admin/api/photos/upload":
@@ -386,7 +408,7 @@ class Guard:
 
 asgi = Guard(StripBasePath(app))
 _rate = {}
-_login_fails = {}
+logins = auth.LoginGuard()
 
 
 def u(path):
@@ -441,7 +463,7 @@ def check_csrf(req: Request, token: str) -> bool:
 
 
 def render(req, name, **ctx):
-    ctx.update(request=req, u=u, base=BASE)
+    ctx.update(request=req, u=u, base=BASE, nonce=req.scope.get("csp_nonce", ""))
     return templates.TemplateResponse(req, name, ctx)
 
 
@@ -553,36 +575,115 @@ async def api_book(req: Request):
 # ---------------- admin ----------------
 
 
+def session_epoch():
+    return get_setting("session_epoch", "0")
+
+
 def is_admin(req):
-    return bool(req.session.get("admin"))
+    # the epoch changes at logout, so a copied cookie stops working too
+    return bool(req.session.get("admin")) and req.session.get("epoch") == session_epoch()
+
+
+def totp_secret():
+    return "" if TOTP_OFF else get_setting("totp_secret")
+
+
+def use_code(secret, code):
+    step = auth.check_code(secret, code, int(get_setting("totp_last", "0") or 0))
+    if step:
+        set_setting("totp_last", str(step))
+    return bool(step)
+
+
+LOGIN_ERRORS = {"1": "Giriş bilgileri yanlış.", "2": "Çok fazla deneme. 15 dakika sonra tekrar dene."}
 
 
 @app.get("/admin/login", response_class=HTMLResponse)
 def login_page(req: Request, err: str = ""):
-    return render(req, "login.html", err=err, no_password=not ADMIN_PASSWORD)
+    return render(req, "login.html", err=LOGIN_ERRORS.get(err, ""), no_password=not ADMIN_PASSWORD, totp=bool(totp_secret()))
 
 
 @app.post("/admin/login")
-def login(req: Request, password: str = Form("")):
+async def login(req: Request, password: str = Form(""), code: str = Form("")):
     ip = client_ip(req)
-    fails = recent(_login_fails, ip, 900)
-    if len(fails) >= 8:
-        return RedirectResponse(u("/admin/login?err=Çok fazla deneme, 15 dakika bekle."), 303)
-    if ADMIN_PASSWORD and hmac.compare_digest(password.encode(), ADMIN_PASSWORD.encode()):
+    if not _allowed_origin(req):
+        return RedirectResponse(u("/admin/login?err=1"), 303)
+    if logins.blocked(ip):
+        log.warning("admin login refused, too many attempts from %s", ip)
+        return RedirectResponse(u("/admin/login?err=2"), 303)
+    ok = bool(ADMIN_PASSWORD) and hmac.compare_digest(password.encode(), ADMIN_PASSWORD.encode())
+    secret = totp_secret()
+    if ok and secret:
+        ok = use_code(secret, code)
+    if ok:
+        logins.succeeded(ip)
+        log.info("admin login ok from %s", ip)
         req.session.clear()
         req.session["admin"] = True
+        req.session["epoch"] = session_epoch()
         req.session["csrf"] = secrets.token_hex(32)
         return RedirectResponse(u("/admin"), 303)
-    _login_fails[ip] = fails + [time.time()]
-    return RedirectResponse(u("/admin/login?err=Şifre yanlış."), 303)
+    log.warning("admin login failed from %s", ip)
+    if logins.failed(ip):
+        send_all("Admin login blocked", f"{ip} adresinden {auth.MAX_FAILS} yanlış giriş denemesi. 15 dakika kilitlendi.\n"
+                                        f"Sen değilsen şifreni değiştir.\nPanel: {PUBLIC_URL}/admin")
+    await asyncio.sleep(1)
+    return RedirectResponse(u("/admin/login?err=1"), 303)
 
 
 @app.post("/admin/logout")
 def logout(req: Request, csrf: str = Form("")):
     if not is_admin(req) or not check_csrf(req, csrf):
         return RedirectResponse(u("/admin/login"), 303)
+    set_setting("session_epoch", secrets.token_hex(8))
     req.session.clear()
     return RedirectResponse(u("/admin/login"), 303)
+
+
+TWOFA_MSG = {"on": "İki adımlı giriş açıldı.", "off": "İki adımlı giriş kapatıldı.", "bad": "Kod tutmadı. Uygulamadaki yeni kodu dene."}
+
+
+@app.get("/admin/2fa", response_class=HTMLResponse)
+def twofa(req: Request, m: str = ""):
+    if not is_admin(req):
+        return RedirectResponse(u("/admin/login"), 303)
+    enabled = bool(totp_secret())
+    pending = "" if enabled else req.session.get("totp_new", "")
+    return render(req, "twofa.html", enabled=enabled, secret=pending, msg=TWOFA_MSG.get(m, ""), csrf=csrf_token(req),
+                  link=auth.otpauth_url(pending, "booking") if pending else "")
+
+
+@app.post("/admin/2fa/start")
+def twofa_start(req: Request, csrf: str = Form("")):
+    if not is_admin(req) or not check_csrf(req, csrf):
+        return RedirectResponse(u("/admin/login"), 303)
+    if not totp_secret():
+        req.session["totp_new"] = auth.new_secret()
+    return RedirectResponse(u("/admin/2fa"), 303)
+
+
+@app.post("/admin/2fa/confirm")
+def twofa_confirm(req: Request, csrf: str = Form(""), code: str = Form("")):
+    if not is_admin(req) or not check_csrf(req, csrf):
+        return RedirectResponse(u("/admin/login"), 303)
+    new = req.session.get("totp_new", "")
+    if totp_secret() or not new or not use_code(new, code):
+        return RedirectResponse(u("/admin/2fa?m=bad"), 303)
+    set_setting("totp_secret", new)
+    req.session.pop("totp_new", None)
+    log.info("two-step login turned on")
+    return RedirectResponse(u("/admin/2fa?m=on"), 303)
+
+
+@app.post("/admin/2fa/disable")
+def twofa_disable(req: Request, csrf: str = Form(""), code: str = Form("")):
+    if not is_admin(req) or not check_csrf(req, csrf):
+        return RedirectResponse(u("/admin/login"), 303)
+    if not totp_secret() or not use_code(totp_secret(), code):
+        return RedirectResponse(u("/admin/2fa?m=bad"), 303)
+    set_setting("totp_secret", "")
+    log.warning("two-step login turned off")
+    return RedirectResponse(u("/admin/2fa?m=off"), 303)
 
 
 def ics_key():
@@ -608,7 +709,7 @@ def admin(req: Request, show: str = "upcoming", msg: str = ""):
         req, "admin.html", pending=pending, rest=rest, blocked=blocked, show=show,
         services=SERVICE_KEYS, ics_url=f"{PUBLIC_URL}/calendar.ics?key={ics_key()}",
         notify_set=channels(), msg=msg, tg_token=bool(TELEGRAM_BOT_TOKEN), tg_linked=bool(tg_chat_id()),
-        csrf=csrf_token(req), media_ready=cms.media_available(),
+        csrf=csrf_token(req), totp=bool(totp_secret()), media_ready=cms.media_available(),
         ai_ready=bool(env("GEMINI_API_KEY") or env("ANTHROPIC_API_KEY")),
     )
 

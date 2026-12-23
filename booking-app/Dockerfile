@@ -5,7 +5,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 # a broken app fails the build, so the running one stays up
-RUN python -c "import app.main"
+COPY selftest.py .
+RUN python selftest.py && rm selftest.py
 RUN mkdir -p /data
 VOLUME /data
 EXPOSE 8000

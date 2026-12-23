@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>İki adımlı giriş — Start Creative</title><meta name="robots" content="noindex">{% include "_style.html" %}</head>
+<body><div class="wrap narrow">
+<h1>İki adımlı giriş</h1>
+{% if msg %}<div class="card gap">{{ msg }}</div>{% endif %}
+{% if enabled %}
+<p class="mute gap">Açık. Girişte şifreden sonra telefonundaki 6 haneli kod istenir.</p>
+<form method="post" action="{{ u('/admin/2fa/disable') }}" class="card stack"><input type="hidden" name="csrf" value="{{ csrf }}">
+<label class="fld">Kapatmak için güncel kod<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
+<button class="b no">İki adımlı girişi kapat</button></form>
+{% elif secret %}
+<ol class="card steps">
+<li>Telefonuna bir doğrulama uygulaması kur (Google Authenticator, 1Password, Apple Parolalar).</li>
+<li>Telefondaysan <a href="{{ link }}">buraya dokunup ekle</a>. Bilgisayardaysan uygulamada "Kurulum anahtarı gir" de ve şu anahtarı yaz:<br><code>{{ secret }}</code></li>
+<li>Uygulamanın gösterdiği 6 haneli kodu aşağıya yaz.</li>
+</ol>
+<form method="post" action="{{ u('/admin/2fa/confirm') }}" class="card stack"><input type="hidden" name="csrf" value="{{ csrf }}">
+<label class="fld">6 haneli kod<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required autofocus></label>
+<button class="b gold">Doğrula ve aç</button></form>
+<p class="mute">Kod doğrulanana kadar hiçbir şey değişmez. Telefonunu kaybedersen Coolify'da TOTP_DISABLE=1 ekleyip yeniden başlatınca yalnızca şifreyle girersin.</p>
+{% else %}
+<p class="mute gap">Kapalı. Açarsan şifreni bilen biri bile telefonun olmadan giremez.</p>
+<form method="post" action="{{ u('/admin/2fa/start') }}" class="card"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="b gold">Kuruluma başla</button></form>
+{% endif %}
+<p class="mute"><a href="{{ u('/admin') }}#bookings">Panele dön</a></p>
+</div></body></html>

@@ -35,6 +35,7 @@ SITE_CONFIG_JSON = MEDIA_ROOT / "site-config.json"
 SITE_ORIGIN = "https://startcreative.ca"
 MAX_IMAGE_BYTES = 25 * 1024 * 1024
 Image.MAX_IMAGE_PIXELS = 85_000_000
+IMAGE_FORMATS = ("JPEG", "MPO", "PNG", "WEBP", "TIFF")  # nothing else is even parsed
 
 _LOCK = threading.RLock()
 
@@ -266,9 +267,9 @@ def add_photo_bytes(
     ts = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%f")[:18]
     stem = f"{ts}-{cat}-{stem_src}"
 
-    with Image.open(io.BytesIO(raw_bytes)) as im:
+    with Image.open(io.BytesIO(raw_bytes), formats=IMAGE_FORMATS) as im:
         im.verify()
-    with Image.open(io.BytesIO(raw_bytes)) as im:
+    with Image.open(io.BytesIO(raw_bytes), formats=IMAGE_FORMATS) as im:
         im = ImageOps.exif_transpose(im)
         if im.mode not in ("RGB", "RGBA"):
             im = im.convert("RGB")

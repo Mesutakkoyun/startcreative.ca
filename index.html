@@ -5,7 +5,7 @@
 <title>Start Creative: Photo, film and production in Ottawa, Gatineau, Montréal and Toronto</title>
 <meta name="description" content="Start Creative: commercial photography, cinematic video and full production in Ottawa, Gatineau, Montréal and Toronto.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/three@0.170.0/ 'sha256-KaCQ16LwBe52fn5WK6NPUo6A+7xz3Ys9Aot3mqsPXd4=' 'sha256-fZUbciHK8aQ4EelOxKlE+XKovIZ84PDJbzVfTqBmy0E=' 'sha256-5tZdAQX3OpjaeEQLVexnqx72oK2UgQAHBFmWT3dNwRY='; style-src https://fonts.googleapis.com/css2 'sha256-Dy5Hji/Lqy1bscJIwJHcDOANIjca/dMdip8R8d7sp4I='; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/three@0.170.0/ 'sha256-KaCQ16LwBe52fn5WK6NPUo6A+7xz3Ys9Aot3mqsPXd4=' 'sha256-TiKBvDqLEzxvP19osw1Q/io1rAp2WF+SGQkWba9zjsQ=' 'sha256-5tZdAQX3OpjaeEQLVexnqx72oK2UgQAHBFmWT3dNwRY='; style-src https://fonts.googleapis.com/css2 'sha256-Dy5Hji/Lqy1bscJIwJHcDOANIjca/dMdip8R8d7sp4I='; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://startcreative.ca/">
@@ -384,20 +384,8 @@ const PAGES={
 home:()=>`
 <section class="open1" data-g="b"><div class="pic"><video id="hero" src="/img/v4/hero.mp4" poster="/img/v4/hero.jpg" muted loop playsinline preload="auto"${calm?'':' data-auto'} aria-label="${t(['Moments from our films','Extraits de nos films'])}"></video></div>
 <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><div class="vf-meta"><span class="vf-rec">24 FPS · 2.39:1</span><span>OTTAWA · GATINEAU · MONTRÉAL · TORONTO</span></div></div>
-<<<<<<< HEAD
-<div class="over">${lines(['Make them|look twice','Attirez tous|les regards'])}<div class="foot"><p class="lead">${t(['Start Creative films and photographs companies, hotels, artists and events in Ottawa, Gatineau, Montréal and Toronto.','Start Creative filme et photographie entreprises, hôtels, artistes et événements à Ottawa, Gatineau, Montréal et Toronto.'])}</p><div class="row">${cta()}<button class="line" data-cine>${t(['Watch the showreel','Voir la bande démo'])}</button></div></div></div></section>
-<section class="wall trio" aria-label="${t(['What we do','Ce que nous faisons'])}">${[['photography','fa5',['Photography','Photographie'],['Products, people and places','Produits, visages et lieux']],['film','c-sidar',['Film','Film'],['Brand films and music videos','Films de marque et vidéoclips']],['production','c-set',['Production','Production'],['Crew, locations and schedule','Équipe, lieux et horaire']]].map((x,i)=>`<a href="#${x[0]}"><span class="pic" aria-hidden="true">${media(x[1],i?'(max-width:860px) 100vw, 58vw':'(max-width:860px) 100vw, 42vw').replace(/alt="[^"]*"/,'alt=""')}</span><span class="tx"><b>${t(x[2])}</b><span>${t(x[3])}</span></span></a>`).join('')}</section>
-=======
 <div class="over">${lines(SITE.hero)}<div class="foot"><p class="lead">${esc(t(SITE.lead))}</p><div class="row">${cta()}<button class="line" data-cine>${t(['Watch the showreel','Voir la bande démo'])}</button></div></div></div></section>
-<section class="wall p tell"><p>${t([
- 'We <a href="#photography">photograph</a> products, people and places, <a href="#film">film</a> the stories behind them and <a href="#production">produce</a> the whole shoot, so you only make one call.',
- 'Nous <a href="#photography">photographions</a> produits, visages et lieux, <a href="#film">filmons</a> leur histoire et <a href="#production">produisons</a> tout le tournage. Vous ne faites qu’un appel.'])}</p>
-<div class="tell-grid">${[
- ['01','#photography','ho7',['Photography','Photographie'],['Products, portraits, hotels and fashion lookbooks.','Produits, portraits, hôtels et lookbooks mode.']],
- ['02','#film','c-oud',['Film','Film'],['Brand films, commercials, music videos and reels.','Films de marque, publicités, vidéoclips et reels.']],
- ['03','#production','c-set',['Production','Production'],['Concept, crew, locations and delivery in one call.','Concept, équipe, lieux et livraison en un seul appel.']]
-].map(c=>`<a class="tell-card" href="${c[1]}"><div class="pic">${media(c[2],'(max-width:640px) 96vw, (max-width:1024px) 48vw, 31vw')}</div><div class="tell-meta"><small>${c[0]}</small><b>${t(c[3])}<i>→</i></b><span>${t(c[4])}</span></div></a>`).join('')}</div></section>
->>>>>>> f4c2f92 (Add Full Studio Admin Panel (Photos/WebP, Films, Blog/AI, Live Site Config))
+<section class="wall trio" aria-label="${t(['What we do','Ce que nous faisons'])}">${[['photography','fa5',['Photography','Photographie'],['Products, people and places','Produits, visages et lieux']],['film','c-sidar',['Film','Film'],['Brand films and music videos','Films de marque et vidéoclips']],['production','c-set',['Production','Production'],['Crew, locations and schedule','Équipe, lieux et horaire']]].map((x,i)=>`<a href="#${x[0]}"><span class="pic" aria-hidden="true">${media(x[1],i?'(max-width:860px) 100vw, 58vw':'(max-width:860px) 100vw, 42vw').replace(/alt="[^"]*"/,'alt=""')}</span><span class="tx"><b>${t(x[2])}</b><span>${t(x[3])}</span></span></a>`).join('')}</section>
 <section class="wall n strip" id="strip"><div class="hold"><div class="track"><h2>${t(['Work that holds the room','Des images qui captent la salle'])}</h2>
 ${STRIP.map(x=>`<a href="#work${x[3]?'/'+x[3]:''}"><div class="pic" data-h="${x[1]}vh" data-a="${x[2]}">${media(x[0],'60vw')}</div><span class="cap"><b>${t(x[4])}</b><i>${t(x[5])}</i></span></a>`).join('')}
 <a class="end" href="#work">${t(['See all six projects','Voir les six projets'])}</a></div></div></section>

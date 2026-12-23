@@ -242,6 +242,11 @@
    <form class="inline" method="post" action="{{ u('/admin/test-notify') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="b sm ok">Test bildirimi gönder</button></form>
    <div class="mute" style="margin-top:12px">Takvim aboneliği (.ics): <code>{{ ics_url }}</code></div>
   </div>
+
+  <h2>Giriş Güvenliği</h2>
+  <div class="card">
+   <div class="mute">İki adımlı giriş: <b>{% if totp %}açık{% else %}kapalı{% endif %}</b> · <a href="{{ u('/admin/2fa') }}">{% if totp %}Ayarla{% else %}Kur{% endif %}</a></div>
+  </div>
 </section>
 
 </div>
@@ -279,7 +284,7 @@
 
 <div id="toast"></div>
 
-<script>
+<script nonce="{{ nonce }}">
 const BASE = {{ base|tojson }};
 const CSRF = {{ csrf|tojson }};
 const u = p => BASE + p;

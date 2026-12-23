@@ -1,9 +1,10 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Start Creative — Stüdyo Yönetim Paneli</title><meta name="robots" content="noindex">{% include "_style.html" %}</head>
-<body><div class="wrap" style="max-width:400px;margin-top:12vh">
-<div class="brand-row" style="margin-bottom:8px"><h1>Start Creative</h1><span class="pill">Stüdyo Paneli</span></div>
-<p class="mute">Portfolyo, blog, site içeriği ve randevu yönetimi.</p>
-{% if no_password %}<p class="mute" style="margin-top:10px">ADMIN_PASSWORD tanımlı değil. Coolify'da ortam değişkeni olarak ekle ve yeniden başlat.</p>{% endif %}
-{% if err %}<p style="color:#ff8b74;margin-top:10px">{{ err }}</p>{% endif %}
-<form method="post" action="{{ u('/admin/login') }}" class="card" style="display:grid;gap:12px;margin-top:16px">
-<label class="fld">Yönetici Şifresi<input type="password" name="password" placeholder="Şifre" required autofocus></label>
-<button class="b gold" style="padding:11px">Panele Gir</button></form></div></body></html>
+<body><div class="wrap narrow">
+<div class="brand-row"><h1>Start Creative</h1><span class="pill">Stüdyo Paneli</span></div>
+<p class="mute gap">Portfolyo, blog, site içeriği ve randevu yönetimi.</p>
+{% if no_password %}<p class="mute gap">ADMIN_PASSWORD tanımlı değil. Coolify'da ortam değişkeni olarak ekle ve yeniden başlat.</p>{% endif %}
+{% if err %}<p class="errline gap">{{ err }}</p>{% endif %}
+<form method="post" action="{{ u('/admin/login') }}" class="card stack gap">
+<label class="fld">Yönetici Şifresi<input type="password" name="password" placeholder="Şifre" autocomplete="current-password" required autofocus></label>
+{% if totp %}<label class="fld">Doğrulama kodu<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="6 haneli kod" required></label>{% endif %}
+<button class="b gold">Panele Gir</button></form></div></body></html>

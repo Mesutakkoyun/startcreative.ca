@@ -1,0 +1,4 @@
+Contact: mailto:info@startcreative.ca
+Expires: 2027-12-31T23:59:59Z
+Preferred-Languages: tr, en, fr
+Canonical: https://startcreative.ca/.well-known/security.txt

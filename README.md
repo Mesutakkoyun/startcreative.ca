@@ -14,4 +14,4 @@ Website for **Start Creative** — photography, videography and production in Ot
 ## Booking app (`booking-app/`)
 Separate Coolify app (Dockerfile in `booking-app/`), served at `https://startcreative.ca/booking`.
 Env: `PUBLIC_URL=https://startcreative.ca/booking`, `BASE_PATH=/booking`, `ADMIN_PASSWORD`, `SESSION_SECRET`, `TIMEZONE=America/Toronto`,
-optional `NTFY_TOPIC`, `TELEGRAM_BOT_TOKEN`, `SMTP_*`/`NOTIFY_EMAIL`. Persistent storage at `/data`. Admin panel: `/booking/admin`.
+optional `TOTP_DISABLE=1` (turns two-step login off if the phone is lost), `NTFY_TOPIC`, `TELEGRAM_BOT_TOKEN`, `SMTP_*`/`NOTIFY_EMAIL`. Persistent storage at `/data`. Admin panel: `/booking/admin`.
